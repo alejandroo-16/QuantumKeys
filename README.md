@@ -1,8 +1,10 @@
-# 2425-QuantumKeys(Venta de codigos de claves de videojuegos)
+# ProyectoDAW1 - Aplicación Web de venta de claves de videojuegos
+### Repositorio remoto del proyecto de primer año de DAW.
 
 
-El proyecto se dividira en tres partes:
-1.Back End (JAVA)
-2.Front End (HTML/CSS)
-3.Base de datos
+El proyecto se dividira en 3 secciones:
+1. Front End
+2. Back End
+3. Base de Datos
 
+*Cada parte tendra su carpeta respectiva donde se almacenara el progreso que se haga.*
