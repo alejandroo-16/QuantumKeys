@@ -24,26 +24,25 @@ create table if not exists administrador(
 
 
 create table if not exists cliente(
-	id_user int primary key references usuario
+	id_user int primary key references usuario,
+    id_carro int references carro
 );
 
 create table if not exists carro(
 	id_carro int auto_increment primary key,
-	total_price double not null,
+	total_price decimal(10,2) not null,
 	total_products int not null
 );
 create table if not exists item_carro (
 	id_item_carro int auto_increment primary key,
+    id_product int references producto,
     cantidad int not null
-    
 );
 
 create table if not exists contiene (
 	primary key (id_carro,id_item_carro),
 	id_carro int references carro,
 	id_item_carro int references item_carro
-     
-	
 );
 create table if not exists producto(
 	id_product int auto_increment primary key,
@@ -60,7 +59,6 @@ create table if not exists producto(
 	picture_game varchar(50) not null,
     game_distributor varchar(50) not null,
     game_developer varchar(50) not null 	
-    
 );
 
 create table if not exists genero(
@@ -69,7 +67,7 @@ create table if not exists genero(
 );
 
 create table if not exists tiene(
-	primary key (id_genre,id_product),
+	primary key (id_product,id_genre),
 	id_genre int references genero,
     id_product int references producto,
     total_genres int not null
