@@ -16,4 +16,14 @@ public class MainController {
     public String index(Model model) {
         return "index";
     }
+
+    @GetMapping("/gamepage")
+    public String gamepage() {
+        return "gamepage";
+    }
+
+    @GetMapping("/cartpage")
+    public String cartpage() {
+        return "cartpage";
+    }
 }
