@@ -69,8 +69,7 @@ create table if not exists genero(
 create table if not exists tiene(
 	primary key (id_product,id_genre),
 	id_genre int references genero,
-    id_product int references producto,
-    total_genres int not null
+    id_product int references producto
     
 );
 
