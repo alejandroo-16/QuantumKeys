@@ -18,8 +18,9 @@ create table if not exists usuario(
 );
 
 create table if not exists administrador(
-	id_user int primary key references usuario,
-    id_product int references producto
+	id_user int references usuario,
+    id_product int references producto,
+    primary key(id_user, id_product)
 );
 
 
@@ -55,8 +56,8 @@ create table if not exists producto(
 	original_price decimal(10,2) not null,
     discounted_price decimal(10,2),
 	game_score decimal(3,2) not null,
-	picture_developer varchar(50) not null,
-	picture_game varchar(50) not null,
+	picture_developer varchar(255) not null,
+	picture_game varchar(255) not null,
     game_distributor varchar(50) not null,
     game_developer varchar(50) not null 	
 );

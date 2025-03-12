@@ -1,19 +1,25 @@
-package com.fpmislata.daw1.nomprojecte.controller;
+package com.fpmislata.daw1.quantumkeys.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.fpmislata.daw1.quantumkeys.service.ProductService;
+
 @Controller
 public class MainController {
+    private final ProductService productService;
 
-    public MainController() {
+    @Autowired
+    public MainController(ProductService productService) {
+        this.productService = productService;
     }
 
-    @SuppressWarnings("SameReturnValue")
     @GetMapping("/")
     public String index(Model model) {
+        model.addAttribute("products", productService.obtainAllProducts());
         return "index";
     }
 

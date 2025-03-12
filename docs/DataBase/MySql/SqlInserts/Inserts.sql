@@ -6,6 +6,22 @@ VALUES
 (3,'menganito123', 'Meganito', 'Sanchez', 'Martinez', '1948-01-07', 'menganito.sanchez@example.com', '123456', 'Chad',null),
 (4,'fulanito34', 'fulanito', 'Perez', 'Garcia', '2005-03-07', 'fulanaito.perez@example.com', 'contraseña13', 'Italy',null);
 
+-- Insertar datos en la tabla producto
+INSERT INTO producto (id_product,name_product, release_date, recommended_requirements, minumum_requirements, platform_name, game_description, original_price, discounted_price, game_score, picture_developer, picture_game,game_distributor,game_developer)
+VALUES
+(1,'Minecraft', '2023-10-01', '8GB RAM, GTX 1080, 50GB Storage', '4GB RAM, GTX 660, 20GB Storage', 'Quantum Studios', 'Un emocionante juego de aventuras en mundos paralelos.',15.00,10.00,4.9,'foto_desarrolladora_quantum','/img/minecraft-java-bedrock-edition-java-bedrock-edition-pc-juego-cover.jpg','PC','GameWorld'),
+(2,'GTAVI', '2022-05-15', '16GB RAM, RTX 2070, 100GB Storage', '8GB RAM, GTX 1050, 50GB Storage', 'Galaxy Devs','Un simulador de exploración espacial con misiones dinámicas.',20.00,15.00,5.0,'foto_desarrolaldora_galaxy','/img/grand-theft-auto-vi_portada.jpg','PC','Star Games'),
+(3,'Kingdom Come: Deliverance II', '2025-02-04', '32GB RAM, RTX 4070, 100GB Storage', '16GB RAM, GTX 1060(6GB), 100GB Storage', 'Deep Silver','A thrilling story-driven action RPG, with a rich open world, set in 15th century Medieval Europe. Experience the ultimate medieval adventure.',60.99,80.00,4.5,'foto_desarrolaldora_deepsilver','/img/kingdom-come-deliverance-ii_portada.jpg','PC','Warhorse Studios'),
+(4,'Far Cry 5', '2018-03-27', '8GB RAM, GTX 970, 40GB Storage', '8GB RAM, GTX 670, 40GB Storage', 'Ubisoft','es un videojuego de acción-aventura en primera persona desarrollado por Ubisoft Montreal y publicado por Ubisoft.',9.25,60.00,5.0,'foto_desarrolaldora_ubisoft','/img/far-cry-5-pc-juego-ubisoft-connect-europe-cover.jpg','PC','Ubisoft Montreal,Red Storm'),
+(5, 'Like a Dragon: Pirate Yakuza in Hawaii', '2025-02-21', '16GB RAM, RTX 2070, 100GB Storage', '8GB RAM, GTX 1050, 50GB Storage', 'Ryu Ga Gotoku Studio', 'Un emocionante juego de acción-aventura con temática pirata, protagonizado por Goro Majima, explorando islas y enfrentando combates épicos.', 59.99, 49.99, 4.8, 'foto_desarrolaldora_ryugagotoku', '/img/like-a-dragon-pirate-yakuza-in-hawaii-pc-juego-steam-europe-cover.jpg', 'PC', 'SEGA'),
+(6, 'The Last of Us', '2013-06-14', '8GB RAM, GTX 970, 50GB Storage', '4GB RAM, GTX 660, 20GB Storage', 'Naughty Dog', 'Un juego de acción-aventura postapocalíptico donde los jugadores controlan a Joel, un contrabandista, y a Ellie, una adolescente, mientras atraviesan un Estados Unidos devastado.', 59.99, 39.99, 4.9, '/img/Naughtydog.jpg', '/img/The-Last-of-Us-Part-1-image.jpg', 'PlayStation', 'Sony Computer Entertainment'),
+(7, 'Assassin''s Creed Rogue', '2014-11-11', '4GB RAM, GTX 560, 12GB Storage', '2GB RAM, GTX 460, 8GB Storage', 'Ubisoft Sofia', 'Un juego de acción-aventura y sigilo ambientado durante la Guerra de los Siete Años, donde los jugadores controlan a Shay Patrick Cormac, un Asesino que se convierte en Templario.', 59.99, 39.99, 4.5, 'foto_desarrolaldora_ubisoft', '/img/assassin-s-creed-rogue-pc-cover.jpg', 'PlayStation, Xbox, PC', 'Ubisoft'),
+(8, 'The Binding of Isaac: Rebirth', '2014-11-04', '2GB RAM, OpenGL 2.1, 500MB Storage', '1GB RAM, OpenGL 2.0, 300MB Storage', 'Nicalis', 'Un roguelike de acción donde los jugadores acompañan a Isaac en su huida de su madre, enfrentándose a criaturas misteriosas y descubriendo secretos en mazmorras generadas aleatoriamente.', 14.99, 9.99, 4.8, 'foto_desarrolaldora_nicalis', '/img/juego-steam-the-binding-of-isaac-rebirth-cover.jpg', 'PC, PlayStation, Xbox, Nintendo Switch', 'Nicalis'),
+(9, 'Lethal Company', '2023-10-23', '8GB RAM, GTX 1050, 20GB Storage', '4GB RAM, GTX 750, 10GB Storage', 'Zeekerss', 'Un juego de terror cooperativo donde los jugadores recolectan chatarra en lunas abandonadas mientras evitan trampas y monstruos, trabajando para cumplir cuotas de ganancias.', 19.99, 14.99, 4.6, 'foto_desarrolaldora_zeekerss', '/img/lethal-company-pc-juego-steam-cover.jpg', 'PC', 'Zeekerss'),
+(10, 'Resident Evil 4', '2005-01-11', '4GB RAM, GTX 760, 15GB Storage', '2GB RAM, GTX 660, 10GB Storage', 'Capcom', 'Un juego de terror y supervivencia donde Leon S. Kennedy debe rescatar a la hija del presidente en un pueblo europeo lleno de horrores.', 39.99, 29.99, 4.9, 'foto_desarrolaldora_capcom', '/img/resident-evil-4-pc-juego-steam-europe-cover.jpg', 'PlayStation, Xbox, PC, Nintendo Switch', 'Capcom'),
+(11, 'Heavy Rain', '2010-02-18', '4GB RAM, GTX 660, 35GB Storage', '2GB RAM, GTX 560, 20GB Storage', 'Quantic Dream', 'Un drama interactivo donde los jugadores controlan a cuatro personajes involucrados en el misterio del Asesino del Origami, tomando decisiones que afectan la narrativa.', 29.99, 19.99, 4.7, 'foto_desarrolaldora_quanticdream', '/img/heavy-rain-pc-juego-steam-cover.jpg', 'PlayStation, PC', 'Sony Computer Entertainment'),
+(12, 'Balatro', '2024-02-20', '1GB RAM, OpenGL 2.1, 150MB Storage', '512MB RAM, OpenGL 2.0, 100MB Storage', 'LocalThunk', 'Un roguelike de construcción de mazos donde los jugadores forman manos de póquer para superar rondas y derrotar enemigos.', 9.99, 4.99, 4.5, 'foto_desarrolaldora_localthunk', '/img/balatro-pc-juego-steam-cover.jpg', 'PC, PlayStation, Xbox, Nintendo Switch, Mobile', 'Playstack');
+
 -- Insertar datos en la tabla administrador
 INSERT INTO administrador (id_user, id_product)
 VALUES
@@ -45,14 +61,6 @@ VALUES
 (2,2),
 (3,3),
 (4,4);
-
--- Insertar datos en la tabla producto
-INSERT INTO producto (id_product,name_product, release_date, recommended_requirements, minumum_requirements, platform_name, game_description, original_price, discounted_price, game_score, picture_developer, picture_game,game_distributor,game_developer)
-VALUES
-(1,'Minecraft', '2023-10-01', '8GB RAM, GTX 1080, 50GB Storage', '4GB RAM, GTX 660, 20GB Storage', 'Quantum Studios', 'Un emocionante juego de aventuras en mundos paralelos.',15.00,10.00,4.9,'foto_desarrolladora_quantum','foto_minecraft','PC','GameWorld'),
-(2,'GTAVI', '2022-05-15', '16GB RAM, RTX 2070, 100GB Storage', '8GB RAM, GTX 1050, 50GB Storage', 'Galaxy Devs','Un simulador de exploración espacial con misiones dinámicas.',20.00,15.00,5.0,'foto_desarrolaldora_galaxy','foto_gta6','PC','Star Games'),
-(3,'Kingdom Come: Deliverance II', '2025-02-04', '32GB RAM, RTX 4070, 100GB Storage', '16GB RAM, GTX 1060(6GB), 100GB Storage', 'Deep Silver','A thrilling story-driven action RPG, with a rich open world, set in 15th century Medieval Europe. Experience the ultimate medieval adventure.',60.99,80.00,4.5,'foto_desarrolaldora_deepsilver','foto_kingdomCome','PC','Warhorse Studios'),
-(4,'Far Cry 5', '2018-03-27', '8GB RAM, GTX 970, 40GB Storage', '8GB RAM, GTX 670, 40GB Storage', 'Ubisoft','es un videojuego de acción-aventura en primera persona desarrollado por Ubisoft Montreal y publicado por Ubisoft.',9.25,60.00,5.0,'foto_desarrolaldora_ubisoft','foto_farcry5','PC','Ubisoft Montreal,Red Storm');
 
 -- Insertar datos en la tabla genero
 INSERT INTO genero (id_genre, genre_name)

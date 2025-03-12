@@ -9,6 +9,9 @@ public class Product {
     private double originalPrice, discountedPrice;
     private LocalDate fechaLanzamiento;
 
+    public Product() {
+    }
+
     public Product(int id, int gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
             String pictureDeveloper, String gameDescription, String platformName, String minimunRequirements,
             String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate fechaLanzamiento) {
