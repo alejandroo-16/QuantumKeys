@@ -9,6 +9,10 @@ public class ItemCarro {
         this.cantidad = cantidad;
     }
 
+    public ItemCarro(){
+
+    }
+
     public int getIdItemCarro() {
         return idItemCarro;
     }

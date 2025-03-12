@@ -25,6 +25,10 @@ public class User {
         this.birthdate = birthdate;
     }
 
+    public User(){
+
+    }
+
     public int getId() {
         return id;
     }
