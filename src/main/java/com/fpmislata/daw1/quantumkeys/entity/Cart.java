@@ -5,6 +5,10 @@ public class Cart {
     private double total_price;
     private double total_products;
 
+    public Cart() {
+
+    }
+
     public Cart(int cartId, double total_price, double total_products) {
         this.cartId = cartId;
         this.total_price = total_price;

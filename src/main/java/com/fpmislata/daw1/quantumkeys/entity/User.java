@@ -7,6 +7,10 @@ public class User {
     private String name, lastName, secondLastName, userName, email, password, country, profilePicture;
     private LocalDate birthdate;
 
+    public User() {
+
+    }
+
     public User(int id, String name, String lastName, String secondLastName, String userName, String email,
                 String password, String country, String profilePicture, LocalDate birthdate) {
         this.id = id;
