@@ -1,4 +1,4 @@
-package com.fpmislata.daw1.quantumkeys.entity;
+package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;

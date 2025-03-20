@@ -1,4 +1,4 @@
-package com.fpmislata.daw1.quantumkeys.service.impl;
+package com.fpmislata.daw1.quantumkeys.domain.service.impl;
 
 import java.util.List;
 
@@ -7,10 +7,10 @@ import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.fpmislata.daw1.quantumkeys.DAO.repository.ProductDAO;
-import com.fpmislata.daw1.quantumkeys.entity.Genero;
-import com.fpmislata.daw1.quantumkeys.entity.Product;
-import com.fpmislata.daw1.quantumkeys.service.ProductService;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Genero;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
+import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
+import com.fpmislata.daw1.quantumkeys.persistance.repository.ProductDAO;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -32,7 +32,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<Product> obtainAllProducts() {
-        return productDAO.obtainAllProducts();
+    public List<Product> findAllProducts() {
+        return productDAO.findAllProducts();
     }
 }

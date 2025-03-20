@@ -1,4 +1,4 @@
-package com.fpmislata.daw1.quantumkeys.DAO.repository;
+package com.fpmislata.daw1.quantumkeys.persistance.repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,7 +9,7 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
-import com.fpmislata.daw1.quantumkeys.entity.Product;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 
 public class ProductDAO {
     private final DataSource dataSource;
@@ -18,7 +18,7 @@ public class ProductDAO {
         this.dataSource = dataSource;
     }
 
-    public List<Product> obtainAllProducts() {
+    public List<Product> findAllProducts() {
         List<Product> products = new ArrayList<>();
         String query = "SELECT * FROM producto";
 

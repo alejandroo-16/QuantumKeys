@@ -1,4 +1,4 @@
-package com.fpmislata.daw1.quantumkeys.entity;
+package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 public class Cart {
     private int cartId;

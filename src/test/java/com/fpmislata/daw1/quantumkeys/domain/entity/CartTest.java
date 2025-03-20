@@ -1,9 +1,8 @@
-package com.fpmislata.daw1.quantumkeys.entity;
+package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;

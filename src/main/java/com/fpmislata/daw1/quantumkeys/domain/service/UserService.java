@@ -1,6 +1,6 @@
-package com.fpmislata.daw1.quantumkeys.service;
+package com.fpmislata.daw1.quantumkeys.domain.service;
 
-import com.fpmislata.daw1.quantumkeys.entity.User;
+import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 
 public interface UserService {
     User findById (int id);

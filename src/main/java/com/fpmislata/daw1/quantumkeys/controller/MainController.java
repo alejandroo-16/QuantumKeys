@@ -6,7 +6,7 @@ import org.springframework.ui.Model;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.fpmislata.daw1.quantumkeys.service.ProductService;
+import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
 
 @Controller
 public class MainController {

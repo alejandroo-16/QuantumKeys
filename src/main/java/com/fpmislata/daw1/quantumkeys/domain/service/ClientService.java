@@ -1,8 +1,8 @@
-package com.fpmislata.daw1.quantumkeys.service;
-
-import com.fpmislata.daw1.quantumkeys.entity.Client;
+package com.fpmislata.daw1.quantumkeys.domain.service;
 
 import java.util.List;
+
+import com.fpmislata.daw1.quantumkeys.domain.entity.Client;
 
 public interface ClientService {
     void findClientById (int id);
