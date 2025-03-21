@@ -23,7 +23,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product findById(int id) {
-        return null;
+        return productDAO.findById(id);
     }
 
     @Override

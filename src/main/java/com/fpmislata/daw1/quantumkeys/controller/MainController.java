@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
 
@@ -23,8 +24,9 @@ public class MainController {
         return "index";
     }
 
-    @GetMapping("/gamepage")
-    public String gamepage() {
+    @GetMapping("/gamepage/{id}")
+    public String gamepage(@PathVariable int id, Model model) {
+        model.addAttribute("product", productService.findById(id));
         return "gamepage";
     }
 

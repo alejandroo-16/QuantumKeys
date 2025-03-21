@@ -7,14 +7,14 @@ public class Product {
     private String name, gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription, platformName,
             minimunRequirements, recommendedRequirements;
     private double originalPrice, discountedPrice;
-    private LocalDate fechaLanzamiento;
+    private LocalDate releaseDate;
 
     public Product() {
     }
 
     public Product(int id, int gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
             String pictureDeveloper, String gameDescription, String platformName, String minimunRequirements,
-            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate fechaLanzamiento) {
+            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate) {
         this.id = id;
         this.gameScore = gameScore;
         this.name = name;
@@ -28,7 +28,7 @@ public class Product {
         this.recommendedRequirements = recommendedRequirements;
         this.originalPrice = originalPrice;
         this.discountedPrice = discountedPrice;
-        this.fechaLanzamiento = fechaLanzamiento;
+        this.releaseDate = releaseDate;
     }
 
     public int getId() {
@@ -135,11 +135,11 @@ public class Product {
         this.discountedPrice = discountedPrice;
     }
 
-    public LocalDate getFechaLanzamiento() {
-        return fechaLanzamiento;
+    public LocalDate getReleaseDate() {
+        return releaseDate;
     }
 
-    public void setFechaLanzamiento(LocalDate fechaLanzamiento) {
-        this.fechaLanzamiento = fechaLanzamiento;
+    public void setReleaseDate(LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
     }
 }

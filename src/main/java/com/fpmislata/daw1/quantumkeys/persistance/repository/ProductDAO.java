@@ -23,9 +23,9 @@ public class ProductDAO {
         String query = "SELECT * FROM producto";
 
         try (Connection connection = dataSource.getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(query);
-            ResultSet resultSet = preparedStatement.executeQuery()) {
-            
+                PreparedStatement preparedStatement = connection.prepareStatement(query);
+                ResultSet resultSet = preparedStatement.executeQuery()) {
+
             while (resultSet.next()) {
                 Product product = new Product();
                 product.setId(resultSet.getInt("id_product"));
@@ -40,7 +40,7 @@ public class ProductDAO {
                 product.setRecommendedRequirements(resultSet.getString("recommended_requirements"));
                 product.setOriginalPrice(resultSet.getDouble("original_price"));
                 product.setDiscountedPrice(resultSet.getDouble("discounted_price"));
-                product.setFechaLanzamiento(resultSet.getDate("release_date").toLocalDate());
+                product.setReleaseDate(resultSet.getDate("release_date").toLocalDate());
 
                 products.add(product);
             }
@@ -48,5 +48,38 @@ public class ProductDAO {
             e.printStackTrace();
         }
         return products;
-    }   
+    }
+
+    public Product findById(int id) {
+        Product product = null;
+        String query = "SELECT * FROM producto WHERE id_product = ?";
+
+        try (Connection connection = dataSource.getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+
+            preparedStatement.setInt(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    product = new Product();
+                    product.setId(resultSet.getInt("id_product"));
+                    product.setName(resultSet.getString("name_product"));
+                    product.setGameDeveloper(resultSet.getString("game_developer"));
+                    product.setGameDistributor(resultSet.getString("game_distributor"));
+                    product.setPictureGame(resultSet.getString("picture_game"));
+                    product.setPictureDeveloper(resultSet.getString("picture_developer"));
+                    product.setGameDescription(resultSet.getString("game_description"));
+                    product.setPlatformName(resultSet.getString("platform_name"));
+                    product.setMinimunRequirements(resultSet.getString("minumum_requirements"));
+                    product.setRecommendedRequirements(resultSet.getString("recommended_requirements"));
+                    product.setOriginalPrice(resultSet.getDouble("original_price"));
+                    product.setDiscountedPrice(resultSet.getDouble("discounted_price"));
+                    product.setReleaseDate(resultSet.getDate("release_date").toLocalDate());
+
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return product;
+    }
 }
