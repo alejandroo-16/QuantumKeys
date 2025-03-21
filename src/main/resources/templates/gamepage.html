@@ -21,7 +21,9 @@
             <a href="/">
                 <img src="/img/logoFinal.png" alt="">
             </a>
-            <h1>Quantum<br>Keys</h1>
+            <a href="/">
+                <h1>Quantum<br>Keys</h1>
+            </a>
         </div>
         <div class="nav-bar">
             <nav>
@@ -130,50 +132,53 @@
         </nav>
     </header>
     <main>
-        <section class="main-gamepage-image-section" th:style="'background-image: url(' +@{${product.pictureGame}} + ');'">
+        <section class="main-gamepage-image-section"
+            th:style="'background-image: url(' +@{${product.pictureGame}} + ');'">
             <aside>
                 <img class="aside-naugthydog" src="/img/Naughtydog.jpg">
                 <h2>Stock</h2>
                 <img class="aside-tickverde" src="/img/tickverde1.png">
             </aside>
-            
+
         </section>
-        
-    
-    <section class="body-gamepage-about-section">
-    <div class="div-gamepage-about">
-    <h1>About</h1>
-        <p th:text="${product.gameDescription}"></p>
-        <div class="div-gameabout-images">
-            <img class="image-gameabout" src="/img/joel-and-ellie.jpg" alt="">
-            <img class="image-gameabout" src="/img/elliecazando.avif" alt="">
-            <img class="image-gameabout" src="/img/Joel.jpg" alt="">
-        </div>
-    </div>
-    
-    <div class="div-gamepage-price">
-        <img class="imagen-mitad-juego" th:src="${product.pictureGame}" alt="">
-        <div class="info-juego">
-        <h1 th:text="${product.name}"></h1>
-        <div><h4 th:text="|${product.originalPrice}€|"></h4>
-        <button class="button-add-to-cart" onclick="window.location.href='cartpage.html';">Add to cart <i class='bx bx-cart'></i></button>
-        
-        </div>
-        <div>
-        <p>Developer:<br>
-            <u th:text="${product.gameDeveloper}"></u><br>
-            Publisher:<br>
-            <u th:text="${product.gameDistributor}"></u><br>
-            Release date:<br>
-            <u th:text="${product.releaseDate}"></u><br>
-            Genre:<br>
-            <u>Acción</u><br>
-            </p>
-        </div>
-        </div>
-    </div>
-    </section>
-</main>
+
+
+        <section class="body-gamepage-about-section">
+            <div class="div-gamepage-about">
+                <h1>About</h1>
+                <p th:text="${product.gameDescription}"></p>
+                <div class="div-gameabout-images">
+                    <img class="image-gameabout" src="/img/joel-and-ellie.jpg" alt="">
+                    <img class="image-gameabout" src="/img/elliecazando.avif" alt="">
+                    <img class="image-gameabout" src="/img/Joel.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="div-gamepage-price">
+                <img class="imagen-mitad-juego" th:src="${product.pictureGame}" alt="">
+                <div class="info-juego">
+                    <h1 th:text="${product.name}"></h1>
+                    <div>
+                        <h4 th:text="|${product.originalPrice}€|"></h4>
+                        <button class="button-add-to-cart" onclick="window.location.href='cartpage.html';">Add to cart
+                            <i class='bx bx-cart'></i></button>
+
+                    </div>
+                    <div>
+                        <p>Developer:<br>
+                            <u th:text="${product.gameDeveloper}"></u><br>
+                            Publisher:<br>
+                            <u th:text="${product.gameDistributor}"></u><br>
+                            Release date:<br>
+                            <u th:text="${product.releaseDate}"></u><br>
+                            Genre:<br>
+                            <u>Acción</u><br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
     <footer>
         <h1>Quantum Keys</h1>
         <div>

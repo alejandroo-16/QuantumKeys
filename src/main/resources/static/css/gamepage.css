@@ -27,16 +27,28 @@ header .img-container {
     align-items: center;
     justify-content: flex-start;
     color: white;
+    cursor: pointer;
 }
+
+header .img-container a{
+    text-decoration: none;
+}
+
 
 header .img-container a img,svg {
     width: 80px;
     cursor: pointer;
 }
 
-header .img-container h1 {
+header .img-container a h1 {
     font-weight: 400;
     font-size: 25px;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+header .img-container a h1:hover {
+    color: #39ff14;
 }
 
 header .nav-bar {

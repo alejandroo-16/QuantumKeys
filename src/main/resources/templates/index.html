@@ -21,7 +21,9 @@
             <a href="/">
                 <img src="/img/logoFinal.png" alt="">
             </a>
-            <h1>Quantum<br>Keys</h1>
+            <a href="/">
+                <h1>Quantum<br>Keys</h1>
+            </a>
         </div>
         <div class="nav-bar">
             <nav>
@@ -145,8 +147,8 @@
             <div class="products-container">
                 <h1>Mejores Ofertas</h1>
                 <div class="products-grid-container">
-                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}} "
-                        th:each="product, i : ${products}" th:if="${i.index < 6}">
+                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}" th:each="product, i : ${products}"
+                        th:if="${i.index < 6}">
                         <img th:src="@{${product.pictureGame}}" alt="">
                         <div class="product-information">
                             <div class="product-information-price" th:text="${product.discountedPrice + '€'}"></div>
@@ -160,13 +162,14 @@
             <div class="products-container">
                 <h1>Mejores Ofertas</h1>
                 <div class="products-grid-container">
-                    <div class="product-card" th:each="product, i : ${products}" th:if="${i.index >= 6}">
+                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
+                        th:each=" product, i : ${products}" th:if="${i.index >= 6}">
                         <img th:src="@{${product.pictureGame}}" alt="">
                         <div class="product-information">
                             <div class="product-information-price" th:text="${product.discountedPrice + '€'}"></div>
                             <div class="product-information-title" th:text="${product.name}"></div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
