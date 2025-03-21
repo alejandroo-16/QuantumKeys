@@ -20,7 +20,7 @@ public class MainController {
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("products", productService.obtainAllProducts());
+        model.addAttribute("products", productService.findAllProducts());
         return "index";
     }
 
