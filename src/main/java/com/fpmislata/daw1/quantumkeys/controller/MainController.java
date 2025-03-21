@@ -34,4 +34,14 @@ public class MainController {
     public String cartpage() {
         return "cartpage";
     }
+
+    @GetMapping("/loginpage")
+    public String loginpage() {
+        return "loginpage";
+    }
+
+    @GetMapping("/registerpage")
+    public String registerpage() {
+        return "registerpage";
+    }
 }

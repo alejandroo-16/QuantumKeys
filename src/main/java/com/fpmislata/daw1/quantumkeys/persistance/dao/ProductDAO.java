@@ -1,4 +1,4 @@
-package com.fpmislata.daw1.quantumkeys.persistance.repository;
+package com.fpmislata.daw1.quantumkeys.persistance.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

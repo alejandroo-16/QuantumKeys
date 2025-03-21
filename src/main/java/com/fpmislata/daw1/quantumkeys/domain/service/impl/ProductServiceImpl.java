@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Genero;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
-import com.fpmislata.daw1.quantumkeys.persistance.repository.ProductDAO;
+import com.fpmislata.daw1.quantumkeys.persistance.dao.ProductDAO;
 
 @Service
 public class ProductServiceImpl implements ProductService {
