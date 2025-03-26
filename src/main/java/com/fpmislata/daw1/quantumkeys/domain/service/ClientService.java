@@ -5,6 +5,6 @@ import java.util.List;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Client;
 
 public interface ClientService {
-    void findClientById (int id);
-    List<Client> findAll();
+    Client findClientById (int id);
+    List<Client> findAllClients();
 }

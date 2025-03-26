@@ -25,7 +25,7 @@ public class MainController {
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("products", productService.findByGenre(genreService.findById(10)));
+        model.addAttribute("products", productService.findAllProducts());
         return "index";
     }
 
