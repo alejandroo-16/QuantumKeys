@@ -15,7 +15,7 @@ public class GeneroTest {
         "3, Rompecabezas"
     })
     void testConstructorGenre(int idGenero, String nombreGenero) {
-        Genero genero = new Genero(idGenero, nombreGenero);
+        Genre genero = new Genre(idGenero, nombreGenero);
 
         assertAll(
             () -> assertEquals(idGenero, genero.getIdGenero()),

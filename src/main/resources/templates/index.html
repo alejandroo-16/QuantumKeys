@@ -149,7 +149,7 @@
                 <div class="products-grid-container">
                     <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}" th:each="product, i : ${products}"
                         th:if="${i.index < 6}">
-                        <img th:src="@{${product.pictureGame}}" alt="">
+                        <img th:src=" @{${product.pictureGame}}" alt="">
                         <div class="product-information">
                             <div class="product-information-price" th:text="${product.discountedPrice + '€'}"></div>
                             <div class="product-information-title" th:text="${product.name}"></div>

@@ -14,7 +14,7 @@ create table if not exists usuario(
     email varchar(40) not null,
     password varchar(40) not null,
     country varchar(50) not null,
-    profile_picture varchar(300) /* seria not null pero no sabemos como insertar imagenes*/
+    profile_picture varchar(300)
 );
 
 create table if not exists administrador(

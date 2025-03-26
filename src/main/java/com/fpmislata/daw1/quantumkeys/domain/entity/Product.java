@@ -1,6 +1,8 @@
 package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Product {
     private int id, gameScore;
@@ -8,6 +10,7 @@ public class Product {
             minimunRequirements, recommendedRequirements;
     private double originalPrice, discountedPrice;
     private LocalDate releaseDate;
+    List<Genre> genres = new ArrayList<>();
 
     public Product() {
     }
@@ -141,5 +144,13 @@ public class Product {
 
     public void setReleaseDate(LocalDate releaseDate) {
         this.releaseDate = releaseDate;
+    }
+
+    public List<Genre> getGenres() {
+        return genres;
+    }
+
+    public void setGenres(List<Genre> genres) {
+        this.genres = genres;
     }
 }
