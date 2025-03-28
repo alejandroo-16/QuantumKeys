@@ -14,14 +14,14 @@ public class ItemCartIoc {
 
     public static ItemCartService createService() {
         if (itemCartService == null) {
-            itemCartService = new ItemCartServiceImpl();
+            itemCartService = new ItemCartServiceImpl(createRepository());
         }
         return itemCartService;
     }
 
     public static ItemCartRepository createRepository() {
         if (itemCartRepository == null) {
-            itemCartRepository = new ItemCartRepositoryImpl();
+            itemCartRepository = new ItemCartRepositoryImpl(createDao());
         }
         return itemCartRepository;
     }

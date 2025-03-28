@@ -14,14 +14,14 @@ public class ProductIoc {
 
     public static ProductService createService() {
         if (productService == null) {
-            productService = new ProductServiceImpl();
+            productService = new ProductServiceImpl(createRepository(), GenreIoc.creaRepository());
         }
         return productService;
     }
 
     public static ProductRepository createRepository() {
         if (productRepository == null) {
-            productRepository = new ProductRepositoryImpl();
+            productRepository = new ProductRepositoryImpl(createDao());
         }
         return productRepository;
     }

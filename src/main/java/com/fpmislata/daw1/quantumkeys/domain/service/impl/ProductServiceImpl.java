@@ -2,8 +2,6 @@ package com.fpmislata.daw1.quantumkeys.domain.service.impl;
 
 import java.util.List;
 
-import com.fpmislata.daw1.quantumkeys.common.ioc.GenreIoc;
-import com.fpmislata.daw1.quantumkeys.common.ioc.ProductIoc;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
@@ -13,9 +11,9 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final GenreRepository genreRepository;
 
-    public ProductServiceImpl() {
-        this.productRepository = ProductIoc.createRepository();
-        this.genreRepository = GenreIoc.creaRepository();
+    public ProductServiceImpl(ProductRepository productRepository, GenreRepository genreRepository) {
+        this.productRepository = productRepository;
+        this.genreRepository = genreRepository;
     }
 
     @Override

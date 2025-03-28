@@ -2,7 +2,6 @@ package com.fpmislata.daw1.quantumkeys.domain.service.impl;
 
 import java.util.List;
 
-import com.fpmislata.daw1.quantumkeys.common.ioc.GenreIoc;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.GenreService;
@@ -11,8 +10,8 @@ import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
 public class GenreServiceImpl implements GenreService {
     private final GenreRepository genreRepository;
 
-    public GenreServiceImpl() {
-        this.genreRepository = GenreIoc.creaRepository();
+    public GenreServiceImpl(GenreRepository genreRepository){
+        this.genreRepository = genreRepository;
     }
 
     @Override

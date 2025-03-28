@@ -1,6 +1,5 @@
 package com.fpmislata.daw1.quantumkeys.domain.service.impl;
 
-import com.fpmislata.daw1.quantumkeys.common.ioc.UserIoc;
 import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 import com.fpmislata.daw1.quantumkeys.domain.service.UserService;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.UserRepository;
@@ -8,12 +7,8 @@ import com.fpmislata.daw1.quantumkeys.persistance.repository.UserRepository;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
-    public UserServiceImpl() {
-        userRepository = UserIoc.creaRepository();
-    }
-
-    public UserServiceImpl(UserRepository repository) {
-        this.userRepository = repository;
+    public UserServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     @Override

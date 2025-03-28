@@ -14,14 +14,14 @@ public class CartIoc {
 
     public static CartService createService() {
         if (cartService == null) {
-            cartService = new CartServiceImpl();
+            cartService = new CartServiceImpl(createRepository());
         }
         return cartService;
     }
 
     public static CartRepository createRepository() {
         if (cartRepository == null) {
-            cartRepository = new CartRepositoryImpl();
+            cartRepository = new CartRepositoryImpl(createDao());
         }
         return cartRepository;
     }
