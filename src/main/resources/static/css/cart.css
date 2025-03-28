@@ -8,8 +8,7 @@ body {
   height: 100vh;
   width: 100%;
   display: grid;
-  grid-template-columns: 100%;
-  grid-template-rows: 10% 80% 10%;
+  grid-template-rows: 10% 1fr 10%;
   background-color: #323232;
 }
 
@@ -106,27 +105,15 @@ header .user-container i:hover{
 main {
   display: grid;
   grid-template-columns: 80% 20%;
-  grid-template-rows: 100%;
-  justify-content: center;
-  padding: 30px 40px 30px 40px  ;
+  padding: 30px 40px;
   color:#fff;
 }
 
-.title h1 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.cart img{
-  width: 200px;
-}
-
 .cart, .summary {
-  width: 80% !important;
+  width: 90%;
   background-color: #171515;
   padding: 20px;
   border-radius: 8px;
-  width: 45%;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
 
@@ -135,7 +122,10 @@ main {
   justify-content: space-between;
   font-size: 25px;
   font-weight:bold ;
+}
 
+main .cart-top h2{
+  font-size: 24px;
 }
 
 .cart-content {
@@ -145,7 +135,7 @@ main {
   align-items: center;
   justify-items: center;
   margin-top: 80px;
-  
+
 }
 
 .cart-info{
@@ -153,17 +143,17 @@ main {
 }
 
 .summary .summary-prices{
-  display: grid;  
+  display: grid;
   grid-template-rows: repeat(2,1fr);
   margin-top: 150px;
-  
+
 
 }
 
 .summary-prices p {
   display: flex;
   justify-content: space-between;
-  
+
 }
 
 .btn-pay, .btn-discover {
@@ -186,8 +176,8 @@ main {
   text-decoration: none;
   padding: 10px 20px;
   background-color: rgba(57, 255, 20,0.8);
-  
-  
+
+
 }
 
 .click-to-go-back a{
@@ -231,88 +221,187 @@ footer svg:hover {
 }
 
 
-
 @media (max-width: 1100px) {
+
+  header{
+    grid-template-columns: 15% 70% 15%;
+
+  }
+
   main {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 15px;
     align-items: center;
-    justify-content: center; 
-    gap: 20px; 
-  }
-
-  main .summary .summary-prices{
-    margin-top: 30px;
+    justify-items: center;
 
   }
 
-  .cart-content{
-    margin-top: 0px;
-
+  .cart, .summary {
+    width: 90%;
   }
-  
-  
-}
 
-@media (max-width: 770px) {
-  
-  .nav-bar ul li{
-    font-size: 16px;
-    
+  .cart{
+    padding-bottom: 50px;
+  }
 
+  .summary{
+    padding-bottom: 50px;
+  }
+  .summary .summary-prices{
+    margin-top: 100px;
+  }
+
+  header .nav-bar {
+    gap: 0px;
   }
 
 }
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+    justify-items: center;
+    gap: 10px;
+  }
 
-@media (max-width: 700px) {
-  
-  .nav-bar ul li{
+  .cart, .summary {
+    width: 95%;
+  }
+  .summary .summary-prices{
+    margin-top: 100px;
+  }
+
+  main .cart .cart-top h2{
+    font-size: 18px;
+  }
+
+  main .cart .cart-top i{
+    font-size: 18px;
+  }
+
+  main .summary h2{
+    font-size: 18px;
+  }
+
+  main .cart-content,.summary-prices{
     font-size: 13px;
-    
   }
 
- 
+  main .cart .cart-content button{
+    font-size: 10px;
+  }
+
+  main .summary .summary-prices button{
+    font-size: 10px;
+  }
+
+  .click-to-go-back{
+    font-size: 13px;
+  }
+
+  header .nav-bar nav {
+    font-size: 12px;
+  }
+
+  header .img-container h1 {
+    font-size: 15px;
+  }
 
   header .img-container a img {
     width: 60px;
   }
 
-  header .img-container h1 {
-    font-size: 20px;
+  header .user-container img {
+    height: 40px;
+    width: 40px;
   }
 
-  footer h1 {
-    font-size: 20px;
+  header .user-container .cart-container a {
+    font-size: 25px;
   }
-
-  footer h1 {
-    font-size: 20px;
-  }
-
-  
-  footer svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  
   footer {
-    padding: 30px;
-    gap: 10px;
+    padding: 10px;
   }
 
+  footer h1 {
+      font-size: 15px;
+  }
+
+  footer svg{
+      height: 18px;
+      width: 18px;
+  }
+
+  @media (max-width:550px ) {
+
+    header{
+      padding: 5px;
+
+    }
+    header .nav-bar nav {
+      font-size: 10px;
+    }
+
+    header .img-container h1 {
+      font-size: 10px;
+    }
+
+    header .img-container a img {
+      width: 50px;
+    }
+    header .user-container{
+      gap: 0px;
+    }
+    header .user-container img {
+      height: 30px;
+      width: 30px;
+    }
+
+    header .user-container .cart-container a {
+      font-size: 18px;
+    }
+
+    main .cart .cart-top h2{
+      font-size: 15px;
+    }
+
+    main .cart .cart-top i{
+      font-size: 15px;
+    }
+
+    main .summary h2{
+      font-size: 15px;
+    }
+
+    main .cart-content,.summary-prices{
+      font-size: 10px;
+    }
+
+    main .cart .cart-content button{
+      font-size: 8px;
+    }
+
+    main .summary .summary-prices button{
+      font-size: 8px;
+    }
+
+    .click-to-go-back{
+      font-size: 10px;
+    }
+
+    footer {
+      padding: 10px;
+    }
+
+    footer h1 {
+        font-size: 13px;
+    }
+
+    footer svg{
+        height: 15px;
+        width: 15px;
+    }
+  }
 }
-
-@media (max-width: 618px) {
-  .nav-bar ul li {
-    font-size: 12px;
-  }
-
- 
-  .cart img {
-    width: 150px;
-  }
-
-}
-  
-
