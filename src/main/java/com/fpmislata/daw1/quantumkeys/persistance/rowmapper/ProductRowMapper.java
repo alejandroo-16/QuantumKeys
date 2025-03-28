@@ -4,14 +4,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
-import com.fpmislata.daw1.quantumkeys.persistance.dao.GenreDao;
-import com.fpmislata.daw1.quantumkeys.persistance.dao.impl.GenreDaoImpl;
 
 public class ProductRowMapper {
-    private final GenreDao genreDao;
 
     public ProductRowMapper() {
-        this.genreDao = new GenreDaoImpl();
     }
 
     public Product mapRow(ResultSet resultSet) throws SQLException {
@@ -29,7 +25,6 @@ public class ProductRowMapper {
         product.setOriginalPrice(resultSet.getDouble("original_price"));
         product.setDiscountedPrice(resultSet.getDouble("discounted_price"));
         product.setReleaseDate(resultSet.getDate("release_date").toLocalDate());
-        product.setGenres(genreDao.findByProduct(product.getId()));
         return product;
     }
 

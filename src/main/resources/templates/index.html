@@ -145,9 +145,9 @@
         </section>
         <section class="games-section">
             <div class="products-container">
-                <h1>Mejores Ofertas</h1>
+                <h1>Juegos recomendados</h1>
                 <div class="products-grid-container">
-                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}" th:each="product, i : ${products}"
+                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}" th:each="product, i : ${allProducts}"
                         th:if="${i.index < 6}">
                         <img th:src=" @{${product.pictureGame}}" alt="">
                         <div class="product-information">
@@ -160,10 +160,10 @@
         </section>
         <section class="games-section">
             <div class="products-container">
-                <h1>Mejores Ofertas</h1>
+                <h1>Juegos de Aventura</h1>
                 <div class="products-grid-container">
                     <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
-                        th:each=" product, i : ${products}" th:if="${i.index >= 6}">
+                        th:each="product, i : ${survivalProducts}">
                         <img th:src="@{${product.pictureGame}}" alt="">
                         <div class="product-information">
                             <div class="product-information-price" th:text="${product.discountedPrice + '€'}"></div>

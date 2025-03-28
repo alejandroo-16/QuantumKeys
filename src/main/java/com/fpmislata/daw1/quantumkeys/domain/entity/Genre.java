@@ -1,38 +1,38 @@
 package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 public class Genre {
-    private int idGenero;
-    private String nombreGenero;
+    private int id;
+    private String name;
 
     public Genre() {
     }
 
-    public Genre(int idGenero, String nombreGenero) {
-        this.idGenero = idGenero;
-        this.nombreGenero = nombreGenero;
+    public Genre(int id, String GenreName) {
+        this.id = id;
+        this.name = GenreName;
     }
 
-    public int getIdGenero() {
-        return idGenero;
+    public int getId() {
+        return id;
     }
 
-    public void setIdGenero(int idGenero) {
-        this.idGenero = idGenero;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public String getNombreGenero() {
-        return nombreGenero;
+    public String getName() {
+        return name;
     }
 
-    public void setNombreGenero(String nombreGenero) {
-        this.nombreGenero = nombreGenero;
+    public void setName(String GenreName) {
+        this.name = GenreName;
     }
 
     @Override
     public String toString() {
         return "Genero{" +
-                "idGenero=" + idGenero +
-                ", nombreGenero='" + nombreGenero + '\'' +
+                "id=" + id +
+                ", GenreName='" + name + '\'' +
                 '}';
     }
 }

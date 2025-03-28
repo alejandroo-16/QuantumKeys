@@ -34,7 +34,9 @@ public class GenreDaoImpl implements GenreDao {
 
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                genreRowMapper.mapRow(resultSet);
+                while (resultSet.next()) {
+                    genreRowMapper.mapRow(resultSet);
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -51,8 +53,9 @@ public class GenreDaoImpl implements GenreDao {
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
                 PreparedStatement preparedStatement = connection.prepareStatement(query);
                 ResultSet resultSet = preparedStatement.executeQuery();) {
-
-            genres.add(genreRowMapper.mapRow(resultSet));
+            while (resultSet.next()) {
+                genres.add(genreRowMapper.mapRow(resultSet));
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -62,14 +65,16 @@ public class GenreDaoImpl implements GenreDao {
     @Override
     public List<Genre> findByProduct(int id) {
         List<Genre> genres = new ArrayList<>();
-        String query = "SELECT * FROM genero g JOIN tiene t ON g.id_genre = t.?";
+        String query = "SELECT * FROM genero g JOIN tiene t ON g.id_genre = t.id_genre WHERE t.id_product = ?";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
                 PreparedStatement preparedStatement = connection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                genres.add(genreRowMapper.mapRow(resultSet));
+                while (resultSet.next()) {
+                    genres.add(genreRowMapper.mapRow(resultSet));
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();

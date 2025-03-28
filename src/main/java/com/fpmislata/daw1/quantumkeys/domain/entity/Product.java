@@ -6,8 +6,10 @@ import java.util.List;
 
 public class Product {
     private int id, gameScore;
-    private String name, gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription, platformName,
+    private String name;
+    private String gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription, platformName,
             minimunRequirements, recommendedRequirements;
+
     private double originalPrice, discountedPrice;
     private LocalDate releaseDate;
     List<Genre> genres = new ArrayList<>();

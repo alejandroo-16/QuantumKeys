@@ -172,7 +172,10 @@
                             Release date:<br>
                             <u th:text="${product.releaseDate}"></u><br>
                             Genre:<br>
-                            <u>Acción</u><br>
+                        <a th:each="genre, i : ${product.genres}" th:ref="@{'/genres' + ${genre.id}}">
+                            <u th:text="${genre.name} + ${i.last ? '' : ', '}"></u>
+                        </a>
+                        <br>
                         </p>
                     </div>
                 </div>

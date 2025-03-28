@@ -1,60 +1,45 @@
 package com.fpmislata.daw1.quantumkeys.domain.entity;
 
 public class ItemCart {
-    private Product producto;
-    private int idItemCarro;
-    private int idProduct;
-    private int cantidad;
+    private Product product;
+    private Cart cart;
+    private int quantity;
 
     public ItemCart() {
     }
 
-    public ItemCart(Product producto, int idItemCarro, int idProduct, int cantidad) {
-        this.producto = producto;
-        this.idItemCarro = idItemCarro;
-        this.idProduct = idProduct;
-        this.cantidad = cantidad;
+    public ItemCart(Product product, Cart cart, int quantity) {
+        this.product = product;
+        this.cart = cart;
+        this.quantity = quantity;
     }
 
-    public Product getProducto() {
-        return producto;
+    public Product getProduct() {
+        return product;
     }
 
-    public void setProducto(Product producto) {
-        this.producto = producto;
+    public void setProduct(Product product) {
+        this.product = product;
     }
 
-    public int getIdItemCarro() {
-        return idItemCarro;
+    public Cart getCart() {
+        return cart;
     }
 
-    public void setIdItemCarro(int idItemCarro) {
-        this.idItemCarro = idItemCarro;
+    public void setCart(Cart cart) {
+        this.cart = cart;
     }
 
-    public int getIdProduct() {
-        return idProduct;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setIdProduct(int idProduct) {
-        this.idProduct = idProduct;
-    }
-
-    public int getCantidad() {
-        return cantidad;
-    }
-
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     @Override
     public String toString() {
-        return "ItemCart{" +
-                "producto=" + producto +
-                ", idItemCarro=" + idItemCarro +
-                ", idProduct=" + idProduct +
-                ", cantidad=" + cantidad +
-                '}';
+        return "ItemCart [product=" + product + ", cart=" + cart + ", quantity=" + quantity + "]";
     }
 }

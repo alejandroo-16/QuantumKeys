@@ -15,8 +15,8 @@ public class DataBaseConnection {
 
     public DataBaseConnection() {
         this.dbUrl = "jdbc:mysql://localhost:3306/bd_quantumkeys";
-        this.dbUser = "root";
-        this.dbPassword = "root12345";
+        this.dbUser = "quantumkeys";
+        this.dbPassword = "quantumkeys12345";
     }
 
     public String getDbUrl() {
