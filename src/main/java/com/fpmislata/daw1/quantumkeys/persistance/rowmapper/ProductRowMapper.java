@@ -19,12 +19,12 @@ public class ProductRowMapper {
         product.setPictureGame(resultSet.getString("picture_game"));
         product.setPictureDeveloper(resultSet.getString("picture_developer"));
         product.setGameDescription(resultSet.getString("game_description"));
-        product.setPlatformName(resultSet.getString("platform_name"));
         product.setMinimunRequirements(resultSet.getString("minumum_requirements"));
         product.setRecommendedRequirements(resultSet.getString("recommended_requirements"));
         product.setOriginalPrice(resultSet.getDouble("original_price"));
         product.setDiscountedPrice(resultSet.getDouble("discounted_price"));
         product.setReleaseDate(resultSet.getDate("release_date").toLocalDate());
+        product.setPictureGameplay(resultSet.getString("picture_gameplay"));
         return product;
     }
 

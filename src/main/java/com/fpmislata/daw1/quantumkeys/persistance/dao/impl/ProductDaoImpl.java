@@ -25,7 +25,7 @@ public class ProductDaoImpl implements ProductDao {
     @Override
     public List<Product> findAllProducts() {
         List<Product> products = new ArrayList<>();
-        String query = "SELECT * FROM producto";
+        String query = "SELECT * FROM product";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
@@ -44,7 +44,7 @@ public class ProductDaoImpl implements ProductDao {
     @Override
     public Product findById(int id) {
         Product product = null;
-        String query = "SELECT * FROM producto WHERE id_product = ?";
+        String query = "SELECT * FROM product WHERE id_product = ?";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
@@ -65,7 +65,7 @@ public class ProductDaoImpl implements ProductDao {
     @Override
     public List<Product> findByGenre(String name) {
         List<Product> products = new ArrayList<>();
-        String query = "SELECT * FROM Producto p JOIN tiene t ON p.id_product = t.id_product JOIN genero g ON t.id_genre = g.id_genre WHERE LOWER(g.genre_name) = ?";
+        String query = "SELECT * FROM product p JOIN product_genre t ON p.id_product = t.id_product JOIN genre g ON t.id_genre = g.id_genre WHERE LOWER(g.genre_name) = ?";
         
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());

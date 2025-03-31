@@ -8,7 +8,7 @@ public class Product {
     private int id, gameScore;
     private String name;
     private String gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription, platformName,
-            minimunRequirements, recommendedRequirements;
+            minimunRequirements, recommendedRequirements, pictureGameplay;
 
     private double originalPrice, discountedPrice;
     private LocalDate releaseDate;
@@ -19,7 +19,7 @@ public class Product {
 
     public Product(int id, int gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
             String pictureDeveloper, String gameDescription, String platformName, String minimunRequirements,
-            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate) {
+            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate, String pictureGameplay) {
         this.id = id;
         this.gameScore = gameScore;
         this.name = name;
@@ -34,6 +34,7 @@ public class Product {
         this.originalPrice = originalPrice;
         this.discountedPrice = discountedPrice;
         this.releaseDate = releaseDate;
+        this.pictureGameplay=pictureGameplay;
     }
 
     public int getId() {
@@ -155,4 +156,13 @@ public class Product {
     public void setGenres(List<Genre> genres) {
         this.genres = genres;
     }
+
+    public String getPictureGameplay() {
+        return pictureGameplay;
+    }
+
+    public void setPictureGameplay(String pictureGameplay) {
+        this.pictureGameplay = pictureGameplay;
+    }
+    
 }

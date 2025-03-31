@@ -26,7 +26,7 @@ public class GenreDaoImpl implements GenreDao {
     @Override
     public Genre findById(int id) {
         Genre genre = new Genre();
-        String query = "SELECT * FROM genero WHERE g.id_product = ?";
+        String query = "SELECT * FROM genre WHERE g.id_product = ?";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
@@ -47,7 +47,7 @@ public class GenreDaoImpl implements GenreDao {
     @Override
     public List<Genre> findAll() {
         List<Genre> genres = new ArrayList<>();
-        String query = "SELECT * FROM genero";
+        String query = "SELECT * FROM genre";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
@@ -65,7 +65,7 @@ public class GenreDaoImpl implements GenreDao {
     @Override
     public List<Genre> findByProduct(int id) {
         List<Genre> genres = new ArrayList<>();
-        String query = "SELECT * FROM genero g JOIN tiene t ON g.id_genre = t.id_genre WHERE t.id_product = ?";
+        String query = "SELECT * FROM genre g JOIN product_genre t ON g.id_genre = t.id_genre WHERE t.id_product = ?";
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
