@@ -21,11 +21,13 @@ public class ItemCarroTest {
             "2, 2, 40",
             "3, 3, 30"
     })
+  
     void testItemCarroConstructor(Product product, Cart cart, int quantity) {
         //Arrange
         List<Product> products = new ArrayList<>();
 
         //Act
+
         ItemCart itemCarro = new ItemCart(product, cart, quantity);
 
 

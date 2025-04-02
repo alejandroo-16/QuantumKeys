@@ -50,6 +50,7 @@ public class CartTest {
     @DisplayName("Test del constructor de Cart con productos y cantidades")
     public void testCartWithProducts(int cartId, double total_price, double total_products) {
         // Crear productos de prueba
+
         Product product1 = new Product(); // OriginalPrice, DiscountedPrice
         Product product2 = new Product(); // OriginalPrice igual que DiscountedPrice
 
@@ -63,6 +64,7 @@ public class CartTest {
         items.add(item2);
 
         // Act: Crear el carrito con items y los valores totales
+
         Cart cart = new Cart();
 
         // Assert: Verificar los valores del carrito
