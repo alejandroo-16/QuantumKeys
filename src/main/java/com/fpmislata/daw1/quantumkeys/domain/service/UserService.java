@@ -6,4 +6,6 @@ public interface UserService {
     User findById (int id);
     User findByEmail(String email);
     User findByUsername(String username);
+    User createUser(User user);
+    void deleteUser(int id);
 }

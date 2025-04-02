@@ -6,4 +6,6 @@ public interface UserRepository {
     User findById(int id);
     User findByUsername(String username);
     User findByEmail(String email);
+    User createUser(User user);
+    void deleteUser(int id);
 }

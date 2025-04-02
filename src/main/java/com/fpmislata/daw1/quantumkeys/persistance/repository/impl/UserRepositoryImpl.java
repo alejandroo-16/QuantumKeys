@@ -26,4 +26,8 @@ public class UserRepositoryImpl implements UserRepository {
         return userDao.findByEmail(email);
     }
 
+    public User createUser(User user){return  userDao.createUser(user);}
+
+    public void deleteUser(int id) { userDao.deleteUser(id);}
+
 }
