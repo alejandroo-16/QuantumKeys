@@ -148,8 +148,8 @@
                 <h1>About</h1>
                 <p th:text="${product.gameDescription}"></p>
                 <div class="div-gameabout-images">
-                <div th:each="imageName, i : ${pictureGameplay}">
-                    <img class="image-gameabout" th:src="@{{img}(img=${imageName})}" alt="Imagen no encontrada">
+                <div th:each="img : ${pictureGameplay}">
+                    <img class="image-gameabout" th:src="@{${img}}" alt="Imagen no encontrada">
                 </div>
                 </div>                              
             </div>

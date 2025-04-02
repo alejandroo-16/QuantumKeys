@@ -54,7 +54,7 @@ create table if not exists product(
     release_date date not null,
     recommended_requirements varchar(200) not null,
     minumum_requirements varchar(200) not null,
-	game_description varchar(200) not null,
+	game_description varchar(2000) not null,
 	original_price decimal(10,2) not null,
     discounted_price decimal(10,2),
 	game_score decimal(3,2) not null,

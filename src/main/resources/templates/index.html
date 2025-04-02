@@ -162,6 +162,21 @@
         </section>
         <section class="games-section">
             <div class="products-container">
+                <h1>Nuevos Juegos</h1>
+                <div class="products-grid-container">
+                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}" th:each="product, i : ${allProducts}"
+                        th:if="${i.index > 5}">
+                        <img th:src=" @{${product.pictureGame}}" alt="">
+                        <div class="product-information">
+                            <div class="product-information-price" th:text="${product.discountedPrice + '€'}"></div>
+                            <div class="product-information-title" th:text="${product.name}"></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="games-section">
+            <div class="products-container">
                 <h1>Juegos de Aventura</h1>
                 <div class="products-grid-container">
                     <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
