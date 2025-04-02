@@ -1,10 +1,12 @@
-package com.fpmislata.daw1.quantumkeys.domain.entity;
+package com.fpmislata.daw1.quantumkeys.unit.domain.entity;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+
+import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
 
 public class GeneroTest {
 
@@ -18,8 +20,8 @@ public class GeneroTest {
         Genre genero = new Genre(idGenero, nombreGenero);
 
         assertAll(
-            () -> assertEquals(idGenero, genero.getIdGenero()),
-            () -> assertEquals(nombreGenero, genero.getNombreGenero())
+            () -> assertEquals(idGenero, genero.getId()),
+            () -> assertEquals(nombreGenero, genero.getName())
         );
     }
 }

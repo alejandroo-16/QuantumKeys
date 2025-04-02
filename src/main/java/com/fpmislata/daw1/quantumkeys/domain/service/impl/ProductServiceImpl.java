@@ -19,8 +19,10 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public Product findById(int id) {
         Product product = productRepository.findById(id);
-        product.setGenres(genreRepository.findByProduct(id));
-        return product; 
+        if (product != null) {
+            product.setGenres(genreRepository.findByProduct(id));
+        }
+        return product;
     }
 
     @Override
