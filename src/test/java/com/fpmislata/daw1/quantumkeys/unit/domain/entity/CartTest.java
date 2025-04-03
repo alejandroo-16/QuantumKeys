@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CartTest {
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "Cart::constructor - cartId={0}, totalPrice={1}, totalProducts={2}") 
     @CsvSource({
             "1, 100.0, 5.0",
             "2, 250.0, 10.0",
@@ -24,55 +24,52 @@ public class CartTest {
             "4, 99.99, 1.0"
     })
     @DisplayName("Test del constructor de Cart con cesta Vacia")
-    public void testCartConstructor(Product product,int cartId, double total_price, double total_products) {
-        //Arrange
+
+    public void testCartConstructor(int cartId, double totalPrice, double totalProducts) {
+ 
         List<ItemCart> items = new ArrayList<>();
+        Cart cart = new Cart(items, cartId, totalPrice, totalProducts);
 
-        // Act
-        Cart cart = new Cart(items, cartId, total_price, total_products);
-
-
-        // Assert
         assertAll (
                 () -> assertEquals(cartId, cart.getCartId()),
-                () -> assertEquals(total_price, cart.getTotal_price(), 0.001),
-                () -> assertEquals(total_products, cart.getTotal_products(), 0.001)
+                () -> assertEquals(totalPrice, cart.getTotalPrice(), 0.001),
+                () -> assertEquals(totalProducts, cart.getTotalProducts(), 0.001)
         );
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "Cart::constructor - cartId={0}, totalPrice={1}, totalProducts={2}")
     @CsvSource({
-            "1, 100.0, 5.0",
-            "2, 250.0, 10.0",
-            "3, 0.0, 0.0",
-            "4, 99.99, 1.0"
+            "1, 1500.0, 99.0",
+            "2, 0.0, 100.0",
+            "3, 10.0, 3.0",
+            "4, 199.99, 4.0"
     })
     @DisplayName("Test del constructor de Cart con productos y cantidades")
-    public void testCartWithProducts(int cartId, double total_price, double total_products) {
-        // Crear productos de prueba
+    
+    public void testCartWithProducts(int cartId, double totalPrice, double totalProducts) {
 
-        Product product1 = new Product(); // OriginalPrice, DiscountedPrice
-        Product product2 = new Product(); // OriginalPrice igual que DiscountedPrice
+        Product product1 = new Product(); 
+        Product product2 = new Product(); 
+        Cart cart1=new Cart();
+        Cart cart2=new Cart();
 
-        // Crear items con los productos y cantidades
-        ItemCart item1 = new ItemCart();  // 2 unidades de product1
-        ItemCart item2 = new ItemCart();  // 1 unidad de product2
+        
+        ItemCart item1 = new ItemCart(product1, cart1, totalProducts);  
+        ItemCart item2 = new ItemCart(product2, cart2, totalProducts);  
 
-        // Crear una lista de items
+        
         List<ItemCart> items = new ArrayList<>();
         items.add(item1);
         items.add(item2);
 
-        // Act: Crear el carrito con items y los valores totales
 
-        Cart cart = new Cart();
-
-        // Assert: Verificar los valores del carrito
+        Cart cart = new Cart(items, cartId, totalPrice, totalProducts);
+        
         assertAll(
                 () -> assertEquals(cartId, cart.getCartId()),
-                () -> assertEquals(total_price, cart.getTotal_price(), 0.001),
-                () -> assertEquals(total_products, cart.getTotal_products(), 0.001),
-                () -> assertEquals(3, cart.getItems().size())  // Verifica que hay 3 productos en total (2 de product1 y 1 de product2)
+                () -> assertEquals(totalPrice, cart.getTotalPrice(), 0.001),
+                () -> assertEquals(totalProducts, cart.getTotalProducts(), 0.001),
+                () -> assertEquals(2, cart.getItems().size())  
         );
     }
 

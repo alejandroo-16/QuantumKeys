@@ -3,12 +3,12 @@ package com.fpmislata.daw1.quantumkeys.domain.entity;
 public class ItemCart {
     private Product product;
     private Cart cart;
-    private int quantity;
+    private double quantity;
 
     public ItemCart() {
     }
 
-    public ItemCart(Product product, Cart cart, int quantity) {
+    public ItemCart(Product product, Cart cart, double quantity) {
         this.product = product;
         this.cart = cart;
         this.quantity = quantity;
@@ -30,11 +30,11 @@ public class ItemCart {
         this.cart = cart;
     }
 
-    public int getQuantity() {
+    public double getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(int quantity) {
+    public void setQuantity(double quantity) {
         this.quantity = quantity;
     }
 

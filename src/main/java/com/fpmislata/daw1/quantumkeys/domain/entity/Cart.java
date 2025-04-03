@@ -5,18 +5,18 @@ import java.util.List;
 public class Cart {
     private List<ItemCart> items;
     private int cartId;
-    private double total_price;
-    private double total_products;
+    private double totalPrice;
+    private double totalProducts;
 
     public Cart() {
 
     }
 
-    public Cart(List<ItemCart> items, int cartId, double total_price, double total_products) {
+    public Cart(List<ItemCart> items, int cartId, double totalPrice, double totalProducts) {
         this.items = items;
         this.cartId = cartId;
-        this.total_price = total_price;
-        this.total_products = total_products;
+        this.totalPrice = totalPrice;
+        this.totalProducts = totalProducts;
     }
 
     public List<ItemCart> getItems() {
@@ -35,20 +35,20 @@ public class Cart {
         this.cartId = cartId;
     }
 
-    public double getTotal_price() {
-        return total_price;
+    public double getTotalPrice() {
+        return totalPrice;
     }
 
-    public void setTotal_price(double total_price) {
-        this.total_price = total_price;
+    public void setTotalPrice(double totalPrice) {
+        this.totalPrice = totalPrice;
     }
 
-    public double getTotal_products() {
-        return total_products;
+    public double getTotalProducts() {
+        return totalProducts;
     }
 
-    public void setTotal_products(double total_products) {
-        this.total_products = total_products;
+    public void setTotalProducts(double totalProducts) {
+        this.totalProducts = totalProducts;
     }
 
     @Override
@@ -56,8 +56,8 @@ public class Cart {
         return "Cart{" +
                 "items=" + items +
                 ", cartId=" + cartId +
-                ", total_price=" + total_price +
-                ", total_products=" + total_products +
+                ", totalPrice=" + totalPrice +
+                ", totalProducts=" + totalProducts +
                 '}';
     }
 }
