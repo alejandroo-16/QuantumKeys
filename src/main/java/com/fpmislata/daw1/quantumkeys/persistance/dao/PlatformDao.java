@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 
-public interface PlatformDAO {
+public interface PlatformDao {
     Platform findById(int id);
     List<Platform> findByProduct(int id);
 }

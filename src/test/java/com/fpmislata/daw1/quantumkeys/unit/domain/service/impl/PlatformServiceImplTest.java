@@ -36,29 +36,45 @@ class PlatformServiceImplTest {
         @Test
         @DisplayName("Si le damos un id que no tenemos registrado devuelve null")
         void findById_givenIdNotFound_shouldReturnNull() {
+            //Arrange
             int idMuyAlto = 99;
             when(platformRepository.findById(idMuyAlto)).thenReturn(null);
-
+            //Act
             Platform result = platformService.findById(idMuyAlto);
+            //Assert
             assertNull(result);
+            //assertEquals(null, result);
         }
+
 
         @Test
         @DisplayName("Si le damos un id registrado concreto nos devuelve el producto")
         void findById_givenId_shouldReturnPlatform() {
-            Platform expectedPlatform = platformList.stream().filter(p -> p.getId() == 1).findFirst().orElse(null);
-            when(platformRepository.findById(expectedPlatform.getId())).thenReturn(expectedPlatform);
+            // Arrange
+            Platform expectedPlatform = new Platform(2, "TestPlatform"); // Usando un objeto creado dentro del test
+            int id = expectedPlatform.getId();
 
-            Platform result = platformService.findById(expectedPlatform.getId());
+            when(platformRepository.findById(id)).thenReturn(expectedPlatform);
+
+            //Act
+            Platform result = platformService.findById(id);
+
+            //Assert
             assertSame(expectedPlatform, result);
         }
 
         @Test
         void findById_givenDifferentId_shouldReturnDifferentPlatform() {
-            Platform expectedPlatform = platformList.get(2);
-            when(platformRepository.findById(expectedPlatform.getId())).thenReturn(expectedPlatform);
+            //Assert
+            Platform expectedPlatform = platformList.get(2); //Coge el tercer elemento de la lista que hemos creado fuera
+            int id = expectedPlatform.getId();
 
-            Platform result = platformService.findById(expectedPlatform.getId());
+            when(platformRepository.findById(id)).thenReturn(expectedPlatform);
+
+            //Act
+            Platform result = platformService.findById(id);
+
+            //Assert
             assertSame(expectedPlatform, result);
         }
     }

@@ -1,7 +1,7 @@
 package com.fpmislata.daw1.quantumkeys.persistance.dao.impl;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
-import com.fpmislata.daw1.quantumkeys.persistance.dao.PlatformDAO;
+import com.fpmislata.daw1.quantumkeys.persistance.dao.PlatformDao;
 import com.fpmislata.daw1.quantumkeys.persistance.database.DataBaseConnection;
 import com.fpmislata.daw1.quantumkeys.persistance.rowmapper.PlatformRowMapper;
 
@@ -9,13 +9,13 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlatformDAOImpl implements PlatformDAO {
+public class PlatformDaoImpl implements PlatformDao {
 
     private final DataBaseConnection dataBaseConnection;
 
     private PlatformRowMapper platformRowMapper;
 
-    public PlatformDAOImpl() {
+    public PlatformDaoImpl() {
         this.platformRowMapper = new PlatformRowMapper();
         this.dataBaseConnection = DataBaseConnection.getInstance();
     }
