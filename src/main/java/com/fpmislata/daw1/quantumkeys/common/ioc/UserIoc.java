@@ -12,14 +12,14 @@ public class UserIoc {
     private static UserRepository userRepository;
     private static UserDao userDao;
 
-    public static UserService creatService() {
+    public static UserService createService() {
         if (userService == null) {
-            userService = new UserServiceImpl(creaRepository());
+            userService = new UserServiceImpl(createRepository());
         }
         return userService;
     }
 
-    public static UserRepository creaRepository() {
+    public static UserRepository createRepository() {
         if (userRepository == null) {
             userRepository = new UserRepositoryImpl(createDao());
         }

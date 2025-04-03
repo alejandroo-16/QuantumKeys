@@ -25,5 +25,15 @@ public class UserDaoImpl implements UserDao{
     public User findByEmail(String email) {
         throw new UnsupportedOperationException("Unimplemented method 'findByEmail'");
     }
+
+    @Override
+    public User createUser(User user) {
+        throw new UnsupportedOperationException("Unimplemented method 'findByEmail'");
+    }
+
+    @Override
+    public void deleteUser(int id) {
+        throw new UnsupportedOperationException("Unimplemented method 'findByEmail'");
+    }
     
 }
