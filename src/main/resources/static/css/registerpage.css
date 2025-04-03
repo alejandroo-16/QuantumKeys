@@ -14,15 +14,12 @@ body {
     gap: 15px;
 }
 
-
-
 header .img-container{
     display: flex;
     flex-direction: row;
     justify-items: center;
     align-items: center;
     justify-content: center;
-    
 }
 
 header .img-container img{
@@ -34,6 +31,14 @@ header .img-container h1 {
     font-weight: 400;
     font-size: 25px;
     color: white;
+}
+
+header .img-container a{
+    text-decoration: none;
+}
+
+header .img-container a h1:hover {
+    color: #39ff14;
 }
 
 main {
@@ -77,8 +82,8 @@ input::placeholder{
 main .main-form .login-button{
     background-color: #39ff14;
     color: white;
-    width: 200px;
-    height: 50px;
+    width: 175px;
+    height: 42px;
     border-radius: 20px;
     font-size: 20px;
     cursor: pointer;
@@ -97,4 +102,59 @@ main .main-register-link a {
 
 main .main-register-link a:hover {
     text-decoration: underline;
+}
+
+@media (max-width:1100px) {
+    main .main-form .login-button{
+        width: 170px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    main .main-form{
+        width:425px ;
+    }
+}
+
+@media (max-width:910px) {
+    main .main-form .login-button{
+        width: 130px;
+        height: 39px;
+        font-size: 16px;
+    }
+
+    main .main-form{
+        width:400px ;
+    }
+}
+
+@media (max-width:770px) {
+    main .main-form .login-button{
+        width: 130px;
+        height: 39px;
+        font-size: 14px;
+
+    }
+
+    main .main-form{
+        width: 360px;
+    }
+}
+
+@media (max-width:640px) {
+
+    main .main-form .login-button{
+        width: 115px;
+        height: 37px;
+    }
+
+    main .main-form{
+        width: 340px;
+    }
+}
+
+@media (max-width:540px) {
+    main .main-form{
+        width:320px ;
+    }
 }

@@ -32,9 +32,4 @@ public class MainController {
     public String loginpage() {
         return "loginpage";
     }
-
-    @GetMapping("/registerpage")
-    public String registerpage() {
-        return "registerpage";
-    }
 }
