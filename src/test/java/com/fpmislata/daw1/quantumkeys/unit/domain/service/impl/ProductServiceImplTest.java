@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.impl.ProductServiceImpl;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
+import com.fpmislata.daw1.quantumkeys.persistance.repository.PlatformRepository;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.ProductRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -27,6 +28,9 @@ public class ProductServiceImplTest {
 
     @Mock
     private GenreRepository genreRepository;
+
+    @Mock
+    private PlatformRepository platformRepository;
 
     @InjectMocks
     private ProductServiceImpl productServiceImpl;
@@ -41,12 +45,12 @@ public class ProductServiceImplTest {
                     "rdr2.jpg",
                     "rockstar.jpg",
                     "Sumérgete en la vida de un forajido en el Viejo Oeste en esta epopeya que combina acción y aventura.",
-                    "PC, PlayStation, Xbox",
                     "Intel Core i5-2500K, 12GB RAM, NVIDIA GeForce GTX 770",
                     "Intel Core i7-4770K, 16GB RAM, NVIDIA GeForce GTX 1060",
                     59.99,
                     29.99,
-                    LocalDate.of(2018, 10, 26)),
+                    LocalDate.of(2018, 10, 26),
+                    "rockstar.jpg"),
             new Product(
                     3,
                     92,
@@ -56,12 +60,12 @@ public class ProductServiceImplTest {
                     "hollowknight.jpg",
                     "teamcherry.jpg",
                     "Explora un vasto reino subterráneo lleno de desafíos en este aclamado juego de plataformas y acción.",
-                    "PC, PlayStation, Nintendo Switch",
                     "Intel Core 2 Duo E5200, 4GB RAM, NVIDIA GeForce 9800GT",
                     "Intel Core i3-2100, 8GB RAM, NVIDIA GeForce GTX 560",
                     14.99,
                     9.99,
-                    LocalDate.of(2017, 2, 24)),
+                    LocalDate.of(2017, 2, 24),
+                    "hollowknight.jpg"),
             new Product(
                     1,
                     89,
@@ -71,12 +75,12 @@ public class ProductServiceImplTest {
                     "witcher3.jpg",
                     "cdprojekt.jpg",
                     "Un épico RPG de mundo abierto donde juegas como Geralt de Rivia, un cazador de monstruos en un mundo lleno de peligros.",
-                    "PC, PlayStation, Xbox",
                     "Intel Core i5-2500K, 8GB RAM, NVIDIA GeForce GTX 660",
                     "Intel Core i7-3770, 16GB RAM, NVIDIA GeForce GTX 770",
                     39.99,
                     19.99,
-                    LocalDate.of(2015, 5, 19)));
+                    LocalDate.of(2015, 5, 19),
+                    "witcher3.jpg"));
 
     @Nested
     class testFindById {

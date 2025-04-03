@@ -109,7 +109,7 @@ VALUES
 (5, 11), 
 (2, 12); 
 
-INSERT INTO platform (id_platform, name)
+INSERT INTO platform (id_platform, platform_name)
 VALUES
 (1,'PC'),
 (2,'PlayStation 5'),

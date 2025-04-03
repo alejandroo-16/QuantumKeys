@@ -14,7 +14,8 @@ public class ProductIoc {
 
     public static ProductService createService() {
         if (productService == null) {
-            productService = new ProductServiceImpl(createRepository(), GenreIoc.creaRepository());
+            productService = new ProductServiceImpl(createRepository(), GenreIoc.createRepository(),
+                    PlatformIoc.createRepository());
         }
         return productService;
     }

@@ -1,12 +1,13 @@
 package com.fpmislata.daw1.quantumkeys.persistance.dao.impl;
 
-import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.persistance.dao.PlatformDAO;
 import com.fpmislata.daw1.quantumkeys.persistance.database.DataBaseConnection;
 import com.fpmislata.daw1.quantumkeys.persistance.rowmapper.PlatformRowMapper;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PlatformDAOImpl implements PlatformDAO {
 
@@ -26,7 +27,7 @@ public class PlatformDAOImpl implements PlatformDAO {
 
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
-             PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
 
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -36,5 +37,26 @@ public class PlatformDAOImpl implements PlatformDAO {
             e.printStackTrace();
         }
         return platform;
+    }
+
+    @Override
+    public List<Platform> findByProduct(int id) {
+        List<Platform> platforms = new ArrayList<>();
+        String query = "SELECT * FROM platform pl JOIN product_platform pp ON pl.id_platform = pp.id_platform WHERE pp.id_product = ?";
+
+        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
+                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+
+            preparedStatement.setInt(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    platforms.add(platformRowMapper.mapRow(resultSet));
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return platforms;
     }
 }

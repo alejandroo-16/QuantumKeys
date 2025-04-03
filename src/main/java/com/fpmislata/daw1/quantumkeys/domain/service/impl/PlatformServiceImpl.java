@@ -1,5 +1,7 @@
 package com.fpmislata.daw1.quantumkeys.domain.service.impl;
 
+import java.util.List;
+
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.domain.service.PlatformService;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.PlatformRepository;
@@ -15,6 +17,11 @@ public class PlatformServiceImpl implements PlatformService {
     @Override
     public Platform findById(int id) {
         return platformRepository.findById(id);
+    }
+
+    @Override
+    public List<Platform> findByProduct(int id) {
+        return platformRepository.findByProduct(id);
     }
 
 }

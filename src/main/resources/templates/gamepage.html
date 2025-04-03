@@ -148,10 +148,10 @@
                 <h1>About</h1>
                 <p th:text="${product.gameDescription}"></p>
                 <div class="div-gameabout-images">
-                <div th:each="img : ${pictureGameplay}">
-                    <img class="image-gameabout" th:src="@{${img}}" alt="Imagen no encontrada">
+                    <div th:each="img : ${pictureGameplay}">
+                        <img class="image-gameabout" th:src="@{${img}}" alt="Imagen no encontrada">
+                    </div>
                 </div>
-                </div>                              
             </div>
 
             <div class="div-gamepage-price">
@@ -167,15 +167,17 @@
                     <div>
                         <p>Developer:<br>
                             <u th:text="${product.gameDeveloper}"></u><br>
-                            Publisher:<br>
-                            <u th:text="${product.gameDistributor}"></u><br>
+                            Platforms:<br>
+                            <a th:each="platform, i : ${product.platforms}" th:ref="@{'/platforms/' + ${platform.id}}">
+                                <u th:text="${platform.name} + ${i.last ? '' : ', '}"></u>
+                            </a><br>
                             Release date:<br>
                             <u th:text="${product.releaseDate}"></u><br>
                             Genre:<br>
-                        <a th:each="genre, i : ${product.genres}" th:ref="@{'/genres' + ${genre.id}}">
-                            <u th:text="${genre.name} + ${i.last ? '' : ', '}"></u>
-                        </a>
-                        <br>
+                            <a th:each="genre, i : ${product.genres}" th:ref="@{'/genres' + ${genre.id}}">
+                                <u th:text="${genre.name} + ${i.last ? '' : ', '}"></u>
+                            </a>
+                            <br>
                         </p>
                     </div>
                 </div>

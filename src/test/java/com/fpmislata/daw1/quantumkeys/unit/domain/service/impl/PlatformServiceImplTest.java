@@ -46,7 +46,7 @@ class PlatformServiceImplTest {
         @Test
         @DisplayName("Si le damos un id registrado concreto nos devuelve el producto")
         void findById_givenId_shouldReturnPlatform() {
-            Platform expectedPlatform = platformList.stream().filter(p -> p.getId() == 1)
+            Platform expectedPlatform = platformList.stream().filter(p -> p.getId() == 1).findFirst().orElse(null);
             when(platformRepository.findById(expectedPlatform.getId())).thenReturn(expectedPlatform);
 
             Platform result = platformService.findById(expectedPlatform.getId());

@@ -12,14 +12,14 @@ public class GenreIoc {
     private static GenreRepository genreRepository;
     private static GenreDao genreDao;
 
-    public static GenreService creatService() {
+    public static GenreService createService() {
         if (genreService == null) {
-            genreService = new GenreServiceImpl(creaRepository());
+            genreService = new GenreServiceImpl(createRepository());
         }
         return genreService;
     }
 
-    public static GenreRepository creaRepository() {
+    public static GenreRepository createRepository() {
         if (genreRepository == null) {
             genreRepository = new GenreRepositoryImpl(createDao());
         }

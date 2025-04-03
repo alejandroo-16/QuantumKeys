@@ -79,7 +79,7 @@ create table if not exists product_genre(
 
 create table if not exists platform(
 	id_platform int auto_increment primary key,
-	name varchar(50) not null    
+	platform_name varchar(50) not null    
 );
 
 create table if not exists product_platform(

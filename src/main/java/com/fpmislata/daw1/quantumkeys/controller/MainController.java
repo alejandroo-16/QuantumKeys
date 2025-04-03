@@ -19,7 +19,7 @@ public class MainController {
     @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("allProducts", productService.findAllProducts());
-        model.addAttribute("survivalProducts", productService.findByGenre("survival"));
+        model.addAttribute("survivalProducts", productService.findByGenre("open world"));
         return "index";
     }
 

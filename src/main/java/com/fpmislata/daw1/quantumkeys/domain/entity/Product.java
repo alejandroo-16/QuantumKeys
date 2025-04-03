@@ -7,19 +7,21 @@ import java.util.List;
 public class Product {
     private int id, gameScore;
     private String name;
-    private String gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription, platformName,
+    private String gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription,
             minimunRequirements, recommendedRequirements, pictureGameplay;
 
     private double originalPrice, discountedPrice;
     private LocalDate releaseDate;
+    List<Platform> platforms = new ArrayList<>();
     List<Genre> genres = new ArrayList<>();
 
     public Product() {
     }
 
     public Product(int id, int gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
-            String pictureDeveloper, String gameDescription, String platformName, String minimunRequirements,
-            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate, String pictureGameplay) {
+            String pictureDeveloper, String gameDescription, String minimunRequirements,
+            String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate,
+            String pictureGameplay) {
         this.id = id;
         this.gameScore = gameScore;
         this.name = name;
@@ -28,13 +30,12 @@ public class Product {
         this.pictureGame = pictureGame;
         this.pictureDeveloper = pictureDeveloper;
         this.gameDescription = gameDescription;
-        this.platformName = platformName;
         this.minimunRequirements = minimunRequirements;
         this.recommendedRequirements = recommendedRequirements;
         this.originalPrice = originalPrice;
         this.discountedPrice = discountedPrice;
         this.releaseDate = releaseDate;
-        this.pictureGameplay=pictureGameplay;
+        this.pictureGameplay = pictureGameplay;
     }
 
     public int getId() {
@@ -101,12 +102,12 @@ public class Product {
         this.gameDescription = gameDescription;
     }
 
-    public String getPlatformName() {
-        return platformName;
+    public List<Platform> getPlatforms() {
+        return platforms;
     }
 
-    public void setPlatformName(String platformName) {
-        this.platformName = platformName;
+    public void setPlatforms(List<Platform> platforms) {
+        this.platforms = platforms;
     }
 
     public String getMinimunRequirements() {
@@ -164,5 +165,5 @@ public class Product {
     public void setPictureGameplay(String pictureGameplay) {
         this.pictureGameplay = pictureGameplay;
     }
-    
+
 }
