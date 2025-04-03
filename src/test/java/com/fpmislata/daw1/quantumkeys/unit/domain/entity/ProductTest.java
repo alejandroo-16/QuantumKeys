@@ -46,6 +46,6 @@ public class ProductTest {
                 () -> assertEquals(releaseDate, product.getReleaseDate()),
                 () -> assertEquals(pictureGameplay, product.getPictureGameplay()));
     }
-    */
+    
 
 }

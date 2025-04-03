@@ -319,6 +319,7 @@ main .main-gamepage-image-section aside > h2 {
     justify-content: right;
     margin-top: 10px;
     gap: 15px;
+    margin-right: 10%;
 }
 
 .body-gamepage-about-section .button-add-to-cart{
@@ -569,6 +570,7 @@ footer div {
 
     .body-gamepage-about-section .div-gamepage-price .info-juego > div{
         justify-content: center;
+        margin-right: 0%;
     }
 
 
