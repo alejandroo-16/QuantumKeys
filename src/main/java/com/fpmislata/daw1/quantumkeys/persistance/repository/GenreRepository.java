@@ -6,6 +6,7 @@ import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
 
 public interface GenreRepository {
     Genre findById(int id);
+    Genre findByGenre(String name);
     List<Genre> findAll();
     List<Genre> findByProduct(int id);
 }

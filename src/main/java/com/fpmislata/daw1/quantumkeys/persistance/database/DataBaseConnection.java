@@ -1,10 +1,14 @@
 package com.fpmislata.daw1.quantumkeys.persistance.database;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
 public class DataBaseConnection {
     private static DataBaseConnection instance = null;
-    private final String dbUrl;
-    private final String dbUser;
-    private final String dbPassword;
+    private String dbUrl;
+    private String dbUser;
+    private String dbPassword;
 
     public static DataBaseConnection getInstance() {
         if (instance == null) {
@@ -14,9 +18,16 @@ public class DataBaseConnection {
     }
 
     public DataBaseConnection() {
-        this.dbUrl = "jdbc:mysql://localhost:3306/bd_quantumkeys";
-        this.dbUser = "quantumkeys";
-        this.dbPassword = "quantumkeys12345";
+        Properties properties = new Properties();
+
+        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("application.properties")) {
+            properties.load(inputStream);
+            this.dbUrl = properties.getProperty("db.quantumkeys.url");
+            this.dbUser = properties.getProperty("db.quantumkeys.user");
+            this.dbPassword = properties.getProperty("db.quantumkeys.password");
+        } catch (IOException e) {
+            throw new RuntimeException("Archivo no encontrado" + e.getMessage());
+        }
     }
 
     public String getDbUrl() {

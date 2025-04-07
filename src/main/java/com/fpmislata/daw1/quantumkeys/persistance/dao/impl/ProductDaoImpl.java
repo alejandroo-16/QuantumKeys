@@ -66,7 +66,28 @@ public class ProductDaoImpl implements ProductDao {
     public List<Product> findByGenre(String name) {
         List<Product> products = new ArrayList<>();
         String query = "SELECT * FROM product p JOIN product_genre t ON p.id_product = t.id_product JOIN genre g ON t.id_genre = g.id_genre WHERE LOWER(g.genre_name) = ?";
-        
+
+        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
+                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+
+            preparedStatement.setString(1, name);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    products.add(productRowMapper.mapRow(resultSet));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return products;
+    }
+
+    @Override
+    public List<Product> findByPlatform(String name) {
+        List<Product> products = new ArrayList<>();
+        String query = "SELECT * FROM product pr JOIN product_platform pp ON pr.id_product = pp.id_product JOIN platform pl ON pp.id_platform = pl.id_platform WHERE LOWER(pl.platform_name) = ?";
+
         try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
                 dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
                 PreparedStatement preparedStatement = connection.prepareStatement(query)) {

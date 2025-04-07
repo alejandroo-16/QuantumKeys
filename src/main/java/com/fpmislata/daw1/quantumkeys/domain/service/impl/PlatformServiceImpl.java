@@ -24,4 +24,14 @@ public class PlatformServiceImpl implements PlatformService {
         return platformRepository.findByProduct(id);
     }
 
+    @Override
+    public List<Platform> findAllPlatforms() {
+        return platformRepository.findAllPlatforms();
+    }
+
+    @Override
+    public Platform findByPlatform(String name) {
+        return platformRepository.findByPlatform(name.toLowerCase());
+    }
+
 }

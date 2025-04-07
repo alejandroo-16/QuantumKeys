@@ -29,4 +29,9 @@ public class GenreServiceImpl implements GenreService {
         return genreRepository.findByProduct(product.getId());
     }
 
+    @Override
+    public Genre findByGenre(String name) {
+        return genreRepository.findByGenre(name);
+    }
+
 }

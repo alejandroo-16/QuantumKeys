@@ -1,5 +1,6 @@
 package com.fpmislata.daw1.quantumkeys.unit.domain.service.impl;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
@@ -14,6 +15,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.impl.ProductServiceImpl;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
@@ -82,6 +85,16 @@ public class ProductServiceImplTest {
                     LocalDate.of(2015, 5, 19),
                     "witcher3.jpg"));
 
+    private final List<Genre> genresList = List.of(
+            new Genre(1, "Action"),
+            new Genre(2, "Adventure"),
+            new Genre(3, "Role-Playing"));
+
+    private final List<Platform> platformsList = List.of(
+            new Platform(1, "PlayStation 5"),
+            new Platform(2, "Xbox Series X"),
+            new Platform(3, "Nintendo Switch"));
+
     @Nested
     class testFindById {
         @Test
@@ -96,6 +109,28 @@ public class ProductServiceImplTest {
             when(productRepository.findById(1)).thenReturn(null);
             Product productResult = productServiceImpl.findById(1);
             assertNull(productResult);
+        }
+
+        @Test
+        void GivenExistentId_shouldReturnGenres() {
+            when(genreRepository.findByProduct(1)).thenReturn(genresList);
+            when(productRepository.findById(1)).thenReturn(productsList.getFirst());
+            Product productResult = productServiceImpl.findById(1);
+
+            assertAll(
+                    () -> assertEquals(productsList.getFirst(), productResult),
+                    () -> assertEquals(genresList, productResult.getGenres()));
+        }
+
+        @Test
+        void GivenExistentId_shouldReturnPlatforms() {
+            when(platformRepository.findByProduct(1)).thenReturn(platformsList);
+            when(productRepository.findById(1)).thenReturn(productsList.getFirst());
+            Product productResult = productServiceImpl.findById(1);
+
+            assertAll(
+                    () -> assertEquals(productsList.getFirst(), productResult),
+                    () -> assertEquals(platformsList, productResult.getPlatforms()));
         }
     }
 
@@ -123,6 +158,25 @@ public class ProductServiceImplTest {
             when(productRepository.findAllProducts()).thenReturn(productsList);
             List<Product> productsResultado = productServiceImpl.findAllProducts();
             assertEquals(productsList, productsResultado);
+        }
+    }
+
+    @Nested
+    class testFindByPlatform {
+        @Test
+        void givenExistentPlatform_shouldReturnProducts() {
+            when(productRepository.findByPlatform("pc")).thenReturn(productsList);
+            List<Product> productsResult = productServiceImpl.findByPlatform("pc");
+            
+            assertEquals(productsList, productsResult);
+        }
+
+        @Test
+        void givenNonExistentPlatform_shouldReturnNull() {
+            when(productRepository.findByPlatform("pc")).thenReturn(null);
+            List<Product> productResult = productServiceImpl.findByPlatform("pc");
+
+            assertNull(productResult);
         }
     }
 }

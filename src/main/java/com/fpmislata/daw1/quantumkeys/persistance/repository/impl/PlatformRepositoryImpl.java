@@ -22,4 +22,14 @@ public class PlatformRepositoryImpl implements PlatformRepository {
     public List<Platform> findByProduct(int id) {
         return platformDAO.findByProduct(id);
     }
+
+    @Override
+    public List<Platform> findAllPlatforms() {
+        return platformDAO.findAllPlatforms();
+    }
+
+    @Override
+    public Platform findByPlatform(String name) {
+        return platformDAO.findByPlatform(name);
+    }
 }

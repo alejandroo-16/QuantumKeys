@@ -3,11 +3,12 @@
     padding: 0;
     font-family: 'Barlow', sans-serif;
 }
+
 body {
     width: 100%;
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: 80px auto 100px;
+    grid-template-rows: auto auto auto;
     background-color: #323232;
 }
 
@@ -22,6 +23,7 @@ header {
     padding: 0 15px;
     z-index: 100;
 }
+
 header .img-container {
     display: flex;
     align-items: center;
@@ -30,12 +32,13 @@ header .img-container {
     cursor: pointer;
 }
 
-header .img-container a{
+header .img-container a {
     text-decoration: none;
 }
 
 
-header .img-container a img,svg {
+header .img-container a img,
+svg {
     width: 80px;
     cursor: pointer;
 }
@@ -80,10 +83,12 @@ header .nav-bar nav ul li a {
     color: white;
     gap: 5px;
 }
-.icon{
+
+.icon {
     transition: all 0.2s ease-in-out;
 }
-.icon:hover{
+
+.icon:hover {
     color: #39ff14;
 }
 
@@ -106,10 +111,13 @@ header .nav-bar .search-icon i {
     padding: 10px;
     border-radius: 50%;
 }
-header .nav-bar nav ul li a svg, header .secondary-nav-bar ul li a svg {
+
+header .nav-bar nav ul li a svg,
+header .secondary-nav-bar ul li a svg {
     height: 20px;
     width: 20px;
 }
+
 header .secondary-nav-bar {
     position: absolute;
     bottom: -50px;
@@ -123,12 +131,12 @@ header .secondary-nav-bar {
 }
 
 header .secondary-nav-bar ul {
-    display:  flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     list-style: none;
     gap: 30px;
-} 
+}
 
 header .secondary-nav-bar ul li a {
     display: flex;
@@ -141,10 +149,10 @@ header .secondary-nav-bar ul li a {
 }
 
 header .secondary-nav-bar ul li a:hover {
-    color:  white;
+    color: white;
 }
 
-header .secondary-nav-bar ul li a svg{
+header .secondary-nav-bar ul li a svg {
     text-decoration: none;
 }
 
@@ -155,13 +163,13 @@ header .user-container {
     gap: 20px;
 }
 
-header .user-container .cart-container a{
+header .user-container .cart-container a {
     color: white;
     font-size: 30px;
     transition: all 0.3s;
 }
 
-header .user-container .cart-container a:hover{
+header .user-container .cart-container a:hover {
     color: #39ff14;
     /* opacity: 0.8; */
     transition: all 0.3s;
@@ -174,12 +182,14 @@ header .user-container img {
     border-radius: 50%;
     margin: 0 15px;
 }
+
 main {
     display: grid;
     grid-template-columns: 100%;
     grid-template-rows: auto auto auto;
     row-gap: 30px;
 }
+
 main .main-gamepage-image-section {
     width: 100%;
     height: 500px;
@@ -195,7 +205,7 @@ main .main-gamepage-image-section {
 main .main-gamepage-image-section aside {
     height: fit-content;
     display: flex;
-    background-color: rgba(0,0,0, 0.45);
+    background-color: rgba(0, 0, 0, 0.45);
     align-self: center;
     flex-direction: row;
     align-items: center;
@@ -209,34 +219,35 @@ main .main-gamepage-image-section aside {
     border-radius: 50px;
 }
 
-main .main-gamepage-image-section .aside-naugthydog,.aside-tickverde{
+main .main-gamepage-image-section .aside-naugthydog,
+.aside-tickverde {
     width: 70px;
     padding: 10px;
     position: relative;
     border-radius: 50%;
 }
 
-main .main-gamepage-image-section aside > h2 {
+main .main-gamepage-image-section aside>h2 {
     font-size: 25px;
     font-weight: 300;
 }
 
 .body-gamepage-about-section {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     grid-template-rows: 100%;
     color: white;
 }
 
-.div-gamepage-about{
+.div-gamepage-about {
     display: grid;
-    grid-template-columns: repeat(1,1fr);
+    grid-template-columns: repeat(1, 1fr);
     grid-template-rows: 50px 100px 250px;
     align-items: center;
     justify-items: center;
 }
 
-.body-gamepage-about-section .div-gamepage-about .div-gameabout-images{
+.body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
     display: flex;
     flex-direction: row;
     gap: 30px;
@@ -245,17 +256,18 @@ main .main-gamepage-image-section aside > h2 {
     margin-top: 25px;
 }
 
-.body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout{
+.body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
     height: 200px;
     width: auto;
     transition: all 0.3s ease-in-out;
 }
-.body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout:hover{
+
+.body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout:hover {
     cursor: pointer;
-    transform: scale(1.1,1.1);
+    transform: scale(1.1, 1.1);
 }
 
-.body-gamepage-about-section > div{
+.body-gamepage-about-section>div {
     text-align: center;
     width: 100%;
 }
@@ -267,7 +279,7 @@ main .main-gamepage-image-section aside > h2 {
     top: -85px;
 }
 
-.body-gamepage-about-section h1{
+.body-gamepage-about-section h1 {
     font-size: 30px;
 }
 
@@ -278,30 +290,32 @@ main .main-gamepage-image-section aside > h2 {
     padding-left: 10%;
     padding-right: 10%;
 }
+
 .body-gamepage-about-section .div-gamepage-price p {
     margin: 5px;
     padding: 0;
     text-align: right;
 }
 
-.body-gamepage-about-section .div-gamepage-price{
+.body-gamepage-about-section .div-gamepage-price {
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
     top: -55px;
 }
-.body-gamepage-about-section .div-gamepage-price h1{
+
+.body-gamepage-about-section .div-gamepage-price h1 {
     margin-top: 10px;
 }
 
-.body-gamepage-about-section div > h4 {
+.body-gamepage-about-section div>h4 {
     font-weight: 300;
     font-size: 20px;
 }
 
 
-.body-gamepage-about-section .div-gamepage-price > div {
+.body-gamepage-about-section .div-gamepage-price>div {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -312,7 +326,7 @@ main .main-gamepage-image-section aside > h2 {
     margin-top: 15px;
 }
 
-.body-gamepage-about-section .div-gamepage-price .info-juego > div {
+.body-gamepage-about-section .div-gamepage-price .info-juego>div {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -322,7 +336,18 @@ main .main-gamepage-image-section aside > h2 {
     margin-right: 10%;
 }
 
-.body-gamepage-about-section .button-add-to-cart{
+.body-gamepage-about-section .div-gamepage-price .info-juego a {
+    text-decoration: none;
+    color: white;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.body-gamepage-about-section .div-gamepage-price .info-juego a:hover {
+    color: #39ff14;
+}
+
+.body-gamepage-about-section .button-add-to-cart {
     display: flex;
     align-items: center;
     justify-content: space-evenly;
@@ -337,7 +362,7 @@ main .main-gamepage-image-section aside > h2 {
     transition: all 0.3s ease-in-out;
 }
 
-.body-gamepage-about-section .button-add-to-cart:hover{
+.body-gamepage-about-section .button-add-to-cart:hover {
     transform: scale(1.1);
     cursor: pointer;
 }
@@ -349,7 +374,7 @@ footer {
     justify-content: space-between;
     background-color: #171515;
     color: white;
-    padding: 30px;
+    padding: 20px;
 }
 
 footer h1 {
@@ -377,12 +402,13 @@ footer div {
     align-items: center;
 }
 
-@media (max-width: 1628px){
-    .div-gamepage-about{
+@media (max-width: 1628px) {
+    .div-gamepage-about {
         padding: 20px;
         grid-template-rows: 50px 125px auto;
     }
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images{
+
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
         flex-direction: column;
         margin-left: 0;
     }
@@ -430,33 +456,38 @@ footer div {
     main .main-page-image-section aside {
         margin-left: 50px;
     }
-    main .main-gamepage-image-section aside{
+
+    main .main-gamepage-image-section aside {
         width: 250px;
     }
-    main .main-gamepage-image-section .aside-naugthydog, .aside-tickverde{
+
+    main .main-gamepage-image-section .aside-naugthydog,
+    .aside-tickverde {
         width: 50px;
     }
-    main .main-gamepage-image-section aside > h2{
+
+    main .main-gamepage-image-section aside>h2 {
         font-size: 20px;
     }
 
-    .imagen-mitad-juego{
+    .imagen-mitad-juego {
         width: 350px;
         top: -75px;
     }
-    .div-gamepage-about{
+
+    .div-gamepage-about {
         padding: 20px;
         grid-template-rows: 50px 150px auto;
     }
 
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout{
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
         height: 185px;
     }
-    .body-gamepage-about-section .button-add-to-cart{
+
+    .body-gamepage-about-section .button-add-to-cart {
         width: 150px;
         font-size: 16px;
     }
-    
 
     footer {
         padding: 20px;
@@ -466,21 +497,23 @@ footer div {
         font-size: 20px;
     }
 
-    footer svg{
+    footer svg {
         height: 25px;
         width: 25px;
     }
 }
 
-@media (max-width: 897px){
-    main .main-gamepage-image-section{
+@media (max-width: 897px) {
+    main .main-gamepage-image-section {
         height: 400px;
     }
-    .imagen-mitad-juego{
+
+    .imagen-mitad-juego {
         width: 300px;
         top: -60px;
     }
-    .body-gamepage-about-section .div-gamepage-price > div{
+
+    .body-gamepage-about-section .div-gamepage-price>div {
         top: -70px;
     }
 }
@@ -493,20 +526,25 @@ footer div {
     header .img-container h1 {
         font-size: 15px;
     }
-    main .main-gamepage-image-section{
+
+    main .main-gamepage-image-section {
         height: 300px;
     }
-    .imagen-mitad-juego{
+
+    .imagen-mitad-juego {
         width: 250px;
         top: -50px;
     }
-    .body-gamepage-about-section .div-gamepage-price > div{
+
+    .body-gamepage-about-section .div-gamepage-price>div {
         top: -60px;
     }
-    .div-gamepage-about{
+
+    .div-gamepage-about {
         grid-template-rows: 50px 200px auto;
     }
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout{
+
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
         height: 150px;
     }
 }
@@ -517,24 +555,29 @@ footer div {
     }
 
     header .secondary-nav-bar {
-        display: flex;    
+        display: flex;
     }
-    .imagen-mitad-juego{
+
+    .imagen-mitad-juego {
         display: none;
     }
-    .body-gamepage-about-section .div-gamepage-price{
+
+    .body-gamepage-about-section .div-gamepage-price {
         top: 0;
         order: 1;
         width: 100%;
     }
-    .body-gamepage-about-section .div-gamepage-price > div{
+
+    .body-gamepage-about-section .div-gamepage-price>div {
         top: 0;
         margin-top: 0;
     }
-    .body-gamepage-about-section .div-gamepage-price h1{
+
+    .body-gamepage-about-section .div-gamepage-price h1 {
         margin-top: 20px;
     }
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images{
+
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
         flex-direction: row;
         overflow-x: scroll;
         scrollbar-width: none;
@@ -543,32 +586,36 @@ footer div {
         order: 1;
         margin: 20px 50px 20px 50px;
     }
-    .body-gamepage-about-section{
-        grid-template-columns: repeat(1,1fr);
+
+    .body-gamepage-about-section {
+        grid-template-columns: repeat(1, 1fr);
         grid-template-rows: none;
     }
 
-    .body-gamepage-about-section p{
-        order:3;
+    .body-gamepage-about-section p {
+        order: 3;
         margin: 20px 0px;
     }
-    .body-gamepage-about-section > div{
+
+    .body-gamepage-about-section>div {
         width: 90%;
         order: 2;
     }
-    .div-gamepage-about{
+
+    .div-gamepage-about {
         grid-template-rows: auto auto auto;
     }
-    .div-gamepage-about > h1{
+
+    .div-gamepage-about>h1 {
         order: 2;
     }
 
-    .body-gamepage-about-section .div-gamepage-price p{
+    .body-gamepage-about-section .div-gamepage-price p {
         text-align: center;
         margin: 0;
     }
 
-    .body-gamepage-about-section .div-gamepage-price .info-juego > div{
+    .body-gamepage-about-section .div-gamepage-price .info-juego>div {
         justify-content: center;
         margin-right: 0%;
     }
@@ -607,14 +654,14 @@ footer div {
     }
 
     footer {
-        padding: 10px;
+        padding: 15px;
     }
 
     footer h1 {
         font-size: 15px;
     }
 
-    footer svg{
+    footer svg {
         height: 18px;
         width: 18px;
     }

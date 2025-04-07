@@ -9,6 +9,8 @@ public interface ProductService {
     Product findById(int id);
 
     List<Product> findByGenre(String name);
+
+    List<Product> findByPlatform(String name);
     
     List<Product> findAllProducts();
 }

@@ -81,4 +81,25 @@ public class GenreDaoImpl implements GenreDao {
         }
         return genres;
     }
+
+    @Override
+    public Genre findByGenre(String name) {
+        Genre genre = null;
+        String query = "SELECT * FROM genre ge WHERE LOWER(ge.genre_name) = ?";
+
+        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
+                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+
+            preparedStatement.setString(1, name);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    genre = genreRowMapper.mapRow(resultSet);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return genre;
+    }
 }

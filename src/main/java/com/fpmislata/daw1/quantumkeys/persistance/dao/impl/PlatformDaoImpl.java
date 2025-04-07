@@ -54,9 +54,49 @@ public class PlatformDaoImpl implements PlatformDao {
                     platforms.add(platformRowMapper.mapRow(resultSet));
                 }
             }
-        } catch (Exception e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return platforms;
+    }
+
+    @Override
+    public List<Platform> findAllPlatforms() {
+        List<Platform> platforms = new ArrayList<>();
+        String query = "SELECT * FROM platform";
+
+        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
+                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
+                PreparedStatement preparedStatement = connection.prepareStatement(query);
+                ResultSet resultSet = preparedStatement.executeQuery()) {
+
+            while (resultSet.next()) {
+                platforms.add(platformRowMapper.mapRow(resultSet));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return platforms;
+    }
+
+    @Override
+    public Platform findByPlatform(String name) {
+        Platform platform = null;
+        String query = "SELECT * FROM platform pl WHERE LOWER(pl.platform_name) = ?";
+
+        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
+                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
+                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+
+            preparedStatement.setString(1, name);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    platform = platformRowMapper.mapRow(resultSet);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return platform;
     }
 }

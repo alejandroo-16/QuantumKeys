@@ -1,0 +1,442 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Barlow', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    background-color: #323232;
+}
+
+svg {
+    cursor: pointer;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 100%;
+    backdrop-filter: blur(35px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 0 15px;
+    z-index: 100;
+}
+
+header .img-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+}
+
+.icon {
+    transition: all 0.2s ease-in-out;
+}
+
+.icon:hover {
+    color: #39ff14;
+}
+
+header .img-container {
+    cursor: pointer;
+}
+
+header .img-container a img {
+    width: 80px;
+    cursor: pointer;
+}
+
+header .img-container a {
+    text-decoration: none;
+}
+
+header .img-container a h1 {
+    font-weight: 400;
+    font-size: 25px;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+header .img-container a h1:hover {
+    color: #39ff14;
+}
+
+header .nav-bar {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+header .nav-bar nav {
+    display: flex;
+    align-items: center;
+}
+
+header .nav-bar nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+header .nav-bar nav ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    gap: 5px;
+}
+
+header .nav-bar nav ul li a svg,
+header .secondary-nav-bar ul li a svg {
+    height: 20px;
+    width: 20px;
+}
+
+header .nav-bar .search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+header .nav-bar .search-icon:hover {
+    scale: 1.1;
+}
+
+header .nav-bar .search-icon i {
+    font-size: 30px;
+    color: black;
+    background-color: #39ff14;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+header .user-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+header .user-container .cart-container a {
+    color: white;
+    font-size: 30px;
+    transition: all 0.3s;
+}
+
+header .user-container .cart-container a:hover {
+    color: #39ff14;
+    /* opacity: 0.8; */
+    transition: all 0.3s;
+}
+
+header .user-container img {
+    height: 50px;
+    width: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+header .user-container img:hover {
+    scale: 1.1;
+}
+
+header .secondary-nav-bar {
+    position: absolute;
+    bottom: -50px;
+    height: 50px;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: linear-gradient(to right, #1bff76, #009d89);
+}
+
+header .secondary-nav-bar ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+}
+
+header .secondary-nav-bar ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: black;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+header .secondary-nav-bar ul li a:hover {
+    color: white;
+}
+
+header .secondary-nav-bar ul li a svg {
+    text-decoration: none;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto;
+    row-gap: 80px;
+    margin-bottom: auto;
+}
+
+main .games-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+main .games-section .products-container {
+    height: 100%;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    row-gap: 25px;
+    padding-top: 40px;
+}
+
+main .games-section .products-container h1 {
+    width: 100%;
+    text-align: left;
+    font-size: 30px;
+    font-weight: 500;
+    color: white;
+    text-align: left;
+}
+
+main .games-section .products-container .products-grid-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+main .games-section .products-container .products-grid-container .product-card {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+    min-width: 180px;
+    text-decoration: none;
+}
+
+main .games-section .products-container .products-grid-container .product-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+main .games-section .products-container .products-grid-container .product-card img:hover {
+    scale: 1.1;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+main .games-section .products-container .products-grid-container .product-card .product-information {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    font-size: 18px;
+    gap: 20px;
+}
+
+main .games-section .products-container .products-grid-container .product-card .product-information .product-information-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: auto;
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #171515;
+    color: white;
+    padding: 20px;
+}
+
+footer h1 {
+    font-weight: 400;
+    font-size: 25px;
+}
+
+footer svg {
+    color: white;
+    width: 35px;
+    height: 35px;
+    transition: all 0.3s;
+}
+
+footer svg:hover {
+    color: #39ff14;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+footer div {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+}
+
+@media (max-width: 1100px) {
+
+
+    header .img-container a img {
+        width: 60px;
+    }
+
+    header .img-container h1 {
+        font-size: 20px;
+    }
+
+    main .games-section .products-container {
+        width: 90%;
+    }
+
+    main .games-section .products-container .products-grid-container .product-card .product-information {
+        font-size: 15px;
+    }
+
+    header .nav-bar nav {
+        font-size: 13px;
+    }
+
+    header .nav-bar .search-icon i {
+        font-size: 20px;
+    }
+
+    header .user-container .cart-container a {
+        font-size: 25px;
+    }
+
+    header .user-container img {
+        height: 40px;
+        width: 40px;
+    }
+
+    main .main-page-image-section aside {
+        margin-left: 50px;
+    }
+
+    footer {
+        padding: 20px;
+    }
+
+    footer h1 {
+        font-size: 20px;
+    }
+
+    footer svg {
+        height: 25px;
+        width: 25px;
+    }
+}
+
+@media (max-width: 770px) {
+    header .nav-bar nav {
+        font-size: 10px;
+    }
+
+    header .img-container h1 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    header .nav-bar nav {
+        display: none;
+    }
+
+    header .secondary-nav-bar {
+        display: flex;
+    }
+
+    main .main-page-image-section aside {
+        align-self: flex-end;
+        margin-bottom: 30px;
+    }
+
+    main .main-page-image-section aside h1 {
+        font-size: 18px;
+    }
+
+    main .main-page-image-section aside .price-container .main-discount-price {
+        font-size: 13px;
+    }
+
+    main .main-page-image-section aside .price-container h1 {
+        font-size: 18px;
+    }
+
+    main .games-section .products-container {
+        padding-top: 80px;
+    }
+
+    main .games-section .products-container h1 {
+        font-size: 25px;
+    }
+
+    main .games-section .products-container .products-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+
+    main .games-section .products-container .products-grid-container .product-card img:hover {
+        scale: 1.1;
+    }
+
+    footer {
+        padding: 15px;
+    }
+
+    footer h1 {
+        font-size: 15px;
+    }
+
+    footer svg {
+        height: 18px;
+        width: 18px;
+    }
+}

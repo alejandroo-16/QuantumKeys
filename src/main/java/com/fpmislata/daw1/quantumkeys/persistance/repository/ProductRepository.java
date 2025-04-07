@@ -6,6 +6,10 @@ import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 
 public interface ProductRepository {
     List<Product> findAllProducts();
+
     Product findById(int id);
+
     List<Product> findByGenre(String name);
+
+    List<Product> findByPlatform(String name);
 }

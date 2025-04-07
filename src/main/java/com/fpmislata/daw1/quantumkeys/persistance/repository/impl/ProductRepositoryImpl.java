@@ -27,4 +27,9 @@ public class ProductRepositoryImpl implements ProductRepository {
     public List<Product> findByGenre(String name) {
         return productDao.findByGenre(name);
     }
+
+    @Override
+    public List<Product> findByPlatform(String name) {
+        return productDao.findByPlatform(name);
+    }
 }

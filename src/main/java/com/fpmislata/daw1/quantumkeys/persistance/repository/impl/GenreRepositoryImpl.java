@@ -28,4 +28,9 @@ public class GenreRepositoryImpl implements GenreRepository {
         return genreDao.findByProduct(id);
     }
 
+    @Override
+    public Genre findByGenre(String name) {
+        return genreDao.findByGenre(name);
+    }
+
 }

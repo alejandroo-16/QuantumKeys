@@ -331,7 +331,7 @@ footer {
     justify-content: space-between;
     background-color: #171515;
     color: white;
-    padding: 30px;
+    padding: 20px;
 }
 
 footer h1 {
@@ -468,7 +468,7 @@ footer div {
     }
 
     footer {
-        padding: 10px;
+        padding: 15px;
     }
 
     footer h1 {

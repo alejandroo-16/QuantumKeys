@@ -39,4 +39,9 @@ public class ProductServiceImpl implements ProductService {
     public List<Product> findAllProducts() {
         return productRepository.findAllProducts();
     }
+
+    @Override
+    public List<Product> findByPlatform(String name) {
+        return productRepository.findByPlatform(name.toLowerCase());
+    }
 }
