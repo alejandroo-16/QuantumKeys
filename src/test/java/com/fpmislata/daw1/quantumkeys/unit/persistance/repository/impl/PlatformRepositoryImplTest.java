@@ -133,4 +133,60 @@ class PlatformRepositoryImplTest {
         }
 
     }
+    @Nested
+    class FindByPlatform {
+        @Test
+        void giveNonExistentPlatform_shouldReturnNull() {
+            //Arrange
+            when(platformDao.findByPlatform("Bakugan")).thenReturn(null);
+            //Act
+            Platform platform = platformRepository.findByPlatform("Ni idea");
+            //Assert
+            assertEquals(null,platform);
+        }
+
+        @Test
+        void givenExistingPlatform_shouldReturnPlatform() {
+            // Arrange
+            Platform expectedPlatform = new Platform(10, "SteamDeck");
+            when(platformDao.findByPlatform("SteamDeck")).thenReturn(expectedPlatform);
+
+            // Act
+            Platform result = platformRepository.findByPlatform("SteamDeck");
+
+            // Assert
+            assertEquals(expectedPlatform, result);
+        }
+
+        @Test
+        void givenNullPlatform_shouldReturnNull() {
+            // Arrange
+            when(platformDao.findByPlatform(null)).thenReturn(null);
+
+            // Act
+            Platform result = platformRepository.findByPlatform(null);
+
+            // Assert
+            assertNull(result);
+        }
+
+    }
+    @Nested
+    class FindAllPlatforms {
+        @Test
+        void givenAllProducts_shouldReturnAll() {
+            when(platformDao.findAllPlatforms()).thenReturn(platformList);
+            List<Platform> allPlatforms = platformRepository.findAllPlatforms();
+            assertEquals(platformList, allPlatforms);
+        }
+
+        @Test
+        void givenNoPlatforms_shouldReturnEmptyList() {
+            when(platformDao.findAllPlatforms()).thenReturn(List.of());
+
+            List<Platform> result = platformRepository.findAllPlatforms();
+
+            assertTrue(result.isEmpty());
+        }
+    }
 }

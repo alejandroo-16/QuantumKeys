@@ -179,15 +179,15 @@ class PlatformServiceImplTest {
             List<Platform> allPlatforms = platformService.findAllPlatforms();
             assertEquals(platformList, allPlatforms);
         }
-    }
 
-    @Test
-    void givenNoPlatforms_shouldReturnEmptyList() {
-        when(platformRepository.findAllPlatforms()).thenReturn(List.of());
+        @Test
+        void givenNoPlatforms_shouldReturnEmptyList() {
+            when(platformRepository.findAllPlatforms()).thenReturn(List.of());
 
-        List<Platform> result = platformService.findAllPlatforms();
+            List<Platform> result = platformService.findAllPlatforms();
 
-        assertTrue(result.isEmpty());
+            assertTrue(result.isEmpty());
+        }
     }
 
 }
