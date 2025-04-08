@@ -25,7 +25,7 @@ public class ProductServiceImpl implements ProductService {
         Product product = productRepository.findById(id);
         if (product != null) {
             product.setGenres(genreRepository.findByProduct(id));
-            product.setPlatforms(platformRepository.findByProduct(id));
+            product.setPlatforms(platformRepository.findByIdProduct(id));
         }
         return product;
     }

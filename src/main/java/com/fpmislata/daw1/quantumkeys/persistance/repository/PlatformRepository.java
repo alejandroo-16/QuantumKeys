@@ -7,6 +7,6 @@ public interface PlatformRepository {
 
     public Platform findById(int id);
     public Platform findByPlatform(String name);
-    public List<Platform> findByProduct(int id);
+    public List<Platform> findByIdProduct(int id);
     public List<Platform> findAllPlatforms();
 }

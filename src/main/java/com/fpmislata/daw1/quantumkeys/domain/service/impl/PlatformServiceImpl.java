@@ -20,8 +20,8 @@ public class PlatformServiceImpl implements PlatformService {
     }
 
     @Override
-    public List<Platform> findByProduct(int id) {
-        return platformRepository.findByProduct(id);
+    public List<Platform> findByIdProduct(int id) {
+        return platformRepository.findByIdProduct(id);
     }
 
     @Override

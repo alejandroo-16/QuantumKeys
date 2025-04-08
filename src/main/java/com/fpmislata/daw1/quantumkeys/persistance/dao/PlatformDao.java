@@ -7,6 +7,6 @@ import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 public interface PlatformDao {
     Platform findById(int id);
     Platform findByPlatform(String name);
-    List<Platform> findByProduct(int id);
+    List<Platform> findByIdProduct(int id);
     List<Platform> findAllPlatforms();
 }

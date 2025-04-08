@@ -21,7 +21,7 @@ public class PlatformDaoImpl implements PlatformDao {
     }
 
     @Override
-    public Platform findById(int id) {
+    public Platform findById(int id) { // La idea es que este sirva para que te salgan todas las plataformas ordenadas por id
         Platform platform = new Platform();
         String query = "SELECT * FROM platform WHERE p.id_product = ?";
 
@@ -40,7 +40,7 @@ public class PlatformDaoImpl implements PlatformDao {
     }
 
     @Override
-    public List<Platform> findByProduct(int id) {
+    public List<Platform> findByIdProduct(int id) {
         List<Platform> platforms = new ArrayList<>();
         String query = "SELECT * FROM platform pl JOIN product_platform pp ON pl.id_platform = pp.id_platform WHERE pp.id_product = ?";
 

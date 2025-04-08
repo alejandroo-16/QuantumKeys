@@ -1,6 +1,7 @@
 package com.fpmislata.daw1.quantumkeys.unit.persistance.repository.impl;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.persistance.dao.PlatformDao;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.impl.PlatformRepositoryImpl;
 import org.junit.jupiter.api.DisplayName;
@@ -12,10 +13,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -26,6 +28,21 @@ class PlatformRepositoryImplTest {
             new Platform(2, "Xbox"),
             new Platform(3, "Nintendo"),
             new Platform(4, "Ordenador"));
+
+    private final Product productTest = new Product(1,
+            94,
+            "Red Dead Redemption 2",
+            "Rockstar Games",
+            "Rockstar Games",
+            "rdr2.jpg",
+            "rockstar.jpg",
+            "Sumérgete en la vida de un forajido en el Viejo Oeste en esta epopeya que combina acción y aventura.",
+            "Intel Core i5-2500K, 12GB RAM, NVIDIA GeForce GTX 770",
+            "Intel Core i7-4770K, 16GB RAM, NVIDIA GeForce GTX 1060",
+            59.99,
+            29.99,
+            LocalDate.of(2018, 10, 26),
+            "rockstar.jpg");
 
     @Mock
     private PlatformDao platformDao;
@@ -78,5 +95,42 @@ class PlatformRepositoryImplTest {
             //Assert
             assertSame(expectedPlatform, result);
         }
+    }
+    @Nested
+    class FindByIdProduct { //Te devuelve las plataformas que tienen ese id de producto asociado
+
+        @Test
+        void givenIdAssociatedWithNothing_shouldReturnNull() {
+            // Arrange
+            when(platformDao.findByIdProduct(productTest.getId())).thenReturn(null); // cuando mi objeto platformRepository tiene un id de producto
+
+            // Act
+            List<Platform> platforms = platformRepository.findByIdProduct(productTest.getId()); //
+
+            // Assert:
+            assertNull(platforms);
+            //assertEquals(null, result);
+        }
+
+        @Test
+        void givenIdAssociatedProduct_shouldReturnListWithPlatforms() {
+            when(platformDao.findByIdProduct(productTest.getId())).thenReturn(platformList); // En este caso, le digo que la plataformaRepositorio con un id de producto X (5 por ejemplo) me va a devolver una lista que supuestamente contiene todas las plataformas donde esta ese id.
+            //Al final lo importante es que devuelva una lista, no nos importa mucho su contenido mientras el contenido de uno y otro sea igual
+
+            List<Platform> platforms = platformRepository.findByIdProduct(productTest.getId()); // Aqui sale una lista con todos las plataformasService que tienen asociado
+
+            assertEquals(platformList, platforms);
+        }
+
+        @Test
+        void givenOtherIdAssociatedProduct_shouldReturnListWithPlatforms() {
+            //Arrange
+            when(platformDao.findByIdProduct(2)).thenReturn(platformList);
+            //Act
+            List<Platform> platforms = platformRepository.findByIdProduct(2);
+            //Assert
+            assertEquals(platformList, platforms);
+        }
+
     }
 }

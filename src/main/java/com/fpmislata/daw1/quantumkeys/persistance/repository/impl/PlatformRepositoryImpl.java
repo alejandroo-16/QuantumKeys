@@ -19,8 +19,8 @@ public class PlatformRepositoryImpl implements PlatformRepository {
     }
 
     @Override
-    public List<Platform> findByProduct(int id) {
-        return platformDAO.findByProduct(id);
+    public List<Platform> findByIdProduct(int id) {
+        return platformDAO.findByIdProduct(id);
     }
 
     @Override

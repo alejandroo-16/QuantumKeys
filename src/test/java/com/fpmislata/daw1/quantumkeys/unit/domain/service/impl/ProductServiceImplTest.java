@@ -124,7 +124,7 @@ public class ProductServiceImplTest {
 
         @Test
         void GivenExistentId_shouldReturnPlatforms() {
-            when(platformRepository.findByProduct(1)).thenReturn(platformsList);
+            when(platformRepository.findByIdProduct(1)).thenReturn(platformsList);
             when(productRepository.findById(1)).thenReturn(productsList.getFirst());
             Product productResult = productServiceImpl.findById(1);
 
