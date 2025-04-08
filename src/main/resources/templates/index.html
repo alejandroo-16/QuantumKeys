@@ -77,7 +77,7 @@
                     <div class="main-discount-price"
                         th:text="'-' + ${#numbers.formatDecimal((mainProduct.originalPrice - mainProduct.discountedPrice) / mainProduct.originalPrice * 100, 1, 0)} + '%'">
                     </div>
-                    <h1 th:text="${mainProduct.discountedPrice}"></h1>
+                    <h1 th:text="${mainProduct.discountedPrice + '€'}"></h1>
                 </div>
             </aside>
         </section>
