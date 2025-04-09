@@ -38,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
             assertEquals(profilePicture, user.getProfilePicture());
             assertEquals(LocalDate.parse(birthdate), user.getBirthdate());
         }
+
+
     }
 
 

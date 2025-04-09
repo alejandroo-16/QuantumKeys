@@ -22,16 +22,18 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findByEmail(String email) {
-        if(email == null){
-            throw new IllegalArgumentException("Email must not be null");
+        User user = userRepository.findByEmail(email);
+        if(user == null){
+            throw new RuntimeException("User not found");
         }
         return userRepository.findByEmail(email);
     }
 
     @Override
     public User findByUsername(String username) {
-        if(username == null){
-            throw new RuntimeException("Username must not be null");
+        User user = userRepository.findByUsername(username);
+        if(user == null){
+            throw new RuntimeException("User not found");
         }
         return userRepository.findByUsername(username);
     }

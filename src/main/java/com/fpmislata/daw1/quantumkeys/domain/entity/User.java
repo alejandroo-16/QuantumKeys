@@ -13,6 +13,7 @@ public class User {
 
     public User(int id, String name, String lastName, String secondLastName, String userName, String email,
                 String password, String country, String profilePicture, LocalDate birthdate) {
+
         this.id = id;
         this.name = name;
         this.lastName = lastName; // Al ser String, se le puede pasar null a la hora de instanciar objeto
@@ -23,6 +24,7 @@ public class User {
         this.country = country;
         this.profilePicture = profilePicture; // Al ser String, se le puede pasar null a la hora de instanciar objeto
         this.birthdate = birthdate;
+
     }
 
     public int getId() {
