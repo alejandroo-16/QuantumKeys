@@ -21,7 +21,7 @@
         <section class="main-gamepage-image-section"
             th:style="'background-image: url(' + @{${product.pictureGame}} + ');'">
             <aside>
-                <img class="aside-naugthydog" src="/img/developer/Naughtydog.jpg">
+                <img class="aside-naugthydog" th:src="${product.pictureDeveloper}">
                 <h2>Stock</h2>
                 <img class="aside-tickverde" src="/img/tickverde1.png">
             </aside>
@@ -46,7 +46,7 @@
                     <h1 th:text="${product.name}"></h1>
                     <div>
                         <h4 th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></h4>
-                        <button class="button-add-to-cart" onclick="window.location.href='cartpage.html';">Add to cart
+                        <button class="button-add-to-cart" onclick="window.location.href='/cartpage';">Add to cart
                             <i class='bx bx-cart'></i></button>
 
                     </div>

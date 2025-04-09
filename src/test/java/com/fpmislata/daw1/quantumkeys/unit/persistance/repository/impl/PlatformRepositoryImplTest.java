@@ -24,10 +24,10 @@ import static org.mockito.Mockito.when;
 class PlatformRepositoryImplTest {
 
     private static final List<Platform> platformList = List.of(
-            new Platform(1, "PlayStation"),
-            new Platform(2, "Xbox"),
-            new Platform(3, "Nintendo"),
-            new Platform(4, "Ordenador"));
+            new Platform(1, "PlayStation","null"),
+            new Platform(2, "Xbox","null"),
+            new Platform(3, "Nintendo","null"),
+            new Platform(4, "Ordenador","null"));
 
     private final Product productTest = new Product(1,
             94,
@@ -54,45 +54,32 @@ class PlatformRepositoryImplTest {
         @Test
         @DisplayName("Si le damos un id que no tenemos registrado devuelve null")
         void findById_givenIdNotFound_shouldReturnNull() {
-            //Arrange
             int idMuyAlto = 99;
             when(platformDao.findById(idMuyAlto)).thenReturn(null);
-            //Act
             Platform result = platformRepository.findById(idMuyAlto);
-            //Assert
             assertNull(result);
-            //assertEquals(null, result);
         }
 
 
         @Test
         @DisplayName("Si le damos un id registrado concreto nos devuelve el producto")
         void findById_givenId_shouldReturnPlatform() {
-            // Arrange
-            Platform expectedPlatform = new Platform(2, "TestPlatform"); // Usando un objeto creado dentro del test
+            Platform expectedPlatform = new Platform(2, "TestPlatform","null"); // Usando un objeto creado dentro del test
             int id = expectedPlatform.getId();
 
             when(platformDao.findById(id)).thenReturn(expectedPlatform);
-
-            //Act
             Platform result = platformRepository.findById(id);
 
-            //Assert
             assertSame(expectedPlatform, result);
         }
 
         @Test
         void findById_givenDifferentId_shouldReturnDifferentPlatform() {
-            //Assert
             Platform expectedPlatform = platformList.get(2); //Coge el tercer elemento de la lista que hemos creado fuera
             int id = expectedPlatform.getId();
 
             when(platformDao.findById(id)).thenReturn(expectedPlatform);
-
-            //Act
             Platform result = platformRepository.findById(id);
-
-            //Assert
             assertSame(expectedPlatform, result);
         }
     }
@@ -101,15 +88,10 @@ class PlatformRepositoryImplTest {
 
         @Test
         void givenIdAssociatedWithNothing_shouldReturnNull() {
-            // Arrange
             when(platformDao.findByIdProduct(productTest.getId())).thenReturn(null); // cuando mi objeto platformRepository tiene un id de producto
-
-            // Act
             List<Platform> platforms = platformRepository.findByIdProduct(productTest.getId()); //
 
-            // Assert:
             assertNull(platforms);
-            //assertEquals(null, result);
         }
 
         @Test
@@ -124,11 +106,8 @@ class PlatformRepositoryImplTest {
 
         @Test
         void givenOtherIdAssociatedProduct_shouldReturnListWithPlatforms() {
-            //Arrange
             when(platformDao.findByIdProduct(2)).thenReturn(platformList);
-            //Act
             List<Platform> platforms = platformRepository.findByIdProduct(2);
-            //Assert
             assertEquals(platformList, platforms);
         }
 
@@ -137,36 +116,27 @@ class PlatformRepositoryImplTest {
     class FindByPlatform {
         @Test
         void giveNonExistentPlatform_shouldReturnNull() {
-            //Arrange
-            when(platformDao.findByPlatform("Bakugan")).thenReturn(null);
-            //Act
-            Platform platform = platformRepository.findByPlatform("Ni idea");
-            //Assert
+            when(platformDao.findByPlatform("bakugan")).thenReturn(null);
+            Platform platform = platformRepository.findByPlatform("bakugan");
             assertEquals(null,platform);
         }
 
         @Test
         void givenExistingPlatform_shouldReturnPlatform() {
-            // Arrange
-            Platform expectedPlatform = new Platform(10, "SteamDeck");
+            Platform expectedPlatform = new Platform(10, "SteamDeck","null");
             when(platformDao.findByPlatform("SteamDeck")).thenReturn(expectedPlatform);
 
-            // Act
             Platform result = platformRepository.findByPlatform("SteamDeck");
 
-            // Assert
             assertEquals(expectedPlatform, result);
         }
 
         @Test
         void givenNullPlatform_shouldReturnNull() {
-            // Arrange
             when(platformDao.findByPlatform(null)).thenReturn(null);
 
-            // Act
             Platform result = platformRepository.findByPlatform(null);
 
-            // Assert
             assertNull(result);
         }
 

@@ -19,7 +19,7 @@
     <header th:replace="~{/fragments/header :: header}"></header>
     <main>
         <section class="main-page-image-section"
-            th:style="'background-image: url(' + @{/img/frontpage/The-Last-of-Us-Part-1-image.jpg} + ');'">
+            th:style="'background-image: url(' + @{${mainProduct.pictureGame}} + ');'">
             <aside>
                 <h1 th:text="${mainProduct.name}"></h1>
                 <div class="price-container">
@@ -51,7 +51,7 @@
                 <h1>Nuevos Juegos</h1>
                 <div class="products-grid-container">
                     <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
-                        th:each="product, i : ${allProducts}" th:if="${i.index > 5}">
+                        th:each="product, i : ${allProducts}" th:if="${i.index > 5 && i.index < 12}">
                         <img th:src=" @{${product.pictureGame}}" alt="">
                         <div class="product-information">
                             <div class="product-information-price"

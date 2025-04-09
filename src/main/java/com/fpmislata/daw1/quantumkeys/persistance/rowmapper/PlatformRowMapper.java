@@ -11,6 +11,7 @@ public class PlatformRowMapper {
         Platform platform = new Platform();
         platform.setId(resultSet.getInt("id_platform"));
         platform.setName(resultSet.getString("platform_name"));
+        platform.setPlatformPicture(resultSet.getString("platform_picture"));
         return platform;
     }
 }

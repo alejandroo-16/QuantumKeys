@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.fpmislata.daw1.quantumkeys.common.ioc.PlatformIoc;
 import com.fpmislata.daw1.quantumkeys.common.ioc.ProductIoc;
+import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.PlatformService;
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
@@ -28,8 +29,9 @@ public class MainController {
         List<Product> products = productService.findAllProducts();
         model.addAttribute("allProducts", products);
         model.addAttribute("survivalProducts", productService.findByGenre("open world"));
-        model.addAttribute("platforms", platformService.findAllPlatforms());
-        model.addAttribute("mainProduct", productService.findById(6));
+        List<Platform> platforms = platformService.findAllPlatforms();
+        model.addAttribute("platforms", platforms);
+        model.addAttribute("mainProduct", productService.findById(13));
         return "index";
     }
 

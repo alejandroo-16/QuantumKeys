@@ -23,10 +23,10 @@ import static org.mockito.Mockito.when;
 class PlatformServiceImplTest {
 
     private static final List<Platform> platformList = List.of(
-            new Platform(1, "PlayStation"),
-            new Platform(2, "Xbox"),
-            new Platform(3, "Nintendo"),
-            new Platform(4, "Ordenador"));
+            new Platform(1, "PlayStation","null"),
+            new Platform(2, "Xbox","null"),
+            new Platform(3, "Nintendo","null"),
+            new Platform(4, "Ordenador","null"));
 
     private final Product productTest = new Product(1,
             94,
@@ -53,45 +53,37 @@ class PlatformServiceImplTest {
         @Test
         @DisplayName("Si le damos un id que no tenemos registrado devuelve null")
         void findById_givenIdNotFound_shouldReturnNull() {
-            //Arrange
             int idMuyAlto = 99;
             when(platformRepository.findById(idMuyAlto)).thenReturn(null);
-            //Act
+
             Platform result = platformService.findById(idMuyAlto);
-            //Assert
+
             assertNull(result);
-            //assertEquals(null, result);
         }
 
 
         @Test
         @DisplayName("Si le damos un id registrado concreto nos devuelve el producto")
         void findById_givenId_shouldReturnPlatform() {
-            // Arrange
-            Platform expectedPlatform = new Platform(2, "TestPlatform"); // Usando un objeto creado dentro del test
+            Platform expectedPlatform = new Platform(2, "TestPlatform","null"); // Usando un objeto creado dentro del test
             int id = expectedPlatform.getId();
 
             when(platformRepository.findById(id)).thenReturn(expectedPlatform);
 
-            //Act
             Platform result = platformService.findById(id);
 
-            //Assert
             assertSame(expectedPlatform, result);
         }
 
         @Test
         void findById_givenDifferentId_shouldReturnDifferentPlatform() {
-            //Assert
             Platform expectedPlatform = platformList.get(2); //Coge el tercer elemento de la lista que hemos creado fuera
             int id = expectedPlatform.getId();
 
             when(platformRepository.findById(id)).thenReturn(expectedPlatform);
 
-            //Act
             Platform result = platformService.findById(id);
 
-            //Assert
             assertSame(expectedPlatform, result);
         }
     }
@@ -101,15 +93,12 @@ class PlatformServiceImplTest {
 
         @Test
         void givenIdAssociatedWithNothing_shouldReturnNull() {
-            // Arrange
             when(platformRepository.findByIdProduct(productTest.getId())).thenReturn(null); // cuando mi objeto platformRepository tiene un id de producto
 
-            // Act
             List<Platform> platforms = platformService.findByIdProduct(productTest.getId()); //
 
-            // Assert:
             assertNull(platforms);
-            //assertEquals(null, result);
+
         }
 
         @Test
@@ -124,11 +113,11 @@ class PlatformServiceImplTest {
 
         @Test
         void givenOtherIdAssociatedProduct_shouldReturnListWithPlatforms() {
-            //Arrange
+
             when(platformRepository.findByIdProduct(2)).thenReturn(platformList);
-            //Act
+
             List<Platform> platforms = platformService.findByIdProduct(2);
-            //Assert
+
             assertEquals(platformList, platforms);
         }
 
@@ -137,36 +126,31 @@ class PlatformServiceImplTest {
     class FindByPlatform {
         @Test
         void giveNonExistentPlatform_shouldReturnNull() {
-            //Arrange
-            when(platformRepository.findByPlatform("Bakugan")).thenReturn(null);
-            //Act
-            Platform platform = platformService.findByPlatform("Ni idea");
-            //Assert
-            assertEquals(null,platform);
+
+            when(platformRepository.findByPlatform("bakugan")).thenReturn(null);
+
+            Platform platform = platformService.findByPlatform("bakugan");
+
+            assertNull(platform);
         }
 
         @Test
         void givenExistingPlatform_shouldReturnPlatform() {
-            // Arrange
-            Platform expectedPlatform = new Platform(10, "SteamDeck");
-            when(platformRepository.findByPlatform("SteamDeck")).thenReturn(expectedPlatform);
+            Platform expectedPlatform = new Platform(10, "SteamDeck","null");
+            when(platformRepository.findByPlatform("steamdeck")).thenReturn(expectedPlatform);
 
-            // Act
             Platform result = platformService.findByPlatform("SteamDeck");
 
-            // Assert
             assertEquals(expectedPlatform, result);
         }
 
         @Test
         void givenNullPlatform_shouldReturnNull() {
-            // Arrange
-            when(platformRepository.findByPlatform(null)).thenReturn(null);
 
-            // Act
-            Platform result = platformService.findByPlatform(null);
+            when(platformRepository.findByPlatform("null")).thenReturn(null);
 
-            // Assert
+            Platform result = platformService.findByPlatform("null");
+
             assertNull(result);
         }
 

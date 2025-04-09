@@ -25,7 +25,6 @@ create table if not exists administrator(
     primary key(id_user, id_product)
 );
 
-
 create table if not exists client(
 	id_user int primary key references user,
     id_cart int references cart
@@ -79,7 +78,8 @@ create table if not exists product_genre(
 
 create table if not exists platform(
 	id_platform int auto_increment primary key,
-	platform_name varchar(50) not null    
+	platform_name varchar(50) not null,
+    platform_picture longtext not null
 );
 
 create table if not exists product_platform(
