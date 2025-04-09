@@ -17,7 +17,7 @@ public class DataBaseConnection {
         return instance;
     }
 
-    public DataBaseConnection() {
+    private DataBaseConnection() {
         Properties properties = new Properties();
 
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("application.properties")) {
