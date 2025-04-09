@@ -35,9 +35,9 @@
     <nav class="secondary-nav-bar">
         <ul>
             <li th:each="platform : ${platforms}">
-                <a class="icon">
+                <a class="icon" th:href="@{'/search/?platformName=' + ${platform.name}}">
                     <svg th:utext="@{${platform.platformPicture}}"></svg>
-                    <span th:text="${platform.name}" th:href="@{'/search/?platformName=' + ${platform.name}}"></span>
+                    <span th:text="${platform.name}" ></span>
                 </a>
 
             </li>

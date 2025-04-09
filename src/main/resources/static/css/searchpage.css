@@ -29,7 +29,7 @@ header {
     grid-template-rows: 100%;
     backdrop-filter: blur(35px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 0 15px;
+    padding: 5px 15px;
     z-index: 100;
 }
 
@@ -40,12 +40,16 @@ header .img-container {
     color: white;
 }
 
-.icon {
-    transition: all 0.2s ease-in-out;
+header .nav-bar nav ul li a span {
+    transition: all 0.3s ease;
 }
 
-.icon:hover {
+header .nav-bar nav ul li a:hover{
     color: #39ff14;
+}
+
+header .nav-bar nav ul li a:hover svg{
+    fill: #39ff14;
 }
 
 header .img-container {
@@ -57,7 +61,8 @@ header .img-container a img {
     cursor: pointer;
 }
 
-header .img-container a {
+
+header .img-container a{
     text-decoration: none;
 }
 
@@ -102,10 +107,11 @@ header .nav-bar nav ul li a {
     gap: 5px;
 }
 
-header .nav-bar nav ul li a svg,
-header .secondary-nav-bar ul li a svg {
+header .nav-bar nav ul li a svg, header .secondary-nav-bar ul li a svg {
     height: 20px;
     width: 20px;
+    padding-top: 5px;
+    transition: all 0.3s ease;
 }
 
 header .nav-bar .search-icon {
@@ -175,12 +181,12 @@ header .secondary-nav-bar {
 }
 
 header .secondary-nav-bar ul {
-    display: flex;
+    display:  flex;
     align-items: center;
     justify-content: center;
     list-style: none;
     gap: 30px;
-}
+} 
 
 header .secondary-nav-bar ul li a {
     display: flex;
@@ -193,10 +199,10 @@ header .secondary-nav-bar ul li a {
 }
 
 header .secondary-nav-bar ul li a:hover {
-    color: white;
+    color:  white;
 }
 
-header .secondary-nav-bar ul li a svg {
+header .secondary-nav-bar ul li a svg{
     text-decoration: none;
 }
 
@@ -327,7 +333,7 @@ footer div {
         width: 60px;
     }
 
-    header .img-container h1 {
+    header .img-container a h1 {
         font-size: 20px;
     }
 
@@ -379,8 +385,8 @@ footer div {
         font-size: 10px;
     }
 
-    header .img-container h1 {
-        font-size: 15px;
+    header .img-container a h1 {
+        font-size: 18px;
     }
 }
 
@@ -391,6 +397,14 @@ footer div {
 
     header .secondary-nav-bar {
         display: flex;
+    }
+    
+    .icon svg{
+        fill: #171515;
+    }
+    
+    .icon:hover svg{
+        fill: white;
     }
 
     main .main-page-image-section aside {

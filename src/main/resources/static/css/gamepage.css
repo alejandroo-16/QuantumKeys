@@ -24,7 +24,7 @@ header {
     grid-template-rows: 100%;
     backdrop-filter: blur(35px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 0 15px;
+    padding: 5px 15px;
     z-index: 100;
 }
 
@@ -35,12 +35,16 @@ header .img-container {
     color: white;
 }
 
-.icon {
-    transition: all 0.2s ease-in-out;
+header .nav-bar nav ul li a span {
+    transition: all 0.3s ease;
 }
 
-.icon:hover {
+header .nav-bar nav ul li a:hover{
     color: #39ff14;
+}
+
+header .nav-bar nav ul li a:hover svg{
+    fill: #39ff14;
 }
 
 header .img-container {
@@ -102,6 +106,7 @@ header .nav-bar nav ul li a svg, header .secondary-nav-bar ul li a svg {
     height: 20px;
     width: 20px;
     padding-top: 5px;
+    transition: all 0.3s ease;
 }
 
 header .nav-bar .search-icon {
@@ -235,7 +240,6 @@ main .main-gamepage-image-section aside {
 main .main-gamepage-image-section .aside-naugthydog,
 .aside-tickverde {
     width: 70px;
-    height: 70px;
     padding: 10px;
     position: relative;
     border-radius: 50%;
@@ -419,7 +423,7 @@ footer div {
 @media (max-width: 1628px) {
     .div-gamepage-about {
         padding: 20px;
-        grid-template-rows: 50px 125px auto;
+        grid-template-rows: 50px 185px auto;
     }
 
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
@@ -434,11 +438,15 @@ footer div {
         grid-template-rows: auto auto auto;
     }
 
+    header {
+        padding: 10px 15px;
+    }
+
     header .img-container a img {
         width: 60px;
     }
 
-    header .img-container h1 {
+    header .img-container a h1 {
         font-size: 20px;
     }
 
@@ -491,7 +499,7 @@ footer div {
 
     .div-gamepage-about {
         padding: 20px;
-        grid-template-rows: 50px 150px auto;
+        grid-template-rows: 50px 200px auto;
     }
 
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
@@ -527,6 +535,10 @@ footer div {
         top: -60px;
     }
 
+    .div-gamepage-about {
+        grid-template-rows: 50px 225px auto;
+    }
+
     .body-gamepage-about-section .div-gamepage-price>div {
         top: -70px;
     }
@@ -537,8 +549,8 @@ footer div {
         font-size: 10px;
     }
 
-    header .img-container h1 {
-        font-size: 15px;
+    header .img-container a h1 {
+        font-size: 18px;
     }
 
     main .main-gamepage-image-section {
@@ -555,7 +567,7 @@ footer div {
     }
 
     .div-gamepage-about {
-        grid-template-rows: 50px 200px auto;
+        grid-template-rows: 50px 250px auto;
     }
 
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
@@ -574,6 +586,14 @@ footer div {
 
     .imagen-mitad-juego {
         display: none;
+    }
+
+    .icon svg{
+        fill: #171515;
+    }
+    
+    .icon:hover svg{
+        fill: white;
     }
 
     .body-gamepage-about-section .div-gamepage-price {
