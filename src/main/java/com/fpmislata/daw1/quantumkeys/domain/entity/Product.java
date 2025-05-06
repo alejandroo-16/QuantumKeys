@@ -131,7 +131,7 @@ public class Product {
     }
 
     public void setOriginalPrice(double originalPrice) {
-        this.originalPrice = originalPrice;
+        this.originalPrice = (originalPrice >= 0) ? originalPrice : 0;
     }
 
     public double getDiscountedPrice() {
@@ -139,7 +139,7 @@ public class Product {
     }
 
     public void setDiscountedPrice(double discountedPrice) {
-        this.discountedPrice = discountedPrice;
+        this.discountedPrice = (discountedPrice >= 0 && discountedPrice < originalPrice) ? discountedPrice : 0;
     }
 
     public LocalDate getReleaseDate() {

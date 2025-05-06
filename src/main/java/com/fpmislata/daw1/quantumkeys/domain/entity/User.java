@@ -12,7 +12,7 @@ public class User {
     }
 
     public User(int id, String name, String lastName, String secondLastName, String userName, String email,
-                String password, String country, String profilePicture, LocalDate birthdate) {
+            String password, String country, String profilePicture, LocalDate birthdate) {
 
         this.id = id;
         this.name = name;
@@ -40,7 +40,9 @@ public class User {
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (!name.matches(".*\\d.*")) {
+            this.name = name;
+        }
     }
 
     public String getLastName() {
@@ -80,7 +82,9 @@ public class User {
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        if (password.length() >= 14 && password.length() <= 30) {
+            this.password = password;
+        }
     }
 
     public String getCountry() {

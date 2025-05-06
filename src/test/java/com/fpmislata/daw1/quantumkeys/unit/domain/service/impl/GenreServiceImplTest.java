@@ -4,7 +4,6 @@ import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.impl.GenreServiceImpl;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
-import com.fpmislata.daw1.quantumkeys.persistance.repository.PlatformRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

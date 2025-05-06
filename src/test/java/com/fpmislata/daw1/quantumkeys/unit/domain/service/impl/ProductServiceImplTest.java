@@ -91,9 +91,9 @@ public class ProductServiceImplTest {
             new Genre(3, "Role-Playing"));
 
     private final List<Platform> platformsList = List.of(
-            new Platform(1, "PlayStation 5"),
-            new Platform(2, "Xbox Series X"),
-            new Platform(3, "Nintendo Switch"));
+            new Platform(1, "PlayStation 5", "ejemplo1.svg"),
+            new Platform(2, "Xbox Series X", "ejemplo2.svg"),
+            new Platform(3, "Nintendo Switch", "ejemplo3.svg"));
 
     @Nested
     class testFindById {
