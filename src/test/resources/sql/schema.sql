@@ -1,0 +1,35 @@
+create table if not exists product(
+    id_product int auto_increment primary key,
+    name_product varchar(50) not null,
+    release_date date not null,
+    recommended_requirements varchar(200) not null,
+    minumum_requirements varchar(200) not null,
+    game_description varchar(2000) not null,
+    original_price decimal(10, 2) not null,
+    discounted_price decimal(10, 2),
+    game_score decimal(3, 2) not null,
+    picture_developer varchar(255) not null,
+    picture_game varchar(255) not null,
+    game_distributor varchar(50) not null,
+    game_developer varchar(50) not null,
+    picture_gameplay varchar(255) not null
+);
+create table if not exists genre(
+    id_genre int auto_increment primary key,
+    genre_name varchar(20) not null
+);
+create table if not exists product_genre(
+    primary key (id_product, id_genre),
+    id_genre int references genre,
+    id_product int references product
+);
+create table if not exists platform(
+    id_platform int auto_increment primary key,
+    platform_name varchar(50) not null,
+    platform_picture longtext not null
+);
+create table if not exists product_platform(
+    primary key (id_product, id_platform),
+    id_platform int references platform,
+    id_product int references product
+);

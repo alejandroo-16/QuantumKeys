@@ -1,7 +1,6 @@
 package com.fpmislata.daw1.quantumkeys.persistance.dao.impl;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -15,12 +14,12 @@ import com.fpmislata.daw1.quantumkeys.persistance.rowmapper.GenreRowMapper;
 
 public class GenreDaoImpl implements GenreDao {
 
-    private final DataBaseConnection dataBaseConnection;
+    private final Connection dataBaseConnection;
     private GenreRowMapper genreRowMapper;
 
     public GenreDaoImpl() {
         this.genreRowMapper = new GenreRowMapper();
-        this.dataBaseConnection = DataBaseConnection.getInstance();
+        this.dataBaseConnection = DataBaseConnection.getInstance("normal").getConnection();
     }
 
     @Override
@@ -28,10 +27,7 @@ public class GenreDaoImpl implements GenreDao {
         Genre genre = new Genre();
         String query = "SELECT * FROM genre WHERE g.id_product = ?";
 
-        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
-                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
-                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
-
+        try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
@@ -49,9 +45,7 @@ public class GenreDaoImpl implements GenreDao {
         List<Genre> genres = new ArrayList<>();
         String query = "SELECT * FROM genre";
 
-        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
-                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
-                PreparedStatement preparedStatement = connection.prepareStatement(query);
+        try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query);
                 ResultSet resultSet = preparedStatement.executeQuery();) {
             while (resultSet.next()) {
                 genres.add(genreRowMapper.mapRow(resultSet));
@@ -67,9 +61,7 @@ public class GenreDaoImpl implements GenreDao {
         List<Genre> genres = new ArrayList<>();
         String query = "SELECT * FROM genre g JOIN product_genre t ON g.id_genre = t.id_genre WHERE t.id_product = ?";
 
-        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
-                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
-                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+        try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
@@ -87,10 +79,7 @@ public class GenreDaoImpl implements GenreDao {
         Genre genre = null;
         String query = "SELECT * FROM genre ge WHERE LOWER(ge.genre_name) = ?";
 
-        try (Connection connection = DriverManager.getConnection(dataBaseConnection.getDbUrl(),
-                dataBaseConnection.getDbUser(), dataBaseConnection.getDbPassword());
-                PreparedStatement preparedStatement = connection.prepareStatement(query)) {
-
+        try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setString(1, name);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {

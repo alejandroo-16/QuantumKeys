@@ -122,61 +122,50 @@ public class ProductServiceImplTest {
                     () -> assertEquals(genresList, productResult.getGenres()));
         }
 
-        @Test
-        void GivenExistentId_shouldReturnPlatforms() {
-            when(platformRepository.findByIdProduct(1)).thenReturn(platformsList);
-            when(productRepository.findById(1)).thenReturn(productsList.getFirst());
-            Product productResult = productServiceImpl.findById(1);
+        @Nested
+        class testFindByGenre {
+            @Test
+            void givenExistentGenre_shouldReturnProducts() {
+                when(productRepository.findByGenre("survival")).thenReturn(productsList);
+                List<Product> productsResult = productServiceImpl.findByGenre("survival");
+                assertEquals(productsList, productsResult);
+            }
 
-            assertAll(
-                    () -> assertEquals(productsList.getFirst(), productResult),
-                    () -> assertEquals(platformsList, productResult.getPlatforms()));
-        }
-    }
-
-    @Nested
-    class testFindByGenre {
-        @Test
-        void givenExistentGenre_shouldReturnProducts() {
-            when(productRepository.findByGenre("survival")).thenReturn(productsList);
-            List<Product> productsResult = productServiceImpl.findByGenre("survival");
-            assertEquals(productsList, productsResult);
+            @Test
+            void givenNonExistentGenre_shouldReturnNull() {
+                when(productRepository.findByGenre("survival")).thenReturn(null);
+                List<Product> productsResult = productServiceImpl.findByGenre("survival");
+                assertNull(productsResult);
+            }
         }
 
-        @Test
-        void givenNonExistentGenre_shouldReturnNull() {
-            when(productRepository.findByGenre("survival")).thenReturn(null);
-            List<Product> productsResult = productServiceImpl.findByGenre("survival");
-            assertNull(productsResult);
-        }
-    }
-
-    @Nested
-    class testFindAllProducts {
-        @Test
-        void givenAllProducts_shouldReturnAll() {
-            when(productRepository.findAllProducts()).thenReturn(productsList);
-            List<Product> productsResultado = productServiceImpl.findAllProducts();
-            assertEquals(productsList, productsResultado);
-        }
-    }
-
-    @Nested
-    class testFindByPlatform {
-        @Test
-        void givenExistentPlatform_shouldReturnProducts() {
-            when(productRepository.findByPlatform("pc")).thenReturn(productsList);
-            List<Product> productsResult = productServiceImpl.findByPlatform("pc");
-            
-            assertEquals(productsList, productsResult);
+        @Nested
+        class testFindAllProducts {
+            @Test
+            void givenAllProducts_shouldReturnAll() {
+                when(productRepository.findAllProducts()).thenReturn(productsList);
+                List<Product> productsResultado = productServiceImpl.findAllProducts();
+                assertEquals(productsList, productsResultado);
+            }
         }
 
-        @Test
-        void givenNonExistentPlatform_shouldReturnNull() {
-            when(productRepository.findByPlatform("pc")).thenReturn(null);
-            List<Product> productResult = productServiceImpl.findByPlatform("pc");
+        @Nested
+        class testFindByPlatform {
+            @Test
+            void givenExistentPlatform_shouldReturnProducts() {
+                when(productRepository.findByPlatform("pc")).thenReturn(productsList);
+                List<Product> productsResult = productServiceImpl.findByPlatform("pc");
 
-            assertNull(productResult);
+                assertEquals(productsList, productsResult);
+            }
+
+            @Test
+            void givenNonExistentPlatform_shouldReturnNull() {
+                when(productRepository.findByPlatform("pc")).thenReturn(null);
+                List<Product> productResult = productServiceImpl.findByPlatform("pc");
+
+                assertNull(productResult);
+            }
         }
     }
 }

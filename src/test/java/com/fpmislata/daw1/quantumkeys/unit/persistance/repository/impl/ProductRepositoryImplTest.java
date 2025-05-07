@@ -1,7 +1,10 @@
 package com.fpmislata.daw1.quantumkeys.unit.persistance.repository.impl;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -112,7 +115,30 @@ public class ProductRepositoryImplTest {
         void givenAllProducts_shouldReturnAll() {
             when(productDao.findAllProducts()).thenReturn(productsList);
             List<Product> productsResult = productRepositoryImpl.findAllProducts();
+
             assertEquals(productsList, productsResult);
+        }
+    }
+
+    @Nested
+    class FindByPlatform {
+        @Test
+        void findByPlatform_WithExistentPlatform_ShouldReturnProducts() {
+            when(productDao.findByPlatform("pc")).thenReturn(productsList);
+
+            List<Product> products = productRepositoryImpl.findByPlatform("pc");
+
+            assertAll(
+                    () -> assertFalse(products.isEmpty()),
+                    () -> assertTrue(products.size() == 3));
+        }
+
+        @Test
+        void findByPlatform_WithNonExistentPlatform_ShouldReturnEmpty() {
+            when(productDao.findByPlatform("nonExistentPlatform")).thenReturn(List.of());
+            List<Product> products = productRepositoryImpl.findByPlatform("nonExistentPlatform");
+
+            assertTrue(products.isEmpty());
         }
     }
 }
