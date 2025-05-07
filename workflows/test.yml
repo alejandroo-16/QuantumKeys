@@ -2,11 +2,11 @@ name: Test Java with Maven
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "develop" ]
   pull_request:
     # Tipus d'events sobre la pull request
     types: [ 'opened', 'edited', 'reopened', 'synchronize', 'ready_for_review' ]
-    branches: [ "main", "development" ]
+    branches: [ "develop" ]
   workflow_dispatch:
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: Run Unit Tests with Maven
-      #  run: mvn --batch-mode test -Dcheckstyle.skip=true
+        run: mvn --batch-mode test -Dcheckstyle.skip=true
 
   integration-test:
     needs: unit-test
