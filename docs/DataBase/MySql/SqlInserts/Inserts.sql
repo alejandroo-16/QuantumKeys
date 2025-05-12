@@ -1,5 +1,5 @@
 -- Insertar datos en la tabla usuario
-INSERT INTO user (id_user, username, person_name, first_name, last_name, birthdate, email, password,country,profile_picture)
+INSERT INTO app_user (id_user, username, person_name, first_name, last_name, birthdate, email, user_password,country,profile_picture)
 VALUES
 (1,'mrivera', 'Maria', 'Rivera', 'Lopez', '1990-04-12', 'maria.rivera@example.com', 'pass1234', 'Mexico',null),
 (2,'jgarcia', 'Jose', 'Garcia', 'Martinez', '1988-11-08', 'jose.garcia@example.com', 'securepass', 'Spain',null),
@@ -24,22 +24,6 @@ VALUES
 (13, 'God of War Ragnarok', '2022-11-09', '16GB RAM, NVIDIA GTX 1060, 100GB Storage', '8GB RAM, NVIDIA GTX 970, 70GB Storage', 'God of War Ragnarok es un videojuego de acción y aventuras desarrollado por Santa Monica Studio y publicado por Sony Interactive Entertainment. Es la secuela directa de God of War (2018) y continúa la historia de Kratos y su hijo Atreus mientras enfrentan el fin del mundo nórdico, el Ragnarök. El juego combina intensos combates cuerpo a cuerpo con exploración y narrativa profunda.', 59.99, 49.99, 4.8, '/img/developer/Santa.jpg', '/img/frontpage/God-of-War-ragnarok-background-image.jpg', 'PlayStation 5, PlayStation 4', 'Santa Monica Studio','/img/gameplay/GodOfWarRagnarok/');
 
 
-/* Descartados temporalmente
--- Insertar datos en la tabla administrator
-INSERT INTO administrator (id_user, id_product)
-VALUES
-(1, 1),
-(1, 3),
-(2, 2),
-(2, 4);
-
-
--- Insertar datos en la tabla client
-INSERT INTO client (id_user)
-VALUES
-(3),
-(4);
-*/
 
 -- Insertar datos en la tabla carro
 INSERT INTO cart (id_cart, total_price, total_products)

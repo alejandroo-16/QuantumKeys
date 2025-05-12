@@ -1,3 +1,15 @@
+create table if not exists app_user(
+	id_user int auto_increment primary key,
+    username varchar(20) not null,
+    person_name varchar(20) not null,
+    first_name varchar(30) not null,
+    last_name varchar(30),
+    birthdate Date not null,
+    email varchar(40) not null,
+    user_password varchar(40) not null,
+    country varchar(50) not null,
+    profile_picture varchar(300)
+);
 create table if not exists product(
     id_product int auto_increment primary key,
     name_product varchar(50) not null,

@@ -4,7 +4,7 @@ create database if not exists bd_quantumkeys;
 
 use bd_quantumkeys;
 
-create table if not exists user(
+create table if not exists app_user(
 	id_user int auto_increment primary key,
     username varchar(20) not null,
     person_name varchar(20) not null,
@@ -12,24 +12,11 @@ create table if not exists user(
     last_name varchar(30),
     birthdate Date not null,
     email varchar(40) not null,
-    password varchar(40) not null,
+    user_password varchar(40) not null,
     country varchar(50) not null,
     profile_picture varchar(300),
     id_cart int references cart
 );
-
-/* Temporalmente Descartado
-create table if not exists administrator(
-	id_user int references user,
-    id_product int references product,
-    primary key(id_user, id_product)
-);
-
-create table if not exists client(
-	id_user int primary key references user,
-    id_cart int references cart
-);
-*/
 
 create table if not exists cart(
 	id_cart int auto_increment primary key,

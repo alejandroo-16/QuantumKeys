@@ -14,7 +14,7 @@ public class UserRowMapper {
         user.setSecondLastName(resultSet.getString("last_name"));
         user.setUserName(resultSet.getString("username"));
         user.setEmail(resultSet.getString("email"));
-        user.setPassword(resultSet.getString("password"));
+        user.setPassword(resultSet.getString("user_password"));
         user.setCountry(resultSet.getString("country"));
         user.setProfilePicture(resultSet.getString("profile_picture"));
         user.setBirthdate(resultSet.getDate("birthdate").toLocalDate());
