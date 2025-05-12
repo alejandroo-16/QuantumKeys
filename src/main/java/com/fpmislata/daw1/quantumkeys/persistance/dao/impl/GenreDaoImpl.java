@@ -15,7 +15,7 @@ import com.fpmislata.daw1.quantumkeys.persistance.rowmapper.GenreRowMapper;
 public class GenreDaoImpl implements GenreDao {
 
     private final Connection dataBaseConnection;
-    private GenreRowMapper genreRowMapper;
+    private final GenreRowMapper genreRowMapper;
 
     public GenreDaoImpl() {
         this.genreRowMapper = new GenreRowMapper();
@@ -24,14 +24,14 @@ public class GenreDaoImpl implements GenreDao {
 
     @Override
     public Genre findById(int id) {
-        Genre genre = new Genre();
-        String query = "SELECT * FROM genre WHERE g.id_product = ?";
+        Genre genre = null;
+        String query = "SELECT * FROM genre WHERE id_genre = ?";
 
         try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    genreRowMapper.mapRow(resultSet);
+                    genre = genreRowMapper.mapRow(resultSet);
                 }
             }
         } catch (SQLException e) {
@@ -80,7 +80,7 @@ public class GenreDaoImpl implements GenreDao {
         String query = "SELECT * FROM genre ge WHERE LOWER(ge.genre_name) = ?";
 
         try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
-            preparedStatement.setString(1, name);
+            preparedStatement.setString(1, name.toLowerCase());
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
                     genre = genreRowMapper.mapRow(resultSet);
