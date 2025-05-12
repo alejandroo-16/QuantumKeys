@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-          href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap"
-          rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/css/cart.css">
   <link rel="shortcut icon" href="/img/logo/logoFinal.png" type="image/x-icon">
   <title>Quantum Keys Pay</title>
@@ -17,69 +17,69 @@
 
 <body>
 
-<header>
-  <div class="img-container">
-    <a href="/">
-      <img src="/img/logo/LogoFinal.png" alt="">
-    </a>
-    <h1>Quantum<br>Keys</h1>
-  </div>
-  <div class="nav-bar">
-    <nav>
-      <ul>
-        <li>
-          <span>1</span>
-          Cesta
-        </li>
-        <li><span>2</span>
-          Pago
-        </li>
-        <li><span>3</span>
-          Como activar la clave
-        </li>
-      </ul>
-    </nav>
-  </div>
-  <div class="user-container">
-    <div class="cart-container">
-      <a href="/cartpage">
-        <i class='bx bx-cart'></i>
+  <header>
+    <div class="img-container">
+      <a href="/">
+        <img src="/img/logo/logoFinal.png" alt="">
+      </a>
+      <h1>Quantum<br>Keys</h1>
+    </div>
+    <div class="nav-bar">
+      <nav>
+        <ul>
+          <li>
+            <span>1</span>
+            Cesta
+          </li>
+          <li><span>2</span>
+            Pago
+          </li>
+          <li><span>3</span>
+            Como activar la clave
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="user-container">
+      <div class="cart-container">
+        <a href="/cartpage">
+          <i class='bx bx-cart'></i>
+        </a>
+      </div>
+      <a href="/loginpage">
+        <img src="/img/chill-guy.jpg" alt="">
       </a>
     </div>
-    <a href="/loginpage">
-      <img src="/img/chill-guy.jpg" alt="">
-    </a>
-  </div>
-</header>
+  </header>
 
-<main>
-  <section class="cart">
-    <div class="cart-top">
-      <h2>Cesta</h2>
-      <i class='bx bx-cart'></i>
-    </div>
-    <div class="cart-content">
-      <p>Cesta vacía</p>
-      <p class="cart-info">No hay ningun producto añadido a tu cesta todavia,para añadir navega por la web y disfruta
-        de nuestras mejores ofertas</p>
-      <button class="btn-discover">Descubrir juegos</button>
-    </div>
-  </section>
-  <section class="summary">
-    <h2>Resumen</h2>
-    <div class="summary-prices">
-      <p>Precio: <span>0€</span></p>
-      <p>Descuento: <span>0€</span></p>
-      <p>Total: <span>0€</span></p>
-      <button class="btn-pay">Proceder con el pago</button>
-    </div>
-  </section>
-  <div class="click-to-go-back"><a href="/"> Volver a inicio> </a></div>
+  <main>
+    <section class="cart">
+      <div class="cart-top">
+        <h2>Cesta</h2>
+        <i class='bx bx-cart'></i>
+      </div>
+      <div class="cart-content">
+        <p>Cesta vacía</p>
+        <p class="cart-info">No hay ningun producto añadido a tu cesta todavia,para añadir navega por la web y disfruta
+          de nuestras mejores ofertas</p>
+        <button class="btn-discover">Descubrir juegos</button>
+      </div>
+    </section>
+    <section class="summary">
+      <h2>Resumen</h2>
+      <div class="summary-prices">
+        <p>Precio: <span>0€</span></p>
+        <p>Descuento: <span>0€</span></p>
+        <p>Total: <span>0€</span></p>
+        <button class="btn-pay">Proceder con el pago</button>
+      </div>
+    </section>
+    <div class="click-to-go-back"><a href="/"> Volver a inicio> </a></div>
 
 
-</main>
+  </main>
 
-<footer th:replace="~{/fragments/footer :: footer}"></footer>
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
 
 </body>
 

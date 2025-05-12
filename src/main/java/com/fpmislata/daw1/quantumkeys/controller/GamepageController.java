@@ -1,10 +1,13 @@
 package com.fpmislata.daw1.quantumkeys.controller;
 
 import java.io.File;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,13 +37,13 @@ public class GamepageController {
         String productFolder = product.getName().replaceAll(" ", "").replaceAll(":", "").replaceAll("'", "");
         List<String> gameplayImages = new ArrayList<>();
         try {
-            ClassPathResource resource = new ClassPathResource("static/img/gameplay/" + productFolder);
-            File folder = resource.getFile();
-            if (folder.exists() && folder.isDirectory()) {
-                for (File file : folder.listFiles()) {
-                    if (file.isFile()) {
-                        gameplayImages.add("/img/gameplay/" + productFolder + "/" + file.getName());
-                    }
+            String folderPath = "static/img/gameplay/" + productFolder + "/";
+            Resource[] resources = new PathMatchingResourcePatternResolver()
+                    .getResources("classpath:" + folderPath + "*");
+
+            for (Resource resource : resources) {
+                if (resource.exists() && resource.isReadable()) {
+                    gameplayImages.add("/img/gameplay/" + productFolder + "/" + resource.getFilename());
                 }
             }
         } catch (Exception e) {

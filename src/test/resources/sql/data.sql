@@ -51,11 +51,12 @@ VALUES (1, 'Survival Horror'),
     (2, 'Roguelike'),
     (3, 'Sandbox'),
     (4, 'Third-person shooter');
-INSERT INTO product_genre (id_genre, id_product)
+INSERT INTO product_genre (id_product, id_genre)
 VALUES (1, 1),
+    (1, 2),
     (2, 1),
-    (3, 2),
-    (4, 2);
+    (2, 3),
+    (2, 4);
 INSERT INTO platform (id_platform, platform_name, platform_picture)
 VALUES (
         1,
@@ -86,9 +87,9 @@ VALUES (
   <path d="M3.425.053a4.14 4.14 0 0 0-3.28 3.015C0 3.628-.01 3.956.005 8.3c.01 3.99.014 4.082.08 4.39.368 1.66 1.548 2.844 3.224 3.235.22.05.497.06 2.29.07 1.856.012 2.048.009 2.097-.04.05-.05.053-.69.053-7.94 0-5.374-.01-7.906-.033-7.952-.033-.06-.09-.063-2.03-.06-1.578.004-2.052.014-2.26.05Zm3 14.665-1.35-.016c-1.242-.013-1.375-.02-1.623-.083a2.81 2.81 0 0 1-2.08-2.167c-.074-.335-.074-8.579-.004-8.907a2.85 2.85 0 0 1 1.716-2.05c.438-.176.64-.196 2.058-.2l1.282-.003v13.426Z"/>
 </svg>'
     );
-INSERT INTO product_platform (id_platform, id_product)
+INSERT INTO product_platform (id_product, id_platform)
 VALUES (1, 1),
-    (2, 1),
     (1, 2),
-    (3, 2),
-    (4, 2);
+    (2, 1),
+    (2, 3),
+    (2, 4);

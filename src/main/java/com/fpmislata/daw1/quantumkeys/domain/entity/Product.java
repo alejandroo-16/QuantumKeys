@@ -3,14 +3,15 @@ package com.fpmislata.daw1.quantumkeys.domain.entity;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Product {
-    private int id, gameScore;
+    private int id;
     private String name;
     private String gameDeveloper, gameDistributor, pictureGame, pictureDeveloper, gameDescription,
             minimunRequirements, recommendedRequirements, pictureGameplay;
 
-    private double originalPrice, discountedPrice;
+    private double originalPrice, discountedPrice, gameScore;
     private LocalDate releaseDate;
     List<Platform> platforms = new ArrayList<>();
     List<Genre> genres = new ArrayList<>();
@@ -18,7 +19,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(int id, int gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
+    public Product(int id, double gameScore, String name, String gameDeveloper, String gameDistributor, String pictureGame,
             String pictureDeveloper, String gameDescription, String minimunRequirements,
             String recommendedRequirements, double originalPrice, double discountedPrice, LocalDate releaseDate,
             String pictureGameplay) {
@@ -46,11 +47,11 @@ public class Product {
         this.id = id;
     }
 
-    public int getGameScore() {
+    public double getGameScore() {
         return gameScore;
     }
 
-    public void setGameScore(int gameScore) {
+    public void setGameScore(double gameScore) {
         this.gameScore = gameScore;
     }
 
@@ -166,4 +167,25 @@ public class Product {
         this.pictureGameplay = pictureGameplay;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Product product)) return false;
+        return id == product.id
+                && gameScore == product.gameScore
+                && Double.compare(originalPrice, product.originalPrice) == 0
+                && Double.compare(discountedPrice, product.discountedPrice) == 0
+                && Objects.equals(name, product.name)
+                && Objects.equals(gameDeveloper, product.gameDeveloper)
+                && Objects.equals(gameDistributor, product.gameDistributor)
+                && Objects.equals(pictureGame, product.pictureGame)
+                && Objects.equals(pictureDeveloper, product.pictureDeveloper)
+                && Objects.equals(gameDescription, product.gameDescription)
+                && Objects.equals(minimunRequirements, product.minimunRequirements)
+                && Objects.equals(recommendedRequirements, product.recommendedRequirements)
+                && Objects.equals(pictureGameplay, product.pictureGameplay)
+                && Objects.equals(releaseDate, product.releaseDate);
+    }
+    
+    
 }

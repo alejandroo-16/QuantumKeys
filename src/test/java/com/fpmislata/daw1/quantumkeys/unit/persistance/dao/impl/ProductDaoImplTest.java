@@ -8,10 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -64,12 +61,13 @@ public class ProductDaoImplTest {
     class FindByGenre {
         @Test
         void findByGenre_WithExistentGenre_ShouldReturnProducts() {
-            List<Product> products = productDaoImpl.findByGenre("roguelike"); // deberia devolver solo un juego
+            List<Product> products = productDaoImpl.findByGenre("survival horror"); // deberia devolver dos productos
 
             assertAll(
                     () -> assertFalse(products.isEmpty()),
-                    () -> assertTrue(products.size() == 1),
-                    () -> assertEquals(productDaoImpl.findById(1).getId(), products.getFirst().getId()));
+                    () -> assertTrue(products.size() == 2),
+                    () -> assertEquals(1, products.get(0).getId()),
+                    () -> assertEquals(2, products.get(1).getId()));
         }
 
         @Test

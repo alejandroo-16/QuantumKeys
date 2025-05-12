@@ -3,6 +3,7 @@ package com.fpmislata.daw1.quantumkeys.unit.domain.service.impl;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -133,9 +134,9 @@ public class ProductServiceImplTest {
 
             @Test
             void givenNonExistentGenre_shouldReturnNull() {
-                when(productRepository.findByGenre("survival")).thenReturn(null);
+                when(productRepository.findByGenre("survival")).thenReturn(List.of());
                 List<Product> productsResult = productServiceImpl.findByGenre("survival");
-                assertNull(productsResult);
+                assertTrue(productsResult.isEmpty());
             }
         }
 
@@ -161,10 +162,10 @@ public class ProductServiceImplTest {
 
             @Test
             void givenNonExistentPlatform_shouldReturnNull() {
-                when(productRepository.findByPlatform("pc")).thenReturn(null);
+                when(productRepository.findByPlatform("pc")).thenReturn(List.of());
                 List<Product> productResult = productServiceImpl.findByPlatform("pc");
 
-                assertNull(productResult);
+                assertTrue(productResult.isEmpty());
             }
         }
     }
