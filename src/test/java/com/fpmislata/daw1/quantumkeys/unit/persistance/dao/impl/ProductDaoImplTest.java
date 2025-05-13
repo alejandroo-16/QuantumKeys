@@ -26,7 +26,7 @@ public class ProductDaoImplTest {
 
     @BeforeAll
     static void setup() throws SQLException {
-        databaseConnection = DataBaseConnection.getInstance("test").getConnection();
+        databaseConnection = DataBaseConnection.getInstance().getConnection();
         DataBaseConnection.execute(databaseConnection, "sql/schema.sql");
         DataBaseConnection.execute(databaseConnection, "sql/data.sql");
         databaseConnection.setAutoCommit(false);

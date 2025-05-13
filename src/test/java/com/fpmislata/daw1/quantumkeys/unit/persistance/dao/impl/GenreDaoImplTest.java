@@ -24,7 +24,7 @@ public class GenreDaoImplTest {
 
     @BeforeAll
     static void setup() throws SQLException{
-        databaseConnection = DataBaseConnection.getInstance("test").getConnection();
+        databaseConnection = DataBaseConnection.getInstance().getConnection();
         genreDaoImpl = new GenreDaoImpl();
 
         DataBaseConnection.execute(databaseConnection, "sql/schema.sql");

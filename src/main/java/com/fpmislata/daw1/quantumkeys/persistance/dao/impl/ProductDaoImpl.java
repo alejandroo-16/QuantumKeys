@@ -18,7 +18,7 @@ public class ProductDaoImpl implements ProductDao {
 
     public ProductDaoImpl() {
         this.productRowMapper = new ProductRowMapper();
-        this.dataBaseConnection = DataBaseConnection.getInstance("normal").getConnection();
+        this.dataBaseConnection = DataBaseConnection.getInstance().getConnection();
     }
 
     @Override

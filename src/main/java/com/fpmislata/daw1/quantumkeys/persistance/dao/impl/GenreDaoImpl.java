@@ -19,7 +19,7 @@ public class GenreDaoImpl implements GenreDao {
 
     public GenreDaoImpl() {
         this.genreRowMapper = new GenreRowMapper();
-        this.dataBaseConnection = DataBaseConnection.getInstance("normal").getConnection();
+        this.dataBaseConnection = DataBaseConnection.getInstance().getConnection();
     }
 
     @Override

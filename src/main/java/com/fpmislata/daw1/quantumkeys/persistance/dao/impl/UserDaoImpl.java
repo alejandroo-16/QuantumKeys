@@ -16,7 +16,7 @@ public class UserDaoImpl implements UserDao{
 
     public UserDaoImpl() {
         this.userRowMapper = new UserRowMapper();
-        this.dataBaseConnection = DataBaseConnection.getInstance("normal").getConnection();
+        this.dataBaseConnection = DataBaseConnection.getInstance().getConnection();
     }
 
     @Override

@@ -43,7 +43,7 @@ public class ProductServiceImplIt {
 
     @BeforeAll
     static void setup() throws SQLException {
-        dataBaseConnection = DataBaseConnection.getInstance("test").getConnection();
+        dataBaseConnection = DataBaseConnection.getInstance().getConnection();
         DataBaseConnection.execute(dataBaseConnection, "sql/schema.sql");
         DataBaseConnection.execute(dataBaseConnection, "sql/data.sql");
         dataBaseConnection.setAutoCommit(false);

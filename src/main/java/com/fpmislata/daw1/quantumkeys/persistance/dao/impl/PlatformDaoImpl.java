@@ -17,7 +17,7 @@ public class PlatformDaoImpl implements PlatformDao {
 
     public PlatformDaoImpl() {
         this.platformRowMapper = new PlatformRowMapper();
-        this.dataBaseConnection = DataBaseConnection.getInstance("normal").getConnection();
+        this.dataBaseConnection = DataBaseConnection.getInstance().getConnection();
     }
 
     @Override

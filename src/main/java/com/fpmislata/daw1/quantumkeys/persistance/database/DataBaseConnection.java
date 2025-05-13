@@ -17,20 +17,17 @@ public class DataBaseConnection {
     private String dbPassword;
     private Connection connection;
 
-    public static DataBaseConnection getInstance(String appName) {
+    public static DataBaseConnection getInstance() {
         if (instance == null) {
-            instance = new DataBaseConnection(appName);
+            instance = new DataBaseConnection();
         }
         return instance;
     }
 
-    private DataBaseConnection(String appName) {
+    private DataBaseConnection() {
         Properties properties = new Properties();
         String applicationFileName = "application.properties";
 
-        if ("test".equals(appName.toLowerCase())) {
-            applicationFileName = "application-test.properties";
-        }
 
         try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream(applicationFileName)) {
             properties.load(inputStream);
