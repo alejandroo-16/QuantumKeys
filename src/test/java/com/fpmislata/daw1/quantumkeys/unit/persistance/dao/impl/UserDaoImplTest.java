@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -94,7 +95,7 @@ public class UserDaoImplTest {
         @Test
         void givenNonExistingUser_shouldCreateUser() {
             User user1 = new User(10, "Lionel", "Andres", "Messi", "LeoMessi", "leomessi@gmail.com", "leomessi1234",
-                    "Argentina", null, null);
+                    "Argentina", null, LocalDate.of(1987, 6, 24));
             User user = userDaoImpl.createUser(user1);
 
             assertAll(
@@ -104,14 +105,15 @@ public class UserDaoImplTest {
                     () -> assertEquals(user1.getLastName(), user.getLastName()),
                     () -> assertEquals(user1.getSecondLastName(), user.getSecondLastName()),
                     () -> assertEquals(user1.getEmail(), user.getEmail()),
-                    () -> assertEquals("leomessi1234", user.getPassword()),
-                    () -> assertEquals(user1.getCountry(), user.getCountry()));
+                    () -> assertEquals(user1.getPassword(), user.getPassword()),
+                    () -> assertEquals(user1.getCountry(), user.getCountry()),
+                    () -> assertEquals(user1.getBirthdate(), user.getBirthdate()));
         }
 
         @Test
         void givenExistingId_shouldDeleteUser() {
             User user1 = new User(10, "Lionel", "Andres", "Messi", "LeoMessi", "leomessi@gmail.com", "leomessi1234",
-                    "Argentina", null, null);
+                    "Argentina", null, LocalDate.of(1987, 6, 24));
             User user = userDaoImpl.createUser(user1);
 
             userDaoImpl.deleteUser(user.getId());

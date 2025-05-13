@@ -425,15 +425,32 @@ footer div {
         padding: 20px;
         grid-template-rows: 50px 185px auto;
     }
+    
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
+        height: 185px;
+    }
+}
 
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
-        flex-direction: column;
+@media (max-width: 1525px){
+    .imagen-mitad-juego {
+        width: 350px;
+        top: -75px;
+    }
+
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images{
         margin-left: 0;
     }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1437px) {
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
+        flex-direction: column;
+        margin-left: 0;
+    }    
+}
 
+@media (max-width: 1100px) {
+    
     main {
         grid-template-rows: auto auto auto;
     }
@@ -502,9 +519,6 @@ footer div {
         grid-template-rows: 50px 200px auto;
     }
 
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
-        height: 185px;
-    }
 
     .body-gamepage-about-section .button-add-to-cart {
         width: 150px;

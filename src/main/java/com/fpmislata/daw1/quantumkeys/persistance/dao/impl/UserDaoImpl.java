@@ -75,7 +75,7 @@ public class UserDaoImpl implements UserDao{
 
     @Override
     public User createUser(User user) {
-        String query = "INSERT INTO app_user (person_name, last_name, second_last_name, username, email, user_password, country, profile_picture, birthdate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO app_user (person_name, first_name, last_name, username, email, user_password, country, profile_picture, birthdate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setString(1, user.getName());
             preparedStatement.setString(2, user.getLastName());
