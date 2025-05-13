@@ -1,5 +1,7 @@
 package com.fpmislata.daw1.quantumkeys.domain.entity;
 
+import java.util.Objects;
+
 public class Platform {
     private int id;
     private String name;
@@ -47,4 +49,11 @@ public class Platform {
                 '}';
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Platform platform = (Platform) o;
+        return id == platform.id && Objects.equals(name, platform.name) && Objects.equals(platformPicture, platform.platformPicture);
+    }
 }

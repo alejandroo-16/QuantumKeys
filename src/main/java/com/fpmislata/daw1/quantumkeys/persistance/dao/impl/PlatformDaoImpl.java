@@ -23,13 +23,15 @@ public class PlatformDaoImpl implements PlatformDao {
     @Override
     public Platform findById(int id) { // La idea es que este sirva para que te salgan todas las plataformas ordenadas
                                        // por id
-        Platform platform = new Platform();
-        String query = "SELECT * FROM platform WHERE p.id_product = ?";
+        Platform platform = null;
+        String query = "SELECT * FROM platform WHERE id_platform = ?";
 
         try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                platformRowMapper.mapRow(resultSet);
+                while (resultSet.next()) {
+                    platform = platformRowMapper.mapRow(resultSet);
+                }
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -74,7 +76,7 @@ public class PlatformDaoImpl implements PlatformDao {
     @Override
     public Platform findByPlatform(String name) {
         Platform platform = null;
-        String query = "SELECT * FROM platform pl WHERE LOWER(pl.platform_name) = ?";
+        String query = "SELECT * FROM platform WHERE LOWER(platform_name) = LOWER(?)";
 
         try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
             preparedStatement.setString(1, name);
