@@ -141,4 +141,23 @@ public class ProductRepositoryImplTest {
             assertTrue(products.isEmpty());
         }
     }
+
+    @Nested
+    class FindBySearchTests {
+        @Test
+        void findBySearch_WithValidSearch_ShouldReturnEmpty() {
+            when(productDao.findBySearch("red dead")).thenReturn(productsList);
+            List<Product> products = productRepositoryImpl.findBySearch("red dead");
+
+            assertEquals(products, productsList);
+        }
+
+        @Test
+        void findBySearch_WithNonValidSearch_ShouldReturnEmpty() {
+            when(productDao.findBySearch("nonValidSearch")).thenReturn(List.of());
+            List<Product> products = productRepositoryImpl.findBySearch("nonValidSearch");
+
+            assertTrue(products.isEmpty());
+        }
+    }
 }

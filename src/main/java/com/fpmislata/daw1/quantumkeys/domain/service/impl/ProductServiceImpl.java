@@ -47,4 +47,13 @@ public class ProductServiceImpl implements ProductService {
         List<Product> products = productRepository.findByPlatform(name.toLowerCase());
         return products;
     }
+
+    @Override
+    public List<Product> findBySearch(String search) {
+        List<Product> products = productRepository.findBySearch(search);
+        if (products.isEmpty()) {
+            return null;
+        }
+        return products;
+    }
 }

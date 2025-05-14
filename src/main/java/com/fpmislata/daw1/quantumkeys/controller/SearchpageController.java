@@ -29,7 +29,8 @@ public class SearchpageController {
 
     @GetMapping("/search/")
     public String search(@RequestParam(required = false) String genreName,
-            @RequestParam(required = false) String platformName, Model model) {
+            @RequestParam(required = false) String platformName,
+            @RequestParam(required = false) String query, Model model) {
         model.addAttribute("platforms", platformService.findAllPlatforms());
         if (genreName != null) {
             model.addAttribute("products", productService.findByGenre(genreName));
@@ -38,6 +39,9 @@ public class SearchpageController {
             List<Product> products = productService.findByPlatform(platformName);
             model.addAttribute("products", products);
             model.addAttribute("title", platformService.findByPlatform(platformName));
+        } else if (query != null && !query.isEmpty()) {
+            List<Product> products = productService.findBySearch(query);
+            model.addAttribute("products", products);
         }
         return "searchpage";
     }

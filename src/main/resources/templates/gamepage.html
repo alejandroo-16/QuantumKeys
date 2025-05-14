@@ -75,20 +75,7 @@
                 </div>
             </div>
         </section>
-
-        <script>
-            function showImgBigger(img) {
-                const divImg = document.getElementById("div-imgBigger");
-                const imgBigger = document.getElementById("imgBigger");
-                imgBigger.src = img.src;
-                divImg.classList.add("active");
-            }
-            function closeImgBigger() {
-                const divImg = document.getElementById("div-imgBigger");
-                divImg.classList.remove("active");
-            }
-        </script>
-
+        <script src="/js/scaleImageScript.js"></script>
     </main>
     <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>

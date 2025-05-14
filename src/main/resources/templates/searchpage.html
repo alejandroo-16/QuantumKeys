@@ -20,7 +20,6 @@
     <main>
         <section class="games-section">
             <div class="products-container">
-                <h1 th:text="'Juegos de ' + ${title.name} + ':'"></h1>
                 <div class="products-grid-container">
                     <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
                         th:each="product, i : ${products}">

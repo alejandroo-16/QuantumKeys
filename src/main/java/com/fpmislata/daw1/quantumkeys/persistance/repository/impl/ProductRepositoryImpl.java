@@ -32,4 +32,9 @@ public class ProductRepositoryImpl implements ProductRepository {
     public List<Product> findByPlatform(String name) {
         return productDao.findByPlatform(name);
     }
+
+    @Override
+    public List<Product> findBySearch(String search) {
+        return productDao.findBySearch(search);
+    }
 }

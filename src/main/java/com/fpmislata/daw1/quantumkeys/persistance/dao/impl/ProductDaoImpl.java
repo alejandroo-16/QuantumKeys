@@ -91,4 +91,22 @@ public class ProductDaoImpl implements ProductDao {
         }
         return products;
     }
+
+    @Override
+    public List<Product> findBySearch(String search) {
+        List<Product> products = new ArrayList<>();
+        String query = "SELECT * FROM product WHERE LOWER(name_product) LIKE LOWER(?)";
+
+        try (PreparedStatement preparedStatement = dataBaseConnection.prepareStatement(query)) {
+            preparedStatement.setString(1, "%"+search+"%");
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    products.add(productRowMapper.mapRow(resultSet));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return products;
+    }
 }

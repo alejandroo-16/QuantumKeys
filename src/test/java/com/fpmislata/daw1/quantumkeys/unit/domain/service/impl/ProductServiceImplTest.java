@@ -17,7 +17,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.Genre;
-import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
 import com.fpmislata.daw1.quantumkeys.domain.service.impl.ProductServiceImpl;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.GenreRepository;
@@ -91,11 +90,6 @@ public class ProductServiceImplTest {
             new Genre(2, "Adventure"),
             new Genre(3, "Role-Playing"));
 
-    private final List<Platform> platformsList = List.of(
-            new Platform(1, "PlayStation 5", "ejemplo1.svg"),
-            new Platform(2, "Xbox Series X", "ejemplo2.svg"),
-            new Platform(3, "Nintendo Switch", "ejemplo3.svg"));
-
     @Nested
     class testFindById {
         @Test
@@ -166,6 +160,25 @@ public class ProductServiceImplTest {
                 List<Product> productResult = productServiceImpl.findByPlatform("pc");
 
                 assertTrue(productResult.isEmpty());
+            }
+        }
+
+        @Nested
+        class FindBySearchTests {
+            @Test
+            void findBySearch_GivenValidName_ShouldReturnProducts() {
+                when(productRepository.findBySearch("red dead")).thenReturn(productsList);
+                List<Product> products = productServiceImpl.findBySearch("red dead");
+
+                assertEquals(products, productsList);
+            }
+
+            @Test
+            void findBySearch_GivenNonValidName_ShouldReturnProducts() {
+                when(productRepository.findBySearch("nonExistentWord")).thenReturn(List.of());
+                List<Product> products = productServiceImpl.findBySearch("nonExistentWord");
+
+                assertNull(products);
             }
         }
     }

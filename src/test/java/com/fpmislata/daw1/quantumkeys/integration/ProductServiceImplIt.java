@@ -2,22 +2,16 @@ package com.fpmislata.daw1.quantumkeys.integration;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -208,6 +202,25 @@ public class ProductServiceImplIt {
                 List<Product> products = productService.findByPlatform("nonExistentPlatform");
 
                 assertTrue(products.isEmpty());
+            }
+        }
+
+        @Nested
+        class FindBySearchTests {
+            @Test
+            void findBySearch_WithValidSearch_ShouldReturnProducts() {
+                Product expected = productsList.get(0);
+
+                List<Product> actual = productService.findBySearch("mine");
+
+                assertEquals(expected, actual.get(0));
+            }
+
+            @Test
+            void findBySearch_WithNonValidSearch_ShouldReturnProducts() {
+                List<Product> products = productService.findBySearch("nonExistentSearch");
+
+                assertNull(products);
             }
         }
     }

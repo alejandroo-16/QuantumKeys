@@ -11,6 +11,8 @@ public interface ProductService {
     List<Product> findByGenre(String name);
 
     List<Product> findByPlatform(String name);
-    
+
+    List<Product> findBySearch(String search);
+
     List<Product> findAllProducts();
 }

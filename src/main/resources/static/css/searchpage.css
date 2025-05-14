@@ -44,11 +44,11 @@ header .nav-bar nav ul li a span {
     transition: all 0.3s ease;
 }
 
-header .nav-bar nav ul li a:hover{
+header .nav-bar nav ul li a:hover {
     color: #39ff14;
 }
 
-header .nav-bar nav ul li a:hover svg{
+header .nav-bar nav ul li a:hover svg {
     fill: #39ff14;
 }
 
@@ -62,7 +62,7 @@ header .img-container a img {
 }
 
 
-header .img-container a{
+header .img-container a {
     text-decoration: none;
 }
 
@@ -79,7 +79,6 @@ header .img-container a h1:hover {
 
 header .nav-bar {
     height: 100%;
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -107,7 +106,8 @@ header .nav-bar nav ul li a {
     gap: 5px;
 }
 
-header .nav-bar nav ul li a svg, header .secondary-nav-bar ul li a svg {
+header .nav-bar nav ul li a svg,
+header .secondary-nav-bar ul li a svg {
     height: 20px;
     width: 20px;
     padding-top: 5px;
@@ -120,11 +120,34 @@ header .nav-bar .search-icon {
     justify-content: center;
     height: 100%;
     cursor: pointer;
-    transition: all 0.3s ease;
+    gap: 20px;
 }
 
-header .nav-bar .search-icon:hover {
-    scale: 1.1;
+header .nav-bar .search-icon form {
+    width: 65%;
+}
+
+header .nav-bar .search-icon form input {
+    width: 100%;
+    display: none;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background-color: #39ff14;
+    box-sizing: border-box;
+    border: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.full-width {
+    width: 100% !important;
 }
 
 header .nav-bar .search-icon i {
@@ -133,6 +156,15 @@ header .nav-bar .search-icon i {
     background-color: #39ff14;
     padding: 10px;
     border-radius: 50%;
+    transition: all 0.3s ease-in-out;
+}
+
+header .nav-bar .search-icon #closeIcon {
+    display: none;
+}
+
+header .nav-bar .search-icon i:hover {
+    scale: 1.1;
 }
 
 header .user-container {
@@ -181,12 +213,12 @@ header .secondary-nav-bar {
 }
 
 header .secondary-nav-bar ul {
-    display:  flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     list-style: none;
     gap: 30px;
-} 
+}
 
 header .secondary-nav-bar ul li a {
     display: flex;
@@ -199,10 +231,10 @@ header .secondary-nav-bar ul li a {
 }
 
 header .secondary-nav-bar ul li a:hover {
-    color:  white;
+    color: white;
 }
 
-header .secondary-nav-bar ul li a svg{
+header .secondary-nav-bar ul li a svg {
     text-decoration: none;
 }
 
@@ -398,12 +430,12 @@ footer div {
     header .secondary-nav-bar {
         display: flex;
     }
-    
-    .icon svg{
+
+    .icon svg {
         fill: #171515;
     }
-    
-    .icon:hover svg{
+
+    .icon:hover svg {
         fill: white;
     }
 

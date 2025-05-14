@@ -75,7 +75,6 @@ header .img-container a h1:hover {
 
 header .nav-bar {
     height: 100%;
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -117,11 +116,34 @@ header .nav-bar .search-icon {
     justify-content: center;
     height: 100%;
     cursor: pointer;
-    transition: all 0.3s ease;
+    gap: 20px;
 }
 
-header .nav-bar .search-icon:hover {
-    scale: 1.1;
+header .nav-bar .search-icon form {
+    width: 65%;
+}
+
+header .nav-bar .search-icon form input {
+    width: 100%;
+    display: none;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background-color: #39ff14;
+    box-sizing: border-box;
+    border: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.full-width {
+    width: 100% !important;
 }
 
 header .nav-bar .search-icon i {
@@ -130,6 +152,15 @@ header .nav-bar .search-icon i {
     background-color: #39ff14;
     padding: 10px;
     border-radius: 50%;
+    transition: all 0.3s ease-in-out;
+}
+
+header .nav-bar .search-icon #closeIcon {
+    display: none;
+}
+
+header .nav-bar .search-icon i:hover {
+    scale: 1.1;
 }
 
 header .user-container {
@@ -475,6 +506,7 @@ footer div {
         flex-direction: column;
         margin-left: 0;
     }
+
     .div-img-bigger img {
         width: calc(100% - 200px);
     }
