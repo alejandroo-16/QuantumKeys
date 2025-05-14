@@ -46,4 +46,8 @@ public class Genre {
         return id == genre.id && Objects.equals(name, genre.name);
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name);
+    }
 }
