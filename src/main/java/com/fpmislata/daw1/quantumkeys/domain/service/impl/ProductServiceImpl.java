@@ -33,36 +33,18 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public List<Product> findByGenre(String name) {
         List<Product> products = productRepository.findByGenre(name.toLowerCase());
-        if (!products.isEmpty()) {
-            for (Product product : products) {
-                product.setGenres(genreRepository.findByProduct(product.getId()));
-                product.setPlatforms(platformRepository.findByIdProduct(product.getId()));
-            }
-        }
         return products;
     }
 
     @Override
     public List<Product> findAllProducts() {
         List<Product> products = productRepository.findAllProducts();
-        if (!products.isEmpty()) {
-            for (Product product : products) {
-                product.setGenres(genreRepository.findByProduct(product.getId()));
-                product.setPlatforms(platformRepository.findByIdProduct(product.getId()));
-            }
-        }
         return products;
     }
 
     @Override
     public List<Product> findByPlatform(String name) {
         List<Product> products = productRepository.findByPlatform(name.toLowerCase());
-        if (!products.isEmpty()) {
-            for (Product product : products) {
-                product.setGenres(genreRepository.findByProduct(product.getId()));
-                product.setPlatforms(platformRepository.findByIdProduct(product.getId()));
-            }
-        }
         return products;
     }
 }

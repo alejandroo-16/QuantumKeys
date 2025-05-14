@@ -13,6 +13,7 @@ public class ProductRowMapper {
     public Product mapRow(ResultSet resultSet) throws SQLException {
         Product product = new Product();
         product.setId(resultSet.getInt("id_product"));
+        product.setGameScore(resultSet.getDouble("game_score"));
         product.setName(resultSet.getString("name_product"));
         product.setGameDeveloper(resultSet.getString("game_developer"));
         product.setGameDistributor(resultSet.getString("game_distributor"));
