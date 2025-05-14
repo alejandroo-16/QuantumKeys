@@ -459,7 +459,7 @@ footer div {
     }
 }
 
-@media (max-width: 1525px) {
+@media (max-width: 1571px) {
     .imagen-mitad-juego {
         width: 350px;
         top: -75px;
@@ -470,10 +470,13 @@ footer div {
     }
 }
 
-@media (max-width: 1437px) {
+@media (max-width: 1460px) {
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
         flex-direction: column;
         margin-left: 0;
+    }
+    .div-img-bigger img {
+        width: calc(100% - 200px);
     }
 }
 
@@ -565,6 +568,10 @@ footer div {
         height: 25px;
         width: 25px;
     }
+
+    .div-img-bigger img {
+        width: 2500px;
+    }
 }
 
 @media (max-width: 897px) {
@@ -583,6 +590,10 @@ footer div {
 
     .body-gamepage-about-section .div-gamepage-price>div {
         top: -70px;
+    }
+
+    .div-img-bigger img {
+        width: 3000px;
     }
 }
 
@@ -614,6 +625,10 @@ footer div {
 
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
         height: 150px;
+    }
+
+    .div-img-bigger img {
+        width: 3300px;
     }
 }
 
@@ -674,8 +689,12 @@ footer div {
     }
 
     .body-gamepage-about-section>div {
-        width: 90%;
+        width: auto;
         order: 2;
+    }
+
+    .div-img-bigger img {
+        width: 3300px;
     }
 
     .div-gamepage-about {
