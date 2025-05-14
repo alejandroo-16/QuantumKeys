@@ -152,3 +152,10 @@ JOIN administrator a ON u.id_user = a.id_user;
 SELECT *
 FROM administrator;
 */
+
+/*CREACION DEL USUARIO PARA LA BASE DE DATOS Y SUS PERMISOS
+
+CREATE USER 'quantumkeys'@'localhost' IDENTIFIED BY 'QuantumKeys12345';
+GRANT USAGE ON *.* TO 'quantumkeys'@'localhost';
+GRANT SELECT ON 'bd_quantumkeys'.* TO 'quantumkeys'@'localhost';
+*/
