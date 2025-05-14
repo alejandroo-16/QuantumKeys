@@ -3,7 +3,6 @@ package com.fpmislata.daw1.quantumkeys.unit.persistance.repository.impl;
 
 import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 import com.fpmislata.daw1.quantumkeys.persistance.dao.UserDao;
-import com.fpmislata.daw1.quantumkeys.persistance.repository.UserRepository;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.impl.UserRepositoryImpl;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

@@ -14,44 +14,43 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findById(int id) {
         User user = userRepository.findById(id);
-        if(user == null){
-            throw new RuntimeException("User not found");
+        if (user != null) {
+            return user;
         }
-        return user;
+        return null;
     }
 
     @Override
     public User findByEmail(String email) {
         User user = userRepository.findByEmail(email);
-        if(user == null){
-            throw new RuntimeException("User not found");
+        if (user != null) {
+            return userRepository.findByEmail(email);
         }
-        return userRepository.findByEmail(email);
+        return null;
     }
 
     @Override
     public User findByUsername(String username) {
         User user = userRepository.findByUsername(username);
-        if(user == null){
-            throw new RuntimeException("User not found");
+        if (user != null) {
+            return userRepository.findByUsername(username);
         }
-        return userRepository.findByUsername(username);
+        return null;
     }
 
     @Override
     public User createUser(User user) {
-        if(user == null){
-            throw new RuntimeException("User must not be null");
+        if (user != null) {
+            return userRepository.createUser(user);
         }
-        return userRepository.createUser(user);
+        return null;
     }
 
     @Override
     public void deleteUser(int id) {
         User user = userRepository.findById(id);
-        if(user == null){
-            throw new RuntimeException("User not found");
+        if (user != null) {
+            userRepository.deleteUser(id);
         }
-        userRepository.deleteUser(id);
     }
 }

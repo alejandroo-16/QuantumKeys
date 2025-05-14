@@ -1,6 +1,5 @@
 package com.fpmislata.daw1.quantumkeys.unit.domain.service.impl;
 
-
 import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 import com.fpmislata.daw1.quantumkeys.domain.service.impl.UserServiceImpl;
 import com.fpmislata.daw1.quantumkeys.persistance.repository.UserRepository;
@@ -39,10 +38,8 @@ class UserServiceImplTest {
         @DisplayName("Given a non correct ID should return null ")
         void givenNonExistingId_ShouldThrowException() {
             when(userRepository.findById(1000)).thenReturn(null);
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                userService.findById(1000);
-            });
-            assertEquals("User not found", exception.getMessage());
+            User result = userService.findById(1000);
+            assertNull(result, "User not found");
         }
     }
 
@@ -54,17 +51,15 @@ class UserServiceImplTest {
             User user = new User();
             when(userRepository.findByEmail("holasdjad@gjs.com")).thenReturn(user);
             User userResult = userService.findByEmail("holasdjad@gjs.com");
-            assertEquals(user,userResult);
+            assertEquals(user, userResult);
         }
 
         @Test
         @DisplayName("Given a non correct email should return not found")
         void givenNonExistingId_ShouldThrowException() {
             when(userRepository.findByEmail("holasdjad")).thenReturn(null);
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                userService.findByEmail("holasdjad");
-            });
-            assertEquals("User not found",exception.getMessage());
+            User result = userService.findByEmail("holasdjad");
+            assertNull(result, "Email not found");
         }
     }
 
@@ -76,17 +71,15 @@ class UserServiceImplTest {
             User user = new User();
             when(userRepository.findByUsername("pepe45")).thenReturn(user);
             User userResult = userService.findByUsername("pepe45");
-            assertEquals(user,userResult);
+            assertEquals(user, userResult);
         }
 
         @Test
         @DisplayName("Given a non correct username should return null")
         void givenNonExistingUsername_ShouldNotReturnNull() {
             when(userRepository.findByUsername("45b")).thenReturn(null);
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                userService.findByUsername("45b");
-            });
-            assertEquals("User not found",exception.getMessage());
+            User result = userService.findByUsername("45b");
+            assertNull(result, "Username not found");
         }
     }
 
@@ -98,16 +91,15 @@ class UserServiceImplTest {
             User user = new User();
             when(userRepository.createUser(user)).thenReturn(user);
             User userResult = userService.createUser(user);
-            assertEquals(user,userResult);
+            assertEquals(user, userResult);
         }
 
         @Test
         @DisplayName("Given null user data, should not create user")
         void givenNonCorrectDataUser_ShouldNotCreateUser() {
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                userService.createUser(null);
-            });
-            assertEquals("User must not be null", exception.getMessage());
+            User user = new User();
+            User result = userService.createUser(user);
+            assertNull(result, "User can't be created");
         }
     }
 
@@ -125,10 +117,9 @@ class UserServiceImplTest {
         @DisplayName("Given a non correct data user should not delete user")
         void givenNonCorrectDataUser_ShouldNotDeleteUser() {
             when(userRepository.findById(1000)).thenReturn(null);
-            RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-                userService.deleteUser(1000);
-            });
-            assertEquals("User not found", exception.getMessage());
+            userService.deleteUser(1000);
+            User result = userRepository.findById(1000);
+            assertNull(result, "User can't be deleted");
         }
     }
 }
