@@ -16,6 +16,19 @@
 </head>
 
 <body>
+    <script>
+        function showImgBigger(img) {
+            const divImg = document.getElementById("div-imgBigger");
+            const imgBigger = document.getElementById("imgBigger");
+            imgBigger.src = img.src;
+            divImg.classList.add("active");
+        }
+        function closeImgBigger() {
+            const divImg = document.getElementById("div-imgBigger");
+            divImg.classList.remove("active");
+        }
+    </script>
+
     <header th:replace="~{fragments/header :: header}"></header>
     <main>
         <section class="main-gamepage-image-section"
@@ -35,9 +48,13 @@
                 <p th:text="${product.gameDescription}"></p>
                 <div class="div-gameabout-images">
                     <div th:each="img : ${pictureGameplay}">
-                        <img class="image-gameabout" th:src="@{${img}}" alt="Imagen no encontrada">
+                        <img class="image-gameabout" th:src="@{${img}}" alt="Imagen no encontrada"
+                            onclick="showImgBigger(this)">
                     </div>
                 </div>
+            </div>
+            <div class="div-img-bigger" id="div-imgBigger" onclick="closeImgBigger()">
+                <img id="imgBigger" src="" alt="Imagen Ampliada">
             </div>
 
             <div class="div-gamepage-price">

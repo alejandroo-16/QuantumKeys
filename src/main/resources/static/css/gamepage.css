@@ -4,6 +4,7 @@
     font-family: 'Barlow', sans-serif;
 }
 
+
 body {
     width: 100%;
     display: grid;
@@ -39,11 +40,11 @@ header .nav-bar nav ul li a span {
     transition: all 0.3s ease;
 }
 
-header .nav-bar nav ul li a:hover{
+header .nav-bar nav ul li a:hover {
     color: #39ff14;
 }
 
-header .nav-bar nav ul li a:hover svg{
+header .nav-bar nav ul li a:hover svg {
     fill: #39ff14;
 }
 
@@ -57,7 +58,7 @@ header .img-container a img {
 }
 
 
-header .img-container a{
+header .img-container a {
     text-decoration: none;
 }
 
@@ -102,7 +103,8 @@ header .nav-bar nav ul li a {
     gap: 5px;
 }
 
-header .nav-bar nav ul li a svg, header .secondary-nav-bar ul li a svg {
+header .nav-bar nav ul li a svg,
+header .secondary-nav-bar ul li a svg {
     height: 20px;
     width: 20px;
     padding-top: 5px;
@@ -176,12 +178,12 @@ header .secondary-nav-bar {
 }
 
 header .secondary-nav-bar ul {
-    display:  flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     list-style: none;
     gap: 30px;
-} 
+}
 
 header .secondary-nav-bar ul li a {
     display: flex;
@@ -194,10 +196,10 @@ header .secondary-nav-bar ul li a {
 }
 
 header .secondary-nav-bar ul li a:hover {
-    color:  white;
+    color: white;
 }
 
-header .secondary-nav-bar ul li a svg{
+header .secondary-nav-bar ul li a svg {
     text-decoration: none;
 }
 
@@ -283,6 +285,32 @@ main .main-gamepage-image-section aside>h2 {
 .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout:hover {
     cursor: pointer;
     transform: scale(1.1, 1.1);
+}
+
+.div-img-bigger {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.div-img-bigger img {
+    max-width: calc(100% - 40px);
+    max-height: calc(100% - 200px);
+    border-radius: 10px;
+    width: calc(100% - 400px);
+}
+
+.div-img-bigger.active {
+    display: flex;
 }
 
 .body-gamepage-about-section>div {
@@ -425,19 +453,19 @@ footer div {
         padding: 20px;
         grid-template-rows: 50px 185px auto;
     }
-    
+
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images .image-gameabout {
         height: 185px;
     }
 }
 
-@media (max-width: 1525px){
+@media (max-width: 1525px) {
     .imagen-mitad-juego {
         width: 350px;
         top: -75px;
     }
 
-    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images{
+    .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
         margin-left: 0;
     }
 }
@@ -446,11 +474,11 @@ footer div {
     .body-gamepage-about-section .div-gamepage-about .div-gameabout-images {
         flex-direction: column;
         margin-left: 0;
-    }    
+    }
 }
 
 @media (max-width: 1100px) {
-    
+
     main {
         grid-template-rows: auto auto auto;
     }
@@ -602,11 +630,11 @@ footer div {
         display: none;
     }
 
-    .icon svg{
+    .icon svg {
         fill: #171515;
     }
-    
-    .icon:hover svg{
+
+    .icon:hover svg {
         fill: white;
     }
 
