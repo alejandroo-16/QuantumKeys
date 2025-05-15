@@ -97,7 +97,7 @@ class UserServiceImplTest {
         @Test
         @DisplayName("Given null user data, should not create user")
         void givenNonCorrectDataUser_ShouldNotCreateUser() {
-            User user = new User();
+            User user = null;
             User result = userService.createUser(user);
             assertNull(result, "User can't be created");
         }
