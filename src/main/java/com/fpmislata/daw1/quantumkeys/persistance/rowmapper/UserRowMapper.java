@@ -9,15 +9,17 @@ public class UserRowMapper {
     public User mapRow(ResultSet resultSet) throws SQLException {
         User user = new User();
         user.setId(resultSet.getInt("id_user"));
-        user.setName(resultSet.getString("person_name"));
-        user.setLastName(resultSet.getString("first_name"));
-        user.setSecondLastName(resultSet.getString("last_name"));
-        user.setUserName(resultSet.getString("username"));
+        user.setPerson_name(resultSet.getString("person_name"));
+        user.setFirst_name(resultSet.getString("first_name"));
+        user.setLast_name(resultSet.getString("last_name"));
+        user.setUsername(resultSet.getString("username"));
         user.setEmail(resultSet.getString("email"));
-        user.setPassword(resultSet.getString("user_password"));
+        user.setUser_password(resultSet.getString("user_password"));
         user.setCountry(resultSet.getString("country"));
-        user.setProfilePicture(resultSet.getString("profile_picture"));
+        user.setProfile_picture(resultSet.getString("profile_picture"));
         user.setBirthdate(resultSet.getDate("birthdate").toLocalDate());
+        user.setGender(resultSet.getString("gender"));
+
         return user;
     }
 }

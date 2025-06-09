@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+            rel='stylesheet'>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="/css/fragments/header.css">
+        <link rel="stylesheet" href="/css/fragments/footer.css">
+        <link rel="stylesheet" href="/css/profilepage.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap"
+            rel="stylesheet">
+        <link rel="shortcut icon" href="/img/logo/logoFinal.png"
+            type="image/x-icon">
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+        <title>Quantum Keys - My profile</title>
+    </head>
+
+    <body>
+        <header th:replace="~{fragments/header :: header}"></header>
+        <main>
+            <div class="container">
+
+                <aside class="sidebar">
+                    <h2>Configuración</h2>
+                    <ul>
+                        <li><a href="#profileCustom" id="profileCustom"><i
+                                    class="bi bi-person-circle"></i> Customizar
+                                Perfil</a></li>
+                        <li><a href="#emailPassword" id="emailPassword"><i
+                                    class="bi bi-patch-check"></i> Email y
+                                Contraseña</a></li>
+                        <li><a href="#language" id="language"><i
+                                    class="bi bi-translate"></i> Idioma</a></li>
+                        <li><a href="#billingAddress" id="billingAddress"><i
+                                    class="bi bi-geo-alt"></i> Dirección de
+                                Facturación</a></li>
+                    </ul>
+                </aside>
+
+                <section class="main-content">
+                    <div class="main-default">
+                        <h1>Mi Perfil</h1>
+                        <p>Selecciona una opción en el menú lateral para editar
+                            tu configuración.</p>
+                    </div>
+
+                    <div id="mainContent"></div>
+
+                    <form method="POST" action="/saveProfileSettings"
+                        enctype="multipart/form-data">
+                        <div class="profile-settings" id="profileSection">
+                            <h2>Configuración de Perfil <i
+                                    class="bi bi-person-circle"></i></h2>
+                            <div class="profile-picture">
+                                <h3>Foto de Perfil</h3>
+                                <img id="profileImg"
+                                    th:src="@{'/uploads/' + ${user.profile_picture}}"
+                                    alt="Foto de perfil">
+
+                                <div class="file-upload-container">
+                                    <label for="uploadImg"
+                                        class="custom-file-label">
+                                        <i class="bi bi-upload"></i> Seleccionar
+                                        imagen
+                                    </label>
+                                    <input type="file" id="uploadImg"
+                                        name="profilePicture" accept="image/*">
+                                    <span id="file-name">Ningún archivo
+                                        seleccionado</span>
+                                </div>
+                            </div>
+                            <div class="profile-info">
+                                <h3>Nombre de Usuario</h3>
+                                <input type="text" name="username" id="username"
+                                    th:value="${user.username}" required>
+                            </div>
+                            <div class="preferences">
+                                <h3>Idioma y Moneda</h3>
+                                <select id="language">
+                                    <option value="es">Español</option>
+                                    <option value="en">Inglés</option>
+                                </select>
+                                <select id="currency">
+                                    <option value="EUR">Euro (€)</option>
+                                    <option value="USD">Dólar ($)</option>
+                                </select>
+                            </div>
+                            <div class="region">
+                                <h3>País</h3>
+                                <select id="region">
+                                    <option value="es">España</option>
+                                    <option value="uk">UK</option>
+                                    <option value="ger">Alemania</option>
+                                </select>
+                            </div>
+                            <button class="save-button" type="submit">Guardar
+                                Cambios</button>
+                        </div>
+                    </form>
+
+                    <form method="POST" action="/saveEmailAndPassword">
+                        <div class="email-password-settings"
+                            id="emailPasswordSection" style="display:none;">
+                            <h2>Email y Contraseña <i
+                                    class="bi bi-patch-check"></i></h2>
+
+                            <div class="email-section">
+                                <h3>Correo Electrónico</h3>
+                                <input type="email" name="email"
+                                    placeholder="Email"
+                                    th:value="${user.email}">
+                            </div>
+
+                            <div class="password-section">
+                                <h3>Cambiar Contraseña</h3>
+                                <input type="password" name="user_password"
+                                    placeholder="Password">
+                                <input type="password" name="confirm_password"
+                                    placeholder="Confirm Password">
+                            </div>
+
+                            <button class="save-button" type="submit">Guardar
+                                Cambios</button>
+                        </div>
+                    </form>
+                    <form method="POST" action="/saveLanguage">
+                        <div class="language-settings" id="languageSection"
+                            style="display:none;">
+                            <h2>Configuración de Idioma <i
+                                    class="bi bi-translate"></i></h2>
+
+                            <div class="language-preferences">
+                                <h3>Selecciona el idioma</h3>
+                                <select id="languageSelect">
+                                    <option value="es">Español</option>
+                                    <option value="en">Inglés</option>
+                                </select>
+                            </div>
+
+                            <button class="save-button" type="submit">Guardar
+                                Cambios</button>
+                        </div>
+                    </form>
+                    <form method="POST" action="/saveBillingAddress">
+                        <div class="billing-address-settings"
+                            id="billingAddressSection" style="display:none;">
+                            <h2>Dirección de Facturación <i
+                                    class="bi bi-geo-alt"></i></h2>
+
+                            <div class="billing-address">
+                                <h3>Dirección</h3>
+                                <input type="text" id="billingAddress"
+                                    placeholder="Introduce tu dirección" />
+
+                                <h3>Ciudad</h3>
+                                <input type="text" id="billingCity"
+                                    placeholder="Introduce tu ciudad" />
+
+                                <h3>Código Postal</h3>
+                                <input type="text" id="billingZip"
+                                    placeholder="Introduce tu código postal" />
+
+                                <h3>País</h3>
+                                <select id="billingCountry">
+                                    <option value="es">España</option>
+                                    <option value="uk">Reino Unido</option>
+                                    <option value="ger">Alemania</option>
+                                </select>
+                            </div>
+                            <button class="save-button" type="submit">Guardar
+                                Cambios</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+            <script src="/js/sectionCharge.js"></script>
+            <script src="/js/namePhoto.js"></script>
+        </main>
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </body>
+
+</html>

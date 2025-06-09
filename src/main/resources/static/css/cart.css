@@ -185,43 +185,6 @@ main .cart-top h2{
   color: white;
 }
 
-footer {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  background-color: #171515;
-  color: white;
-  padding: 45px;
-  margin-top: 0px;
-}
-
-footer div {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-  align-items: center;
-}
-
-footer h1 {
-  font-weight: 400;
-  font-size: 25px;
-}
-
-footer svg {
-  color: white;
-  width: 35px;
-  height: 35px;
-  transition: all 0.3s;
-}
-
-footer svg:hover {
-  color: #39ff14;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-
-
 @media (max-width: 1100px) {
 
   header{

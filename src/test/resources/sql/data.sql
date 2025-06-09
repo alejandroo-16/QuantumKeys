@@ -41,7 +41,7 @@ VALUES (
     'Martinez', 
     '1948-01-07', 
     'menganito.sanchez@example.com', 
-    '123456', 
+    '$2a$10$Wy5FsyeHULWXORoVvyZhguIxnDbEK8J2oDd6G1PL1S2WeF1OpW.BC',
     'Chad',
     null
     ),

@@ -4,6 +4,8 @@
     font-family: 'Barlow', sans-serif;
 }
 
+
+
 body {   
     background-color: #323232;
     display: flex;
@@ -60,6 +62,7 @@ main .main-form{
     justify-content: center;
     justify-items: center;
     border-radius: 10px;
+    padding: 20px 0px;
 }
 
 input {
@@ -88,6 +91,7 @@ main .main-form .login-button{
     font-size: 20px;
     cursor: pointer;
     grid-column: span 2;
+    margin-top: 10px;
 }
 
 main .main-register-link{
@@ -104,10 +108,43 @@ main .main-register-link a:hover {
     text-decoration: underline;
 }
 
+select {
+    width: 70%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: white;
+    appearance: none;
+    height: 42px;
+    cursor: pointer;
+}
+
+input, select {
+    width: 70%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
 @media (max-width:1100px) {
     main .main-form .login-button{
         width: 170px;
-        height: 40px;
+        height: 42px;
         font-size: 18px;
     }
 

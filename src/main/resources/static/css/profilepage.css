@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Barlow', sans-serif;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    background-color: #323232;
+}
+
+main .bi {
+    color: #39ff14;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/*estilos para la barra lateral izquierda*/
+
+.sidebar {
+    width: 250px;
+    background: rgba(30, 30, 30, 0.9);
+    padding: 20px;
+    color: white;
+    height: 100%;
+    border-right: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease-in-out;
+    box-sizing: border-box;
+
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(50, 50, 50, 0.8);
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(253, 253, 253, 0.2);
+    transform: translateX(5px);
+}
+
+.sidebar ul li a i {
+    font-size: 22px;
+    color: #39ff14;
+}
+
+.main-content{
+    width: 100%;
+}
+
+.main-content .main-default{
+    margin-top: 10px;
+}
+
+.main-content .main-default h1 , .main-content .main-default p{
+    color: white;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+
+}
+
+.main-content .main-default h1{
+    font-size:30px ;
+
+}
+
+.main-content .main-default p{
+    font-size: 20px;
+    
+}
+
+/*estilo para opcion de perfil*/
+
+.profile-settings {
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    display: none;
+}
+
+.profile-settings h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600; 
+}
+
+.profile-settings h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 500; 
+}
+
+.profile-settings .profile-picture {
+    margin-bottom: 30px;
+    flex-direction: column;
+}
+
+.profile-settings .profile-picture img {
+    width: 130px;
+    border-radius: 50%;
+    margin-bottom: 15px; 
+    border: 2px solid #39ff14;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    aspect-ratio: 5 / 5;
+    object-fit: cover;
+    box-sizing: border-box;
+}
+
+
+.profile-settings input,
+.profile-settings select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0; 
+    border-radius: 8px;
+    border: 1px solid #555; 
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 30, 30, 0.8); 
+    color: white;
+}
+
+.profile-settings input:focus,
+.profile-settings select:focus {
+    border-color: #39ff14; 
+    box-shadow: 0 0 5px #39ff14; 
+    outline: none;
+}
+
+.profile-settings button {
+    width: 100%;
+    padding: 14px;
+    background: rgba(30, 30, 30, 0.8); 
+    color: #39ff14; 
+    font-size: 18px;
+    font-weight: 600; 
+    border-radius: 8px;
+    border: 1px solid white; 
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px; 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
+}
+
+.profile-settings button:hover {
+    background: rgba(22, 22, 22, 0.8); 
+    transform: scale(1.01);     
+    box-shadow: 0 0 10px #39ff14; 
+    color: white; 
+    border-color: #39ff14; 
+}
+
+.file-upload-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: rgba(30, 30, 30, 0.8);
+    width: 100%;
+    max-width: 500px; 
+    height: 30px; 
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Ocultar el input */
+input[type="file"] {
+    display: none;
+}
+
+/* Botón estilizado */
+.custom-file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 16px;
+    background-color: rgba(30, 30, 30, 0.8);
+    color: #39ff14;
+    font-weight: 500;
+    border-radius: 5px;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* Icono */
+.custom-file-label i {
+    margin-right: 4px;
+    font-size: 12px;
+}
+
+/* Hover */
+.custom-file-label:hover {
+    background-color: rgba(22, 22, 22, 0.8);
+    box-shadow: 0 0 6px #39ff14;
+    border-color: #39ff14;
+}
+
+
+#file-name {
+    font-size: 10px; 
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+/*Email y passwod estilos*/
+
+.email-password-settings {
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    display: none;
+}
+
+.email-password-settings h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.email-password-settings h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.email-password-settings input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 30, 30, 0.8);
+    color: white;
+}
+
+.email-password-settings input:focus {
+    border-color: #39ff14;
+    box-shadow: 0 0 5px #39ff14;
+    outline: none;
+}
+
+.email-password-settings button {
+    width: 100%;
+    padding: 14px;
+    background: rgba(30, 30, 30, 0.8);
+    color: #39ff14;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.email-password-settings button:hover {
+    background: rgba(22, 22, 22, 0.8);
+    transform: scale(1.01);
+    box-shadow: 0 0 10px #39ff14;
+    color: white;
+    border-color: #39ff14;
+}
+
+/*idioma estilo*/
+
+.language-settings {
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    display: none;
+}
+
+.language-settings h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.language-settings h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.language-settings select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 30, 30, 0.8);
+    color: white;
+}
+
+.language-settings select:focus {
+    border-color: #39ff14;
+    box-shadow: 0 0 5px #39ff14;
+    outline: none;
+}
+
+.language-settings button {
+    width: 100%;
+    padding: 14px;
+    background: rgba(30, 30, 30, 0.8);
+    color: #39ff14;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.language-settings button:hover {
+    background: rgba(22, 22, 22, 0.8);
+    transform: scale(1.01);
+    box-shadow: 0 0 10px #39ff14;
+    color: white;
+    border-color: #39ff14;
+}
+
+/*direccion estilos*/
+
+.billing-address-settings {
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    display: none;
+}
+
+.billing-address-settings h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.billing-address-settings h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.billing-address-settings input,
+.billing-address-settings select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(30, 30, 30, 0.8);
+    color: white;
+}
+
+.billing-address-settings input:focus,
+.billing-address-settings select:focus {
+    border-color: #39ff14;
+    box-shadow: 0 0 5px #39ff14;
+    outline: none;
+}
+
+.billing-address-settings button {
+    width: 100%;
+    padding: 14px;
+    background: rgba(30, 30, 30, 0.8);
+    color: #39ff14;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.billing-address-settings button:hover {
+    background: rgba(22, 22, 22, 0.8);
+    transform: scale(1.01);
+    box-shadow: 0 0 10px #39ff14;
+    color: white;
+    border-color: #39ff14;
+}

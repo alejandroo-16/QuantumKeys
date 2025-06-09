@@ -4,70 +4,74 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 public class User {
-    private int id;
-    private String name, lastName, secondLastName, userName, email, password, country, profilePicture;
+    private int id_user;
+    private String person_name, first_name, last_name, username, email, user_password, country, profile_picture,gender,confirm_password;
     private LocalDate birthdate;
 
     public User() {
 
     }
 
-    public User(int id, String name, String lastName, String secondLastName, String userName, String email,
-            String password, String country, String profilePicture, LocalDate birthdate) {
+    
 
-        this.id = id;
-        this.name = name;
-        this.lastName = lastName; // Al ser String, se le puede pasar null a la hora de instanciar objeto
-        this.secondLastName = secondLastName; // Al ser String, se le puede pasar null a la hora de instanciar objeto
-        this.userName = userName;
+    public User(int id_user, String person_name, String first_name, String last_name, String username, String email,
+            String user_password, String country, String profile_picture, LocalDate birthdate, String gender,String confirm_password) {
+        this.id_user = id_user;
+        this.person_name = person_name;
+        this.first_name = first_name;
+        this.last_name = last_name;
+        this.username = username;
         this.email = email;
-        this.password = password;
+        this.user_password = user_password;
+        this.confirm_password = confirm_password;
         this.country = country;
-        this.profilePicture = profilePicture; // Al ser String, se le puede pasar null a la hora de instanciar objeto
+        this.profile_picture = profile_picture;
         this.birthdate = birthdate;
-
+        this.gender = gender;
     }
 
-    public int getId() {
-        return id;
+
+
+    public int getId_user() {
+        return id_user;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setId(int id_user) {
+        this.id_user = id_user;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        if (!name.matches(".*\\d.*")) {
-            this.name = name;
+    public void setPerson_name(String person_name) {
+        if (!person_name.matches(".*\\d.*")) {
+            this.person_name = person_name;
         }
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getPerson_name() {
+        return person_name;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public String getFirst_name() {
+        return first_name;
     }
 
-    public String getSecondLastName() {
-        return secondLastName;
+    public void setFirst_name(String first_name) {
+        this.first_name = first_name;
     }
 
-    public void setSecondLastName(String secondLastName) {
-        this.secondLastName = secondLastName;
+    public String getLast_name() {
+        return last_name;
     }
 
-    public String getUserName() {
-        return userName;
+    public void setLast_name(String last_name) {
+        this.last_name = last_name;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getEmail() {
@@ -78,13 +82,13 @@ public class User {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getUser_password() {
+        return user_password;
     }
 
-    public void setPassword(String password) {
-        if (password.length() >= 14 && password.length() <= 30) {
-            this.password = password;
+    public void setUser_password(String user_password) {
+        if (user_password.startsWith("$2a$") || (user_password.length() >= 8 && user_password.length() <= 30)) {
+            this.user_password = user_password;
         }
     }
 
@@ -96,12 +100,12 @@ public class User {
         this.country = country;
     }
 
-    public String getProfilePicture() {
-        return profilePicture;
+    public String getProfile_picture() {
+        return profile_picture;
     }
 
-    public void setProfilePicture(String profilePicture) {
-        this.profilePicture = profilePicture;
+    public void setProfile_picture(String profile_picture) {
+        this.profile_picture = profile_picture;
     }
 
     public LocalDate getBirthdate() {
@@ -112,29 +116,44 @@ public class User {
         this.birthdate = birthdate;
     }
     
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public String getConfirm_password() {
+        return confirm_password;
+    }
+
+    public void setConfirm_password(String confirm_password) {
+        this.confirm_password = confirm_password;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
-        return id == user.id && Objects.equals(name, user.name) && Objects.equals(lastName, user.lastName) && Objects.equals(secondLastName, user.secondLastName) && Objects.equals(userName, user.userName) && Objects.equals(email, user.email) && Objects.equals(password, user.password) && Objects.equals(country, user.country) && Objects.equals(profilePicture, user.profilePicture) && Objects.equals(birthdate, user.birthdate);
+        return id_user == user.id_user && Objects.equals(person_name, user.person_name) && Objects.equals(first_name, user.first_name) && Objects.equals(last_name, user.last_name) && Objects.equals(username, user.username) && Objects.equals(email, user.email) && Objects.equals(user_password, user.user_password) && Objects.equals(country, user.country) && Objects.equals(profile_picture, user.profile_picture) && Objects.equals(birthdate, user.birthdate);
     }
 
     @Override
     public String toString() {
         return "User{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", secondLastName='" + secondLastName + '\'' +
-                ", userName='" + userName + '\'' +
+                "id=" + id_user +
+                ", name='" + person_name + '\'' +
+                ", lastName='" + first_name + '\'' +
+                ", secondLastName='" + last_name + '\'' +
+                ", userName='" + username + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
+                ", password='" + user_password + '\'' +
                 ", country='" + country + '\'' +
-                ", profilePicture='" + profilePicture + '\'' +
+                ", profilePicture='" + profile_picture + '\'' +
                 ", birthdate=" + birthdate +
                 '}';
     }
-
 
 }

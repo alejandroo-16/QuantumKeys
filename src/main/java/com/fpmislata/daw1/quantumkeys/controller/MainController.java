@@ -11,8 +11,11 @@ import com.fpmislata.daw1.quantumkeys.common.ioc.PlatformIoc;
 import com.fpmislata.daw1.quantumkeys.common.ioc.ProductIoc;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Platform;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
+import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 import com.fpmislata.daw1.quantumkeys.domain.service.PlatformService;
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class MainController {
@@ -25,7 +28,9 @@ public class MainController {
     }
 
     @GetMapping("/")
-    public String index(Model model) {
+    public String index(Model model,HttpSession httpSession) {
+        User user = (User) httpSession.getAttribute("user");
+        model.addAttribute("user",user);
         List<Product> products = productService.findAllProducts();
         model.addAttribute("allProducts", products);
         model.addAttribute("survivalProducts", productService.findByGenre("open world"));
@@ -40,13 +45,4 @@ public class MainController {
         return "cartpage";
     }
 
-    @GetMapping("/loginpage")
-    public String loginpage() {
-        return "loginpage";
-    }
-
-    @GetMapping("/registerpage")
-    public String registerpage() {
-        return "registerpage";
-    }
 }

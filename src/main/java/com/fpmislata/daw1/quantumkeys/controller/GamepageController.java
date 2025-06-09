@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.fpmislata.daw1.quantumkeys.common.ioc.PlatformIoc;
 import com.fpmislata.daw1.quantumkeys.common.ioc.ProductIoc;
 import com.fpmislata.daw1.quantumkeys.domain.entity.Product;
+import com.fpmislata.daw1.quantumkeys.domain.entity.User;
 import com.fpmislata.daw1.quantumkeys.domain.service.PlatformService;
 import com.fpmislata.daw1.quantumkeys.domain.service.ProductService;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class GamepageController {
@@ -27,7 +30,9 @@ public class GamepageController {
     }
 
     @GetMapping("/gamepage/{id}")
-    public String gamepage(@PathVariable int id, Model model) {
+    public String gamepage(@PathVariable int id, Model model,HttpSession httpSession) {
+        User user = (User) httpSession.getAttribute("user");
+        model.addAttribute("user",user);
         Product product = productService.findById(id);
         model.addAttribute("platforms", platformService.findAllPlatforms());
         model.addAttribute("product", product);

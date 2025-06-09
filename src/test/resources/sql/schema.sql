@@ -6,9 +6,10 @@ create table if not exists app_user(
     last_name varchar(30),
     birthdate Date not null,
     email varchar(40) not null,
-    user_password varchar(40) not null,
+    user_password varchar(60) not null,
     country varchar(50) not null,
-    profile_picture varchar(300)
+    profile_picture varchar(300),
+    gender varchar(20)
 );
 create table if not exists product(
     id_product int auto_increment primary key,

@@ -7,5 +7,7 @@ public interface UserRepository {
     User findByUsername(String username);
     User findByEmail(String email);
     User createUser(User user);
-    void deleteUser(int id);
+    boolean deleteUser(int id);
+    User verifyCredentials(String username,String user_password);
+    void updateUser(User user);
 }

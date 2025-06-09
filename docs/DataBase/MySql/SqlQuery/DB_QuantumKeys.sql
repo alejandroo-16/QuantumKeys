@@ -7,12 +7,13 @@ use bd_quantumkeys;
 create table if not exists app_user(
 	id_user int auto_increment primary key,
     username varchar(20) not null,
+    gender varchar(20) not null,
     person_name varchar(20) not null,
     first_name varchar(30) not null,
     last_name varchar(30),
     birthdate Date not null,
     email varchar(40) not null,
-    user_password varchar(40) not null,
+    user_password varchar(60) not null,
     country varchar(50) not null,
     profile_picture varchar(300),
     id_cart int references cart

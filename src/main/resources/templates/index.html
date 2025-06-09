@@ -1,85 +1,107 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/css/mainpage.css">
-    <link rel="shortcut icon" href="/img/logo/logoFinal.png" type="image/x-icon">
-    <title>Quantum Keys</title>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+            rel='stylesheet'>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100..900&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="/css/mainpage.css">
+        <link rel="stylesheet" href="/css/fragments/header.css">
+        <link rel="stylesheet" href="/css/fragments/footer.css">
+        <link rel="shortcut icon" href="/img/logo/logoFinal.png"
+            type="image/x-icon">
+        <title>Quantum Keys</title>
+    </head>
 
-<body>
-    <header th:replace="~{fragments/header :: header}"></header>
-    <main>
-        <section class="main-page-image-section"
-            th:style="'background-image: url(' + @{${mainProduct.pictureGame}} + ');'">
-            <aside>
-                <h1 th:text="${mainProduct.name}"></h1>
-                <div class="price-container">
-                    <div class="main-discount-price"
-                        th:text="'-' + ${#numbers.formatDecimal((mainProduct.originalPrice - mainProduct.discountedPrice) / mainProduct.originalPrice * 100, 1, 0)} + '%'">
+    <body>
+        <header th:replace="~{fragments/header :: header}"></header>
+        <main>
+
+            <div class="message-alert" th:if="${alert}">
+                <p th:text="${alert}"></p>
+                <a class="close-alert">
+                    <i class='bx  bx-x'></i>
+                </a>
+            </div>
+
+            <section class="main-page-image-section"
+                th:style="'background-image: url(' + @{${mainProduct.pictureGame}} + ');'">
+                <aside>
+                    <h1 th:text="${mainProduct.name}"></h1>
+                    <div class="price-container">
+                        <div class="main-discount-price"
+                            th:text="'-' + ${#numbers.formatDecimal((mainProduct.originalPrice - mainProduct.discountedPrice) / mainProduct.originalPrice * 100, 1, 0)} + '%'">
+                        </div>
+                        <h1 th:text="${mainProduct.discountedPrice + '€'}"></h1>
                     </div>
-                    <h1 th:text="${mainProduct.discountedPrice + '€'}"></h1>
+                </aside>
+            </section>
+            <section class="games-section">
+                <div class="products-container">
+                    <h1>Juegos recomendados</h1>
+                    <div class="products-grid-container">
+                        <a class="product-card"
+                            th:href="@{'/gamepage/' + ${product.id}}"
+                            th:each="product, i : ${allProducts}"
+                            th:if="${i.index < 6}">
+                            <img th:src=" @{${product.pictureGame}}" alt>
+                            <div class="product-information">
+                                <div class="product-information-price"
+                                    th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
+                                <div class="product-information-title"
+                                    th:text="${product.name}"></div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
-            </aside>
-        </section>
-        <section class="games-section">
-            <div class="products-container">
-                <h1>Juegos recomendados</h1>
-                <div class="products-grid-container">
-                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
-                        th:each="product, i : ${allProducts}" th:if="${i.index < 6}">
-                        <img th:src=" @{${product.pictureGame}}" alt="">
-                        <div class="product-information">
-                            <div class="product-information-price"
-                                th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
-                            <div class="product-information-title" th:text="${product.name}"></div>
-                        </div>
-                    </a>
+            </section>
+            <section class="games-section">
+                <div class="products-container">
+                    <h1>Nuevos Juegos</h1>
+                    <div class="products-grid-container">
+                        <a class="product-card"
+                            th:href="@{'/gamepage/' + ${product.id}}"
+                            th:each="product, i : ${allProducts}"
+                            th:if="${i.index > 5 && i.index < 12}">
+                            <img th:src=" @{${product.pictureGame}}" alt>
+                            <div class="product-information">
+                                <div class="product-information-price"
+                                    th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
+                                <div class="product-information-title"
+                                    th:text="${product.name}"></div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
-            </div>
-        </section>
-        <section class="games-section">
-            <div class="products-container">
-                <h1>Nuevos Juegos</h1>
-                <div class="products-grid-container">
-                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
-                        th:each="product, i : ${allProducts}" th:if="${i.index > 5 && i.index < 12}">
-                        <img th:src=" @{${product.pictureGame}}" alt="">
-                        <div class="product-information">
-                            <div class="product-information-price"
-                                th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
-                            <div class="product-information-title" th:text="${product.name}"></div>
-                        </div>
-                    </a>
+            </section>
+            <section class="games-section">
+                <div class="products-container">
+                    <h1>Juegos de Mundo Abierto</h1>
+                    <div class="products-grid-container">
+                        <a class="product-card"
+                            th:href="@{'/gamepage/' + ${product.id}}"
+                            th:each="product, i : ${survivalProducts}"
+                            th:if="${i.index < 6}">
+                            <img th:src="@{${product.pictureGame}}" alt>
+                            <div class="product-information">
+                                <div class="product-information-price"
+                                    th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
+                                <div class="product-information-title"
+                                    th:text="${product.name}"></div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
-            </div>
-        </section>
-        <section class="games-section">
-            <div class="products-container">
-                <h1>Juegos de Mundo Abierto</h1>
-                <div class="products-grid-container">
-                    <a class="product-card" th:href="@{'/gamepage/' + ${product.id}}"
-                        th:each="product, i : ${survivalProducts}" th:if="${i.index < 6}">
-                        <img th:src="@{${product.pictureGame}}" alt="">
-                        <div class="product-information">
-                            <div class="product-information-price"
-                                th:text="${#numbers.formatDecimal(product.discountedPrice, 1, 2) + '€'}"></div>
-                            <div class="product-information-title" th:text="${product.name}"></div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
+            </section>
+        </main>
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+        <script src="/js/alertMessageLogin.js"></script>
+    </body>
 
 </html>

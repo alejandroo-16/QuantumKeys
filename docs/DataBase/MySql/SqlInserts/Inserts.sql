@@ -1,10 +1,10 @@
 -- Insertar datos en la tabla usuario
-INSERT INTO app_user (id_user, username, person_name, first_name, last_name, birthdate, email, user_password,country,profile_picture)
+INSERT INTO app_user (id_user, username, person_name, first_name, last_name, birthdate, email, user_password,country,profile_picture,gender)
 VALUES
-(1,'mrivera', 'Maria', 'Rivera', 'Lopez', '1990-04-12', 'maria.rivera@example.com', 'pass1234', 'Mexico',null),
-(2,'jgarcia', 'Jose', 'Garcia', 'Martinez', '1988-11-08', 'jose.garcia@example.com', 'securepass', 'Spain',null),
-(3,'menganito123', 'Meganito', 'Sanchez', 'Martinez', '1948-01-07', 'menganito.sanchez@example.com', '123456', 'Chad',null),
-(4,'fulanito34', 'fulanito', 'Perez', 'Garcia', '2005-03-07', 'fulanaito.perez@example.com', 'contraseña13', 'Italy',null);
+(1,'mrivera', 'Maria', 'Rivera', 'Lopez', '1990-04-12', 'maria.rivera@example.com', 'pass1234', 'Mexico',null,'Woman'),
+(2,'jgarcia', 'Jose', 'Garcia', 'Martinez', '1988-11-08', 'jose.garcia@example.com', 'securepass', 'Spain',null,'Man'),
+(3,'menganito123', 'Meganito', 'Sanchez', 'Martinez', '1948-01-07', 'menganito.sanchez@example.com', '123456', 'Chad',null,'Man'),
+(4,'fulanito34', 'fulanito', 'Perez', 'Garcia', '2005-03-07', 'fulanaito.perez@example.com', 'contraseña13', 'Italy',null,'Man');
 
 -- Insertar datos en la tabla producto
 INSERT INTO product (id_product,name_product, release_date, recommended_requirements, minumum_requirements, game_description, original_price, discounted_price, game_score, picture_developer, picture_game,game_distributor,game_developer,picture_gameplay)

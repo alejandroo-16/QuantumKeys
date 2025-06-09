@@ -26,8 +26,24 @@ public class UserRepositoryImpl implements UserRepository {
         return userDao.findByEmail(email);
     }
 
-    public User createUser(User user){return  userDao.createUser(user);}
+    @Override
+    public User createUser(User user) {
+        return userDao.createUser(user);
+    }
 
-    public void deleteUser(int id) { userDao.deleteUser(id);}
+    @Override
+    public boolean deleteUser(int id) {
+        return userDao.deleteUser(id);
+    }
+
+    @Override
+    public User verifyCredentials(String username, String user_password) {
+        return userDao.verifyCredentials(username, user_password);
+    }
+
+    @Override
+    public void updateUser(User user) {
+        userDao.updateUser(user);
+    }
 
 }
